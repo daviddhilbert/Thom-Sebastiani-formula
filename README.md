@@ -22,7 +22,8 @@ of complex Laurent series.
 
 - [`paper/all-exponent.tex`](paper/all-exponent.tex): the paper (draft), with its compiled
   [PDF](paper/all-exponent.pdf).
-- [`AllExponent`](AllExponent): the Lean 4 library (in progress).
+- [`section 2`](section%202), ...: the Lean 4 formalization, one library `AllExponentSectionN`
+  per section of the paper (in progress); [`AllExponent.lean`](AllExponent.lean) imports them.
 - [`verification/AxiomAudit.lean`](verification/AxiomAudit.lean): the axiom audit.
 
 ## Building the paper
@@ -35,7 +36,9 @@ tectonic paper/all-exponent.tex
 
 ## Formalization
 
-The Lean 4 library `AllExponent` is built on
+The Lean 4 formalization follows the paper section by section: the folder `section N` holds
+the library `AllExponentSectionN`, and the root library `AllExponent` imports them all. It is
+built on
 [diamond-integral](https://github.com/daviddhilbert/diamond-integral) (release
 `formalization-v1.0`), which formalizes the motivic Milnor fiber as a motivic volume,
 [Fubini-theorems](https://github.com/daviddhilbert/Fubini-theorems) and
@@ -43,7 +46,7 @@ The Lean 4 library `AllExponent` is built on
 dependencies are those of that release of diamond-integral, with Lean 4.35.0 and Mathlib
 `56a0058`.
 
-So far the library contains only its starting point: the motivic Milnor fiber of a complex
+So far it contains only its starting point, in Section 2: the motivic Milnor fiber of a complex
 polynomial as the motivic volume of `{x : rv f(x) = rv t}` (Forey–Yin, Remark 8.15), taken from
 diamond-integral. The results of the paper are not formalized yet.
 
@@ -55,9 +58,9 @@ lake build
 lake env lean verification/AxiomAudit.lean
 ```
 
-The audit fails if a declaration of the library depends on an axiom other than `propext`,
-`Classical.choice` and `Quot.sound` (a `sorry` shows up as `sorryAx`), or if the library declares
-an axiom. Continuous integration runs both steps on every push.
+The audit fails if a declaration of the formalization depends on an axiom other than `propext`,
+`Classical.choice` and `Quot.sound` (a `sorry` shows up as `sorryAx`), or if the formalization
+declares an axiom. Continuous integration runs both steps on every push.
 
 ## License
 

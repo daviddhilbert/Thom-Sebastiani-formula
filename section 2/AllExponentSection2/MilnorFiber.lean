@@ -1,6 +1,6 @@
 import «section 8».ClosedStatements
 
-/-! # The starting point: the motivic Milnor fiber as a motivic volume
+/-! # Section 2.3: the motivic Milnor fiber as a motivic volume
 
 The paper works with the motivic Milnor fiber in the form of Forey--Yin, *Bounded integral and
 motivic Milnor fiber*: for a complex polynomial `f`, it is the motivic volume of the set
@@ -9,9 +9,8 @@ strongly homogeneous extension of the Puiseux series field. This is Remark 8.15 
 formalized in `diamond-integral` (release `formalization-v1.0`) as
 `DiamondIntegral.Section8.Closed.remark_8_15`.
 
-This module records that statement under the name used by the rest of the formalization. The
-layers that follow (the operators `R_m` on equivariant classes, the polyhedral `χ_b`, the
-preparation lemmas, the volumes of prepared pieces, and the main theorems) are built on it. -/
+This module records that statement under the name used by the rest of the formalization; every
+Milnor fiber in the later sections is a volume of this form. -/
 
 set_option autoImplicit false
 

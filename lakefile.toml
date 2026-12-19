@@ -45,3 +45,11 @@ rev = "91e323df7a010f1e0811aa35aa250b0395e88f47"
 
 [[lean_lib]]
 name = "AllExponent"
+roots = ["AllExponent"]
+
+# One library per section of the paper.
+
+[[lean_lib]]
+name = "AllExponentSection2"
+srcDir = "section 2"
+roots = ["AllExponentSection2"]
