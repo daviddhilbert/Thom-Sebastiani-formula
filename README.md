@@ -89,8 +89,7 @@ contains:
 - Lemma 4.4 (scalar invariance) and Lemma 4.5 (integration over a value coordinate);
 - leading-term maps, presentations (4.1) and the angular class `∫^ac[A, ρ]`;
 - Lemma 4.6 (the angular class does not depend on the presentation), in both cases of the paper,
-  with no hypothesis; the gluing over the labels is done with germs of labelled classes instead
-  of finite certificates and compactness;
+  with no hypothesis, following the paper's proof by germs of labelled classes at a label;
 - Lemma 4.7 (the convolutions of an angular class as volumes).
 
 Lemmas 4.4, 4.5 and 4.7 are stated for every set definable over `ℂ ∪ ℚ`, not only for subsets
