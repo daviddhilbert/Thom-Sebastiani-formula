@@ -51,9 +51,7 @@
   * (5.8): `wallsEx E = W_ex`, `wallsAll Wsl E = W`, `rhoGF Wsl E = ρ(g, f)`; `wallData_exists` (a set
     `W_sl` for `A`, `g`, `f` regarded over `𝕊₀` and a set `E` of Proposition 5.4 together);
     `exceptionalPairs`, `exceptionalPairs_subset`, `exceptionalPairs_finite`.
-* `ResolutionWalls` (Remark 5.2, not used by the paper): `NormalCrossingsTubes A g f` (the data an
-  embedded resolution yields; the step "resolution ⇒ these data" is not formalized),
-  `NormalCrossingsTubes.walls`, `remark_5_2_formula`, `remark_5_2`.
+* Remark 5.2 is not formalized: a remark the paper does not use (it assumes an embedded resolution of `gf`).
 
 ## Notes for later sections
 

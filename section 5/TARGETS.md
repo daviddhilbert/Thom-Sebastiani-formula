@@ -6,8 +6,7 @@ their walls and jumps, uniform exact presentations, and the exceptional pairs.
 Status words: **proved** (compiles without `sorry`, axioms only `propext`, `Classical.choice`,
 `Quot.sound`); **stated** (statement in Lean, proof open); **open** (not started).
 
-Every row is proved (19 December 2026); Remark 5.2 for the data that an embedded resolution yields
-(note 8).
+Every row is proved (19 December 2026), except Remark 5.2, which is not formalized (note 8).
 
 All declarations are in the namespace `AllExponent.Section5`.
 
@@ -19,8 +18,8 @@ All declarations are in the namespace `AllExponent.Section5`.
 | Proposition 5.1 (the walls of the slice functions), (a), (b), and both together | `IsSliceWallSet`, `proposition_5_1_a`, `proposition_5_1_b`, `proposition_5_1` | `Walls` | proved |
 | The jumps (5.5); they vanish off `W_sl` | `leftLimit`, `rightLimit`, `leftLimit_eq`, `rightLimit_eq`, `jumpG`, `jumpF`, `jumpG_eq_zero_of_not_mem`, `jumpF_eq_zero_of_not_mem` | `Walls` | proved |
 | The points where `A_g` or `A_f` is not locally constant are intrinsic and lie in `W_sl` | `nonLocallyConstant`, `nonLocallyConstant_subset` | `Walls` | proved |
-| Slices of open orthants (the computation (5.3)–(5.4)) | `orthantSlice`, `orthantWalls`, `orthantSlice_chi_constant`, `orthantSlice_inv_chi_constant` | `OrthantChi` | proved |
-| Remark 5.2 (walls from an embedded resolution): the formulas of shape (5.2) and the walls, for the data a resolution yields (note 8) | `NormalCrossingsTubes`, `NormalCrossingsTubes.walls`, `remark_5_2_formula`, `remark_5_2` | `ResolutionWalls` | proved, for these data (note 8) |
+| Slices of open orthants (the computation (5.3)–(5.4) in the paper's proof of Proposition 5.1) | `orthantSlice`, `orthantWalls`, `orthantSlice_chi_constant`, `orthantSlice_inv_chi_constant` | `OrthantChi` | proved |
+| Remark 5.2 (walls from an embedded resolution) | — | — | not formalized: a remark the paper does not use (it assumes an embedded resolution of `gf`) |
 | `(RV^{∘∘})²`, `Ω_{q,c}`; leading terms of polynomials off the `Ω_{q,c}` (proof of Proposition 5.4) | `rvPosSq`, `omegaSet`, `leadingTerm_off_omega` | `NewtonFaces` | proved |
 | Definition 5.3 (uniform exact presentations); saturation of the image | `exactFibres`, `noLabels`, `UniformExactPresentation`, `AdmitsUniformExactPresentation`, `UniformExactPresentation.fibre_nonempty_iff` | `Exceptional` | proved |
 | Proposition 5.4 (exceptional pairs) | `omegaOffE`, `omegaOffEDef`, `proposition_5_4` | `Exceptional` | proved |
@@ -28,7 +27,7 @@ All declarations are in the namespace `AllExponent.Section5`.
 
 ## Notes
 
-1. **Generality.** Proposition 5.1 (and Remark 5.2) are stated for every `A ⊆ VF^n` and
+1. **Generality.** Proposition 5.1 is stated for every `A ⊆ VF^n` and
    `g, f : A → VF` definable over `𝕊₀`; Definition 5.3 and Proposition 5.4 for every `A`, `g`, `f`
    definable over `ℂ` (the paper: the tube `𝒳` and regular functions, all defined over `ℂ`). Data over
    `ℂ` are regarded over `𝕊₀` by `setCToS0`, `mapCToS0` (same carrier and function).
@@ -60,20 +59,8 @@ All declarations are in the namespace `AllExponent.Section5`.
    exact fibers, Lemma 3.1 on the families, and `leadingTerm_off_omega` (Newton polygon faces of
    positive slope and the roots of the face polynomials; a root in the residue field of a complex
    polynomial is complex).
-8. **Remark 5.2.** Embedded resolutions are not available in the Lean libraries this formalization
-   builds on, and the paper does not use the remark. It is stated for the data that the tube computation
-   takes from an embedded resolution (`NormalCrossingsTubes`, an explicit argument of
-   `remark_5_2_formula` and `remark_5_2`): a partition of `A ∩ {gf ≠ 0}` into parts in definable
-   bijection with tubes `Z_ν × (𝔐 ∖ 0)^{k_ν}`, under which `rv(g)` and `rv(f)` have normal crossings
-   forms with units of value `0`. **The step "an embedded resolution yields these data" is not
-   formalized.** The proof: the Milnor slices are partitioned along the parts and carried to the tubes;
-   a unimodular monomial change of the normal coordinates (first row the primitive part of the orders
-   `a`) splits each tube slice into a product of a set independent of `s` and the lift of a polyhedron in
-   rational affine bijection with the orthant slice, and `OrthantChi` gives the walls. The components counted are all the components of the total transform of `gf` that
-   meet the fiber above `o`: when `g` and `f` share a factor through `o`, strict transforms with
-   `a_i b_i > 0` give walls too. For `g = x(x + y)`, `f = x³(x + y)` on `𝔸²`, `gf` is already normal
-   crossings at `o`, so the identity is an embedded resolution with no exceptional component, while the
-   walls of `A_g` are `1` and `3` (the slopes of the components `x = 0` and `x + y = 0`).
+8. **Remark 5.2.** Not formalized: a remark the paper does not use (it assumes an embedded resolution
+   of `gf`, which the Lean libraries this formalization builds on do not provide).
 9. **(5.8).** `W_ex`, `W` and `ρ(g, f)` depend on the choices of `W_sl` and `E` and are defined from
    them (`wallsEx`, `wallsAll`, `rhoGF`); `wallData_exists` gives such choices. The set of exceptional
    pairs (`exceptionalPairs`) is defined without choices and lies in every `E`.
