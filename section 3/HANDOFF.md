@@ -37,15 +37,32 @@
   `carrier`, `basis` (the monomial change, a `ℤ`-basis indexed by `Fin resArity ⊕ Fin valArity`), `Z`
   (over `C_base`), `D`, `image`, `coord`), `graphSet`, `lemma_3_3` (over `ℂ`, cones),
   `lemma_3_3_rational` (over `𝕊₀`, polyhedra), `lemma_3_3_value_zero`.
+  Public helpers of `Homogeneous`: `graphSet_definable` (the graph of a definable map is definable),
+  `rvUnitSplitGlobalMap`, `residueTorus_definable_C_base` (a subset of the residue torus definable
+  over `𝕊₀` is definable over `ℂ`), `residueParameterField_ambient_definable_CC`,
+  `vrv_eq_one_exists_residueUnit` (an element of `RV^×` of value `0` is a residue unit),
+  `definable_puiseuxBase_of_S0`, `definableOverBase_emptyGamma_raw`, `s0_nontrivialDefinableGamma`,
+  and the size bounds `c_small_real`, `s0_small_real`, `s0_small_gamma` (for the saturation
+  hypotheses of upstream lemmas).
+* `ZeroCoordinates`: Lemma 3.3 for sets in `RV₀^n`, the form to use after Lemma 3.2 (whose
+  `RVFamily.domain` lives in `RV₀^m`). `zeroExtend e y` (extension by zero along an order embedding
+  `e : Fin K ↪o Fin N`, with `zeroExtend_apply_emb`, `zeroExtend_apply_of_notMem`,
+  `zeroExtend_injective`), `graphSet0 U f ⊆ RV₀^{n+r}`, `lemma_3_3_RV0` (over `ℂ`, cones) and
+  `lemma_3_3_RV0_rational` (over `𝕊₀`, polyhedra): the graph is a finite disjoint union of
+  definable sets `zeroExtend (e j) '' (P j).carrier.carrier` with `P j` a `HomogeneousPiece`. For a
+  set without maps take `r = 0`.
+* `Constructible`: `cRes : ℂ →+* 𝕂` (the residue map; `𝕂 = RVResidueField 𝕌`), `residueRV_cRes`
+  (`residueRV (cRes c) = rv(c)`), `IsConstructibleOverC Z`, `lemma_3_3_constructible` (a subset of
+  the residue torus definable over `ℂ` is constructible over `ℂ`) and
+  `HomogeneousPiece.Z_constructible` (for the factor `Z` of every piece). Points of the residue
+  torus are `residueUnitToRV ∘ x` for `x : Fin m → 𝕂^×`.
 
 ## Notes for later sections
 
-* The `RVFamily.domain` of Lemma 3.2 lives in `RV₀^m`, while Lemma 3.3 takes sets in `(RV^×)^n`:
-  the partition by the vanishing coordinates that connects them (the last sentence of Lemma 3.3)
-  is not formalized; Sections 4–7 and 11, which apply Lemma 3.2 and then Lemma 3.3, need it.
-* `Homogeneous.lean` contains private lemmas that may be useful later and can be made public:
-  `residueTorus_definable_C_base` (a subset of a residue torus definable over `𝕊₀` is definable
-  over `ℂ`), `halfspaceBoolean_cone_partition` and `halfspaceBoolean_polyhedron_partition`
+* The `RVFamily.domain` of Lemma 3.2 lives in `RV₀^m`, while `lemma_3_3` takes sets in
+  `(RV^×)^n`: use `lemma_3_3_RV0` (or `lemma_3_3_RV0_rational`) to combine them.
+* `Homogeneous.lean` contains private lemmas that may be useful later and can be made public
+  (removing `private` changes no statement): `halfspaceBoolean_cone_partition` and `halfspaceBoolean_polyhedron_partition`
   (partitions of `Γ`-sets over `ℂ` into relatively open cones, over `𝕊₀` into relatively open
   rational polyhedra), `finite_gamma_C_subset_one` (a finite `Γ`-set definable over `ℂ` is `{0}`),
   `exists_saturated_basis_extension`.

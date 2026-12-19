@@ -22,6 +22,8 @@ All declarations are in the namespace `AllExponent.Section3`.
 | Lemma 3.3 (homogeneous decomposition), over `ℂ`, with cones | `monomial`, `residueTorus`, `sharp`, `IsRelOpenRatCone`, `SpansCharacters`, `HomogeneousPiece`, `graphSet`, `lemma_3_3` | `Homogeneous` | proved |
 | Lemma 3.3 with rational value parameters, with rational polyhedra | `IsRelOpenRatPolyhedron`, `lemma_3_3_rational` | `Homogeneous` | proved |
 | Remark after Lemma 3.3: `D` spans `ℚ^k`; a monomial of value `0` on a piece has no `u`-part | `HomogeneousPiece.D_spans`, `lemma_3_3_value_zero` | `Homogeneous` | proved |
+| Lemma 3.3 (a): the residue factor `Z` is a constructible subset of the residue torus defined over `ℂ` | `cRes`, `residueRV_cRes`, `IsConstructibleOverC`, `lemma_3_3_constructible`, `HomogeneousPiece.Z_constructible` | `Constructible` | proved |
+| Lemma 3.3, last sentence: sets in `RV₀^n`, by the partition according to the vanishing coordinates, over `ℂ` and with rational values | `zeroExtend`, `graphSet0`, `lemma_3_3_RV0`, `lemma_3_3_RV0_rational` | `ZeroCoordinates` | proved |
 
 ## Notes
 
@@ -36,14 +38,19 @@ All declarations are in the namespace `AllExponent.Section3`.
 3. **Lemma 3.3 (b).** Each coordinate is a monomial `z^α u^a` in the new coordinates; the paper's
    `h(z)` is the monomial `z^α`, a nonvanishing function on `Z` defined over `ℂ`. The residue factor
    `Z` is a subset of the residue torus definable over `ℂ`, also with rational value parameters (as
-   the prepared pieces of Section 4 need); that such a set is constructible over `ℂ` (quantifier
-   elimination for the residue field) is not restated.
+   the prepared pieces of Section 4 need). Such a set is constructible over `ℂ`
+   (`lemma_3_3_constructible`, `HomogeneousPiece.Z_constructible`): "constructible over `ℂ`" is
+   written in normal form, as the set of points `x ∈ (𝕂^×)^m` at which the zero pattern of finitely
+   many complex polynomials `F_j` (evaluated through the residue map `cRes : ℂ → 𝕂`) lies in a given
+   family.
 4. **The remark after Lemma 3.3** ("`D` spans `ℚ^k`") is part of the conclusion (`D_spans`). Over
    `ℂ` it makes the cone `D` open; with rational parameters `D` may be lower-dimensional, for
    instance a point.
-5. **Sets in `RV₀^n`.** Lemma 3.3 is stated for `U ⊆ (RV^×)^n` and maps into `RV^×`; the reduction of
-   sets in `RV₀^n` by the partition according to the vanishing coordinates is not restated (the
-   sections that combine Lemmas 3.2 and 3.3 need it).
+5. **Sets in `RV₀^n`.** `lemma_3_3` is stated for `U ⊆ (RV^×)^n` and maps into `RV^×`. For
+   `U ⊆ RV₀^n` and `f : U → RV₀^r`, `lemma_3_3_RV0` writes the graph of `f` as a finite disjoint
+   union of definable sets `zeroExtend e '' P`: the coordinates outside the image of the order
+   embedding `e` vanish, and the others form a piece `P` of Lemma 3.3 in `(RV^×)^K`. Several pieces
+   may have the same vanishing coordinates.
 6. **Lemma 3.2 over `ℂ`.** The paper states Lemma 3.2 over `𝕊₀`, but Sections 5–7 and 11 apply it to
    data over `ℂ` and then Lemma 3.3 over `ℂ` (cones); `lemma_3_2_C` keeps the presentation definable
    over `ℂ`. The general form `lemma_3_2_finite_fibres_params` allows any `Γ`-parameters with real

@@ -22,10 +22,14 @@ and status are in `TARGETS.md`.
   spanning `ℚ^k`; with rational value parameters, the same with relatively open rational polyhedra and
   `Z` still definable over `ℂ`. Proved from the angular value partition and the monomial
   decomposition of the Fubini formalization, `Γ`-cell partitions, and saturated lattices.
+* `Constructible.lean` (Lemma 3.3 (a), constructibility): done. A subset of the residue torus
+  definable over `ℂ` is constructible over `ℂ`, so the residue factor of every piece is. Proved from
+  the purity of the residue field (a definable residue set is definable in the ring language over the
+  residues of the base, which are residues of complex numbers) and quantifier elimination for
+  algebraically closed fields.
+* `ZeroCoordinates.lean` (Lemma 3.3, last sentence): done. Sets and maps in `RV₀`: the graph is
+  partitioned according to its vanishing coordinates, and Lemma 3.3 is applied to the nonvanishing
+  coordinates of each part.
 
-Every row of `TARGETS.md` is proved; `lake build` and the axiom audit pass (344 declarations of the
-formalization, 19 December 2026).
-
-Not formalized (see the notes of `TARGETS.md`): constructibility over `ℂ` of the residue factors `Z`
-(they are definable over `ℂ`); the reduction of sets in `RV₀^n` to sets in `(RV^×)^n` before
-Lemma 3.3.
+Every row of `TARGETS.md` is proved; `lake build` and the axiom audit pass (369 declarations of
+the formalization, 19 December 2026).

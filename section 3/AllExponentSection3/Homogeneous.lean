@@ -507,7 +507,7 @@ private theorem gammaGroundDefinable_mono_gamma {B₁ B₂ : Base (M := 𝕌)} {
   refine ⟨k, γ, fun i => hgamma (hγ i), ?_⟩
   rwa [← hreal]
 
-private def rvUnitSplitGlobalMap (S : Set 𝕌) (n r : ℕ) :
+def rvUnitSplitGlobalMap (S : Set 𝕌) (n r : ℕ) :
     Map (DefSet.univ (rawRVUnitSpace (M := 𝕌) (n + r)) S)
       (DefSet.univ ((rawRVUnitSpace (M := 𝕌) n).prod (rawRVUnitSpace (M := 𝕌) r)) S) := by
   let f : (Fin (n + r) → RVU) → (Fin n → RVU) × (Fin r → RVU) :=
@@ -543,7 +543,7 @@ private def rvUnitSplitGlobalMap (S : Set 𝕌) (n r : ℕ) :
     exact (rvUnitValues_decode _).trans
       (congrArg (fun z : Fin n ⊕ Fin r → 𝕌 => z ∘ Sum.inr) (hCode c))
 
-private theorem graphSet_definable {B : Base (M := 𝕌)} {n r : ℕ}
+theorem graphSet_definable {B : Base (M := 𝕌)} {n r : ℕ}
     (U : GammaGroundDefSet ambient.hc B (rawRVUnitSpace (M := 𝕌) n))
     (f : GammaGroundMap U (GammaGroundDefSet.univ ambient.hc B (rawRVUnitSpace (M := 𝕌) r))) :
     GammaGroundDefinable ambient.hc B (rawRVUnitSpace (M := 𝕌) (n + r)) (graphSet U f) := by
@@ -1032,7 +1032,7 @@ private theorem substructureValues_CC :
   rw [← hcδ, ← hac]
   exact hv
 
-private theorem definable_puiseuxBase_of_S0 {n : ℕ} (sn : Fin n → SortTag) (A : Set (Fin n → 𝕌))
+theorem definable_puiseuxBase_of_S0 {n : ℕ} (sn : Fin n → SortTag) (A : Set (Fin n → 𝕌))
     (hA : DefinableOverBase S0_base sn A) :
     DefinableOverBase (DiamondIntegral.Section8.PuiseuxValues.base ambient) sn A := by
   have hreal : S0_base.real ⊆ (DiamondIntegral.Section8.PuiseuxValues.base ambient).real :=
@@ -1045,7 +1045,7 @@ private theorem definable_puiseuxBase_of_S0 {n : ℕ} (sn : Fin n → SortTag) (
     (fun a ha => (subset_closureBase (DiamondIntegral.Section8.PuiseuxValues.base ambient)).1 (hreal ha))
     hgamma
 
-private theorem definableOverBase_emptyGamma_raw {R : Set 𝕌} {n : ℕ} {sn : Fin n → SortTag}
+theorem definableOverBase_emptyGamma_raw {R : Set 𝕌} {n : ℕ} {sn : Fin n → SortTag}
     {A : Set (Fin n → 𝕌)} (hA : DefinableOverBase ⟨R, ∅⟩ sn A) :
     R.Definable LRV A := by
   obtain ⟨k, γ, hγ, hdef⟩ := hA
@@ -1643,7 +1643,7 @@ private theorem gammaGroundDefinableRVValues_S0_eq_bot :
   have h3 : χ₀ (vrv c) = 1 := h2
   exact htwo_ne ((hχ₀ 0).symm.trans h3)
 
-private theorem residueParameterField_ambient_definable_CC
+theorem residueParameterField_ambient_definable_CC
     (a : SpecialTransformations.Section4.ResiduePurity.residueParameterField ambient.G.real) :
     DefinableClosureAt (Remark815.CC ambient) .rv
       (SpecialTransformations.Section4.ResiduePurity.residueRaw a.val) := by
@@ -1725,7 +1725,7 @@ private theorem residueParameterField_ambient_definable_CC
 
 /-- **Key Lemma (residue definability over `ℂ`).** Any subset of the residue torus `(𝕂^×)^m`
 definable over `𝕊₀ = ℂ ∪ ℚ` is already definable over `ℂ`. -/
-private theorem residueTorus_definable_C_base {m : ℕ}
+theorem residueTorus_definable_C_base {m : ℕ}
     (Z : GammaGroundDefSet ambient.hc S0_base (rawRVUnitSpace (M := 𝕌) m))
     (hZ : Z.carrier ⊆ residueTorus m) :
     GammaGroundDefinable ambient.hc C_base (rawRVUnitSpace (M := 𝕌) m) Z.carrier := by
@@ -1805,7 +1805,7 @@ private theorem residueTorus_definable_C_base {m : ℕ}
   exact (gammaGroundRVUnit_definable_iff Z.carrier).mpr
     ⟨0, Fin.elim0, fun i => i.elim0, (GammaParameters.with_zero_iff _ _ _ _).mpr hIm⟩
 
-private theorem vrv_eq_one_exists_residueUnit (u : RVU) (hu : vrv u = 1) :
+theorem vrv_eq_one_exists_residueUnit (u : RVU) (hu : vrv u = 1) :
     ∃ r : (RVResidueField 𝕌)ˣ, residueUnitToRV r = u := by
   have hinK : ValuedModelMap.inK (u : CanonicalRV.RVSort 𝕌) := by
     rw [RVOperations.inK_iff]
@@ -1841,20 +1841,20 @@ private theorem rvUnitSet_character_invariant {B : Base (M := 𝕌)} {m : ℕ}
   rw [h1, h2] at h
   simpa only [Set.mem_image, rvUnitValues_injective.eq_iff, exists_eq_right] using h
 
-private theorem s0_nontrivialDefinableGamma :
+theorem s0_nontrivialDefinableGamma :
     DiamondIntegral.Section2.NontrivialDefinableGamma S0_base :=
   DiamondIntegral.Section2.nontrivialDefinableGamma_of_names S0_base (ratVal 0) (ratVal 1)
     ⟨0, rfl⟩ ⟨1, rfl⟩ (fun h => zero_ne_one (ratVal_injective h))
 
-private theorem s0_small_real : Cardinal.mk S0_base.real < ambient.G.κ :=
+theorem s0_small_real : Cardinal.mk S0_base.real < ambient.G.κ :=
   (Cardinal.mk_le_mk_of_subset (Remark815.CC_sub_real ambient)).trans_lt ambient.G.small_real
 
-private theorem s0_small_gamma : Cardinal.mk S0_base.gamma < ambient.G.κ := by
+theorem s0_small_gamma : Cardinal.mk S0_base.gamma < ambient.G.κ := by
   have h1 : Cardinal.mk (Set.range ratVal) ≤ Cardinal.mk ℚ := Cardinal.mk_range_le
   have h2 : Cardinal.mk ℚ ≤ Cardinal.aleph0 := Cardinal.mk_le_aleph0
   exact (h1.trans h2).trans_lt ambient.G.uncountable
 
-private theorem c_small_real : Cardinal.mk C_base.real < ambient.G.κ := s0_small_real
+theorem c_small_real : Cardinal.mk C_base.real < ambient.G.κ := s0_small_real
 
 private theorem angular_basisEquiv_eq {K : ℕ} {A : Set (Fin K → RVU)}
     (E : RVAngularCell A) (split : DiamondIntegral.Section2.ZeroFaceChart (Set.range E.active))
