@@ -24,8 +24,9 @@ sorts `VF` and `RV` and no cross-section of the valuation.
   rational values in `Γ`. A set definable over `𝕊₀` is definable over `𝕊` (`definable_S_of_S0`).
 * The tube `𝔪^d` of the origin of `𝔸^d` (`affineTube`) and the tube `X(𝔪)` of the origin of an
   affine variety `X = V(F) ⊆ 𝔸^n` (`varietyTube`); an étale chart identifies `X(𝔪)` with `𝔪^d`
-  (`varietyTube_etale_bijection`, under diamond-integral's hypothesis `Milnor.EtaleChart`, which
-  packages the multivariable Hensel lemma of Forey–Yin, §8.2).
+  by `x ↦ q(x)` (`varietyTube_etale_bijection`, `varietyTube_etale_bijection_apply`), under
+  diamond-integral's hypothesis `Milnor.EtaleChart`, which packages the conclusion of the
+  multivariable Hensel lemma of Forey–Yin, §8.2.
 * The maps of Section 2.2 over a ground context `C` (in the paper `C = 𝕊`): the integral
   `hkIntegral C : K VF_* → K RV[*] / (P − 1)`, the bounded retraction
   `Eb C : K RV[*] / (P − 1) → !K RES`, the bounded Euler characteristic `chi_b C`, and over `𝕊`
@@ -240,6 +241,13 @@ def varietyTube_etale_bijection (B : Base (M := 𝕌)) (hC : Remark815.CC ambien
   · intro b
     obtain ⟨y, hy, hqy⟩ := _hq.surj b.val.1 b.property
     refine ⟨⟨(y, Fin.elim0), hy⟩, Subtype.ext (Prod.ext hqy (Subsingleton.elim _ _))⟩
+
+/-- The bijection `varietyTube_etale_bijection` is the chart `x ↦ q(x)`. -/
+theorem varietyTube_etale_bijection_apply (B : Base (M := 𝕌)) (hC : Remark815.CC ambient ⊆ B.real)
+    {n d k : ℕ} (F : Fin k → MvPolynomial (Fin n) ℂ) (q : Fin d → MvPolynomial (Fin n) ℂ)
+    (hq : Milnor.EtaleChart ambient F q) (a : varietyTube B hC F) :
+    ((varietyTube_etale_bijection B hC F q hq).map a).val.1 = Milnor.chartMap ambient q a.val.1 :=
+  rfl
 
 /-! ## The maps of Section 2.2 -/
 

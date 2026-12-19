@@ -1,3 +1,4 @@
+import AllExponentSection2.Angular
 import AllExponentSection2.Ground
 import AllExponentSection2.Integration
 import AllExponentSection2.MilnorFiber
@@ -14,4 +15,6 @@ import AllExponentSection2.Rm
 * `MilnorOperator`: the operator `𝒮_h([D])` and its comparison with the motivic Milnor fiber
   (Section 2.3).
 * `Rm`: the operators `R_m` on `K^μ̂ Var_ℂ`, Lemma 2.1, and `P_m` (Section 2.4).
+* `Angular`: the angular category `RV^ac_ϑ[*]` over `ℂ ∪ ℚ`, `Π̇_ϑ`, `Π̈_ϑ`, `ev_t`, `Vol_t`, the
+  convolutions `Ψ_ϑ`, and Remark 2.2 (Section 2.5).
 -/
