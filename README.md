@@ -22,8 +22,10 @@ of complex Laurent series.
 
 - [`paper/all-exponent.tex`](paper/all-exponent.tex): the paper (draft), with its compiled
   [PDF](paper/all-exponent.pdf).
-- [`section 2`](section%202), ...: the Lean 4 formalization, one library `AllExponentSectionN`
-  per section of the paper (in progress); [`AllExponent.lean`](AllExponent.lean) imports them.
+- `section 1`, ..., `section 11`: the Lean 4 formalization, one folder and one library
+  `AllExponentSectionN` per section of the paper (in progress), each with `TARGETS.md` (the
+  statements of the section and their Lean names and status), `STATUS.md` and `HANDOFF.md`;
+  [`AllExponent.lean`](AllExponent.lean) imports them all.
 - [`verification/AxiomAudit.lean`](verification/AxiomAudit.lean): the axiom audit.
 
 ## Building the paper
@@ -46,7 +48,7 @@ built on
 dependencies are those of that release of diamond-integral, with Lean 4.35.0 and Mathlib
 `56a0058`.
 
-So far it contains only its starting point, in Section 2: the motivic Milnor fiber of a complex
+So far it contains only its starting point, in Section 2 (see `section 2/STATUS.md`): the motivic Milnor fiber of a complex
 polynomial as the motivic volume of `{x : rv f(x) = rv t}` (Forey–Yin, Remark 8.15), taken from
 diamond-integral. The results of the paper are not formalized yet.
 

@@ -16,7 +16,7 @@ set_option autoImplicit false
 
 noncomputable section
 
-namespace AllExponent
+namespace AllExponent.Section2
 
 open Classical FirstOrder FirstOrder.Language
 open SpecialTransformations.Milestone0 SpecialTransformations.Milestone0.LRV
@@ -35,4 +35,4 @@ theorem milnorClass_eq_volume_rv_eq_rv_t {d : ℕ} (f : MvPolynomial (Fin d) ℂ
         (gammaGroundVFSemiringClass (Remark815.XtObj ambient Remark815.g0 f))) :=
   remark_8_15 f
 
-end AllExponent
+end AllExponent.Section2

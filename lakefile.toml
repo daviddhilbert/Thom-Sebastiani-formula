@@ -50,6 +50,56 @@ roots = ["AllExponent"]
 # One library per section of the paper.
 
 [[lean_lib]]
+name = "AllExponentSection1"
+srcDir = "section 1"
+roots = ["AllExponentSection1"]
+
+[[lean_lib]]
 name = "AllExponentSection2"
 srcDir = "section 2"
 roots = ["AllExponentSection2"]
+
+[[lean_lib]]
+name = "AllExponentSection3"
+srcDir = "section 3"
+roots = ["AllExponentSection3"]
+
+[[lean_lib]]
+name = "AllExponentSection4"
+srcDir = "section 4"
+roots = ["AllExponentSection4"]
+
+[[lean_lib]]
+name = "AllExponentSection5"
+srcDir = "section 5"
+roots = ["AllExponentSection5"]
+
+[[lean_lib]]
+name = "AllExponentSection6"
+srcDir = "section 6"
+roots = ["AllExponentSection6"]
+
+[[lean_lib]]
+name = "AllExponentSection7"
+srcDir = "section 7"
+roots = ["AllExponentSection7"]
+
+[[lean_lib]]
+name = "AllExponentSection8"
+srcDir = "section 8"
+roots = ["AllExponentSection8"]
+
+[[lean_lib]]
+name = "AllExponentSection9"
+srcDir = "section 9"
+roots = ["AllExponentSection9"]
+
+[[lean_lib]]
+name = "AllExponentSection10"
+srcDir = "section 10"
+roots = ["AllExponentSection10"]
+
+[[lean_lib]]
+name = "AllExponentSection11"
+srcDir = "section 11"
+roots = ["AllExponentSection11"]
