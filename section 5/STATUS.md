@@ -26,10 +26,9 @@ and status are in `TARGETS.md`.
   the sets `Ω_{q,c}`, `Ω_q` and of the exact fibers over `ℂ`; Lemma 3.2 over `ℂ` on the exact fibers,
   Lemma 3.1 on the domains and designated maps of the families, `leadingTerm_off_omega`, and the
   restriction of a presentation to the parameters in `Ω`.
-* The remark on walls from an embedded resolution (Remark 5.2 of an earlier version of the paper, since
-  removed from it): not formalized: a remark the paper did not use (it assumed an embedded resolution of
-  `gf`).
+* Remark 5.2 (walls from an embedded resolution): removed from the paper on 19 December 2026; not
+  formalized.
 
-Every row of `TARGETS.md` is proved except the removed remark (not formalized); `lake build` and the axiom
+Every row of `TARGETS.md` is proved; `lake build` and the axiom
 audit pass (709 declarations of the formalization, 19 December 2026). No warning comes from the
 Section 5 files.

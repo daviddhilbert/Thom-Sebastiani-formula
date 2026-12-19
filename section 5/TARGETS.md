@@ -6,8 +6,7 @@ their walls and jumps, uniform exact presentations, and the exceptional pairs.
 Status words: **proved** (compiles without `sorry`, axioms only `propext`, `Classical.choice`,
 `Quot.sound`); **stated** (statement in Lean, proof open); **open** (not started).
 
-Every row is proved (19 December 2026), except the remark on walls from an embedded resolution, which
-is not formalized (note 8).
+Every row is proved (19 December 2026).
 
 All declarations are in the namespace `AllExponent.Section5`.
 
@@ -20,7 +19,6 @@ All declarations are in the namespace `AllExponent.Section5`.
 | The jumps (5.5); they vanish off `W_sl` | `leftLimit`, `rightLimit`, `leftLimit_eq`, `rightLimit_eq`, `jumpG`, `jumpF`, `jumpG_eq_zero_of_not_mem`, `jumpF_eq_zero_of_not_mem` | `Walls` | proved |
 | The points where `A_g` or `A_f` is not locally constant are intrinsic and lie in `W_sl` | `nonLocallyConstant`, `nonLocallyConstant_subset` | `Walls` | proved |
 | Slices of open orthants (the computation (5.3)–(5.4) in the paper's proof of Proposition 5.1) | `orthantSlice`, `orthantWalls`, `orthantSlice_chi_constant`, `orthantSlice_inv_chi_constant` | `OrthantChi` | proved |
-| Remark on walls from an embedded resolution (Remark 5.2 of an earlier version; removed from the paper) | — | — | not formalized: a remark the paper did not use (it assumed an embedded resolution of `gf`) |
 | `(RV^{∘∘})²`, `Ω_{q,c}`; leading terms of polynomials off the `Ω_{q,c}` (proof of Proposition 5.3) | `rvPosSq`, `omegaSet`, `leadingTerm_off_omega` | `NewtonFaces` | proved |
 | Definition 5.2 (uniform exact presentations); saturation of the image | `exactFibres`, `noLabels`, `UniformExactPresentation`, `AdmitsUniformExactPresentation`, `UniformExactPresentation.fibre_nonempty_iff` | `Exceptional` | proved |
 | Proposition 5.3 (exceptional pairs) | `omegaOffE`, `omegaOffEDef`, `proposition_5_3` | `Exceptional` | proved |
@@ -60,10 +58,9 @@ All declarations are in the namespace `AllExponent.Section5`.
    exact fibers, Lemma 3.1 on the families, and `leadingTerm_off_omega` (Newton polygon faces of
    positive slope and the roots of the face polynomials; a root in the residue field of a complex
    polynomial is complex).
-8. **The remark on walls from an embedded resolution.** Not formalized: a remark the paper did not use
-   (it assumed an embedded resolution of `gf`, which the Lean libraries this formalization builds on do
-   not provide). It was Remark 5.2 of an earlier version of the paper and has since been removed from
-   it, so Definition 5.2 and Proposition 5.3 are now numbered as in the Lean names.
+8. **Remark 5.2 (walls from an embedded resolution of `gf`).** Removed from the paper on 19 December
+   2026; not formalized. Definition 5.2 and Proposition 5.3 are numbered as in the paper after the
+   removal.
 9. **(5.6).** `W_ex`, `W` and `ρ(g, f)` depend on the choices of `W_sl` and `E` and are defined from
    them (`wallsEx`, `wallsAll`, `rhoGF`); `wallData_exists` gives such choices. The set of exceptional
    pairs (`exceptionalPairs`) is defined without choices and lies in every `E`.

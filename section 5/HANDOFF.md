@@ -51,9 +51,8 @@
   * (5.6): `wallsEx E = W_ex`, `wallsAll Wsl E = W`, `rhoGF Wsl E = ρ(g, f)`; `wallData_exists` (a set
     `W_sl` for `A`, `g`, `f` regarded over `𝕊₀` and a set `E` of Proposition 5.3 together);
     `exceptionalPairs`, `exceptionalPairs_subset`, `exceptionalPairs_finite`.
-* The remark on walls from an embedded resolution (Remark 5.2 of an earlier version of the paper, since
-  removed from it) is not formalized: a remark the paper did not use (it assumed an embedded resolution
-  of `gf`).
+* Remark 5.2 (walls from an embedded resolution): removed from the paper on 19 December 2026; not
+  formalized.
 
 ## Notes for later sections
 

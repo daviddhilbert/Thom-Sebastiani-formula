@@ -15,7 +15,7 @@ import AllExponentSection5.Exceptional
 * `Exceptional`: Definition 5.2 (uniform exact presentations), Proposition 5.3 (exceptional pairs),
   the closing remarks, `W_ex`, `W`, `ρ(g, f)` (5.6).
 
-The remark on walls from an embedded resolution of `gf` (Remark 5.2 of an earlier version of the paper,
-since removed from it; the paper did not use it) is not formalized.
+Remark 5.2 (walls from an embedded resolution of `gf`) was removed from the paper on 19 December 2026;
+it is not formalized.
 
 See `TARGETS.md` in this folder. -/
