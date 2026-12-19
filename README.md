@@ -110,7 +110,21 @@ The integral `∫_I A_g(s) dχ_b(s)` of Proposition 5.1 (b) is defined in Lean a
 the cells cut out by the walls. Proposition 5.1 is stated for every set definable over `ℂ ∪ ℚ`,
 and Proposition 5.3 for every set definable over `ℂ`.
 
-The results of Sections 6–11 are not formalized yet.
+Section 6 (The two tails) is formalized in full;
+[`section 6/TARGETS.md`](section%206/TARGETS.md) lists its statements with their Lean names. It
+contains:
+
+- the regions of unequal order and the tails `T_g` and `T_f`;
+- Lemma 6.1 (rescaling), for every tuple `φ` of functions definable over `ℂ`; the paper's
+  hypothesis that the `φ_i` have no zeros is not needed;
+- the integrals of a step function over `(q, ∞)` and `(0, t₀]` as sums of its jumps;
+- Proposition 6.2 (both tails and both attaching identities).
+
+These results are stated for any set `A` and functions `g`, `f` definable over `ℂ`. Proposition 6.2
+takes `v(g) > 0` and `v(f) > 0` on `A` as hypotheses, where the paper uses them; they hold on the
+tube.
+
+The results of Sections 7–11 are not formalized yet.
 
 Build and audit:
 
