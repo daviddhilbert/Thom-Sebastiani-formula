@@ -12,10 +12,10 @@ import AllExponentSection5.Exceptional
 * `OrthantChi`: `χ_b` of slices of open orthants (the computation (5.3)–(5.4) in the paper's proof of
   Proposition 5.1; the proof here goes through Lemma 4.5 instead).
 * `NewtonFaces`: the sets `Ω_{q,c}`; leading terms of complex polynomials off the `Ω_{q,c}`.
-* `Exceptional`: Definition 5.3 (uniform exact presentations), Proposition 5.4 (exceptional pairs),
-  the closing remarks, `W_ex`, `W`, `ρ(g, f)` (5.8).
+* `Exceptional`: Definition 5.2 (uniform exact presentations), Proposition 5.3 (exceptional pairs),
+  the closing remarks, `W_ex`, `W`, `ρ(g, f)` (5.6).
 
-Remark 5.2 is not formalized: a remark the paper does not use (it assumes an embedded resolution of
-`gf`).
+The remark on walls from an embedded resolution of `gf` (Remark 5.2 of an earlier version of the paper,
+since removed from it; the paper did not use it) is not formalized.
 
 See `TARGETS.md` in this folder. -/

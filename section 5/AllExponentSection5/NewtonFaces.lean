@@ -5,7 +5,7 @@ import AllExponentSection5.Basic
 * `rvPosSq`: `(RV^{∘∘})² = {(u, w) ∈ RV² : vrv(u), vrv(w) > 0}`.
 * `omegaSet q c`: `Ω_{q,c} = {(u, w) ∈ RV² : vrv(u), vrv(w) > 0, w^r = c u^p}`, for `q = p/r` in lowest
   terms (`p = q.num`, `r = q.den`) and `c ∈ ℂ^×` (the scalar `c` acts on `RV` through `rv(c)`).
-* `leadingTerm_off_omega`: the core of the proof of Proposition 5.4. For a polynomial
+* `leadingTerm_off_omega`: the core of the proof of Proposition 5.3. For a polynomial
   `P ∈ ℂ[A, B]` there is a finite set `E_P ⊆ ℚ⁺ × ℂ^×` (the slopes `q` of the faces of positive
   slope of the Newton polygon of `P`, with the nonzero roots `c` of the face polynomials `P_q`) such
   that, for `a, b ∈ 𝔐 ∖ 0`, the leading term `rv(P(a, b))` only depends on `(rv(a), rv(b))` as long

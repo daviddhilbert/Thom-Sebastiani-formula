@@ -22,12 +22,14 @@ and status are in `TARGETS.md`.
   maximal ideal: perturbation bounds for the valuation, the faces of positive slope of the Newton
   polygon, the face polynomials, and residues of their values at units (roots in the residue field are
   complex).
-* `Exceptional.lean` (Definition 5.3, Proposition 5.4, the closing remarks, (5.8)): done. Definability of
+* `Exceptional.lean` (Definition 5.2, Proposition 5.3, the closing remarks, (5.6)): done. Definability of
   the sets `Ω_{q,c}`, `Ω_q` and of the exact fibers over `ℂ`; Lemma 3.2 over `ℂ` on the exact fibers,
   Lemma 3.1 on the domains and designated maps of the families, `leadingTerm_off_omega`, and the
   restriction of a presentation to the parameters in `Ω`.
-* Remark 5.2: not formalized: a remark the paper does not use (it assumes an embedded resolution of `gf`).
+* The remark on walls from an embedded resolution (Remark 5.2 of an earlier version of the paper, since
+  removed from it): not formalized: a remark the paper did not use (it assumed an embedded resolution of
+  `gf`).
 
-Every row of `TARGETS.md` is proved except Remark 5.2 (not formalized); `lake build` and the axiom
+Every row of `TARGETS.md` is proved except the removed remark (not formalized); `lake build` and the axiom
 audit pass (709 declarations of the formalization, 19 December 2026). No warning comes from the
 Section 5 files.

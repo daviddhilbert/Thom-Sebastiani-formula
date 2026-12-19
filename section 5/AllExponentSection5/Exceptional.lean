@@ -1,14 +1,14 @@
 import AllExponentSection5.Walls
 import AllExponentSection5.NewtonFaces
 
-/-! # Section 5.2: exceptional pairs (Definition 5.3, Proposition 5.4)
+/-! # Section 5.2: exceptional pairs (Definition 5.2, Proposition 5.3)
 
 Here `A ⊆ VF^n` and `g, f : A → VF` are definable over `ℂ` (in the paper, the tube `𝒳` and the
 functions `g`, `f`).
 
 * `exactFibres A g f`: the family of exact fibers `X_{a,b} = {x ∈ A : g(x) = a, f(x) = b}`, as its
   total space `{((a, b), x)} ⊆ VF² × VF^n`.
-* **Definition 5.3** (`UniformExactPresentation A g f Ω`, `AdmitsUniformExactPresentation`): for
+* **Definition 5.2** (`UniformExactPresentation A g f Ω`, `AdmitsUniformExactPresentation`): for
   `Ω ⊆ RV²` definable over `ℂ`, finitely many families `U_{ν,u,w}` of objects of `RV[*]` indexed by
   `(u, w) ∈ Ω`, and families of bijections `X_{a,b} → ⨆_ν 𝕃 U_{ν,rv(a),rv(b)}` indexed by the
   `(a, b)` with `(rv(a), rv(b)) ∈ Ω`, all definable over `ℂ`. As in Lemma 3.2
@@ -19,7 +19,7 @@ functions `g`, `f`).
   `RV₀^m` with the same designated map), so that `U_{ν,u,w}` is well defined; the bijections may
   depend on `(a, b)`. Whether the exact fiber is empty then only depends on `(u, w)`
   (`UniformExactPresentation.fibre_nonempty_iff`).
-* **Proposition 5.4** (`proposition_5_4`): there is a finite set `E ⊆ ℚ⁺ × ℂ^×` such that `(g, f)`
+* **Proposition 5.3** (`proposition_5_3`): there is a finite set `E ⊆ ℚ⁺ × ℂ^×` such that `(g, f)`
   admits a uniform exact presentation on the complement of `⋃_{(q,c) ∈ E} Ω_{q,c}` in `(RV^{∘∘})²`
   (`omegaOffE E`).
 * The closing remarks of the section: the sets `Ω_{q,c}` are pairwise disjoint
@@ -27,7 +27,7 @@ functions `g`, `f`).
   `(q, c) ∉ E` there is a uniform exact presentation on `Ω_{q,c}`
   (`admits_omegaSet_of_not_mem`), and for `q ∉ pr₁ E` on `Ω_q`
   (`admits_omegaSlope_of_not_mem`); `W_ex = pr₁ E`, `W = W_sl ∪ W_ex`, `ρ(g, f) = max({0} ∪ W)`
-  (5.8) (`wallsEx`, `wallsAll`, `rhoGF`); the set of pairs `(q, c)` without a uniform exact
+  (5.6) (`wallsEx`, `wallsAll`, `rhoGF`); the set of pairs `(q, c)` without a uniform exact
   presentation on `Ω_{q,c}` is intrinsic (`exceptionalPairs`) and contained in `E`
   (`exceptionalPairs_subset`). -/
 
@@ -198,7 +198,7 @@ def omegaOffEDef (E : Finset (ℚ × ℂ)) : GammaGroundDefSet ambient.hc C_base
 def omegaSlopeDef (q : ℚ) : GammaGroundDefSet ambient.hc C_base (rawRVSpace (M := 𝕌) 2) :=
   ⟨omegaSlope q, omegaSlope_definable q⟩
 
-/-! ## Exact fibers and Definition 5.3 -/
+/-! ## Exact fibers and Definition 5.2 -/
 
 variable {n : ℕ} (A : GammaGroundDefSet ambient.hc C_base (rawMixedSpace (M := 𝕌) n 0))
   (g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpace (M := 𝕌) 1)))
@@ -256,7 +256,7 @@ def noLabels {Q : SpecialTransformations.DefinableGeometry.Space LRV 𝕌}
     · rintro ⟨x, hx, _⟩
       exact ⟨hx ▸ x.property, Set.mem_univ _⟩
 
-/-- **Definition 5.3 (uniform exact presentations).** Let `Ω ⊆ RV²` be definable over `ℂ`. A uniform
+/-- **Definition 5.2 (uniform exact presentations).** Let `Ω ⊆ RV²` be definable over `ℂ`. A uniform
 exact presentation of `(g, f)` on `Ω` consists of, definable over `ℂ`:
 
 * finitely many families `U_{ν,u,w}` of objects of `RV[*]`, indexed by `(u, w) ∈ Ω` (the families
@@ -283,7 +283,7 @@ structure UniformExactPresentation (Ω : GammaGroundDefSet ambient.hc C_base (ra
     (fun i => rvU (ab i)) ∈ Ω.carrier →
     ∀ ξ, (ab, ξ) ∈ (P ν).family.domain.carrier → (P ν).family.volume (ab, ξ) = (P ν).family.volume (ab', ξ)
 
-/-- `(g, f)` admits a uniform exact presentation on `Ω` (Definition 5.3). -/
+/-- `(g, f)` admits a uniform exact presentation on `Ω` (Definition 5.2). -/
 def AdmitsUniformExactPresentation (Ω : GammaGroundDefSet ambient.hc C_base (rawRVSpace (M := 𝕌) 2)) :
     Prop :=
   Nonempty (UniformExactPresentation A g f Ω)
@@ -330,7 +330,7 @@ theorem UniformExactPresentation.fibre_nonempty_iff
   rw [nonempty ab hΩ, nonempty ab' (hrv ▸ hΩ)]
   exact exists_congr fun ν => exists_congr fun ξ => _U.uniform_domain ν ab ab' hrv hΩ ξ
 
-/-! ## Proposition 5.4 -/
+/-! ## Proposition 5.3 -/
 
 private theorem parameterRV_definable
     (Ω : GammaGroundDefSet ambient.hc C_base (rawRVSpace (M := 𝕌) 2))
@@ -455,11 +455,11 @@ private theorem omegaOffE_anti {E E' : Finset (ℚ × ℂ)} (h : E ⊆ E') :
     omegaOffE E' ⊆ omegaOffE E :=
   fun _ hw => ⟨hw.1, fun e he => hw.2 e (h he)⟩
 
-/-- **Proposition 5.4 (exceptional pairs).** There is a finite set `E = E(g, f) ⊆ ℚ⁺ × ℂ^×` such that
+/-- **Proposition 5.3 (exceptional pairs).** There is a finite set `E = E(g, f) ⊆ ℚ⁺ × ℂ^×` such that
 `(g, f)` admits a uniform exact presentation on the complement of `⋃_{(q,c) ∈ E} Ω_{q,c}` in
 `(RV^{∘∘})²`, where `Ω_{q,c} = {(u, w) ∈ RV² : vrv(u), vrv(w) > 0, w^r = c u^p}` for `q = p/r` in
 lowest terms. -/
-theorem proposition_5_4 : ∃ E : Finset (ℚ × ℂ), (∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0) ∧
+theorem proposition_5_3 : ∃ E : Finset (ℚ × ℂ), (∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0) ∧
     AdmitsUniformExactPresentation A g f (omegaOffEDef E) := by
   obtain ⟨N, P, hdisjoint, hcover⟩ := lemma_3_2_C (exactFibres A g f) (noLabels (exactFibres A g f))
   choose Ed hEd hdomain using fun ν => rvFibres_off_omega (P ν).family.domain
@@ -486,7 +486,7 @@ theorem proposition_5_4 : ∃ E : Finset (ℚ × ℂ), (∀ e ∈ E, 0 < e.1 ∧
     exact hvolume ν ab ab' hrv
       (omegaOffE_anti ((Finset.subset_union_right).trans (hsub ν)) hΩ) ξ hξ.1
 
-/-! ## After Proposition 5.4 -/
+/-! ## After Proposition 5.3 -/
 
 private theorem omegaCoefficient_ne_zero {q : ℚ} {c : ℂ} {uw : Fin 2 → RV0U}
     (h : uw ∈ omegaSet q c) : c ≠ 0 := by
@@ -573,7 +573,7 @@ theorem admitsUniformExactPresentation_mono
   · intro ν ab ab' hrv hΩ' ξ hξ
     exact U.uniform_volume ν ab ab' hrv (h hΩ') ξ hξ.1
 
-/-- For a set `E` as in Proposition 5.4 and `(q, c) ∈ ℚ⁺ × ℂ` with `(q, c) ∉ E`, the set `Ω_{q,c}` is
+/-- For a set `E` as in Proposition 5.3 and `(q, c) ∈ ℚ⁺ × ℂ` with `(q, c) ∉ E`, the set `Ω_{q,c}` is
 disjoint from all `Ω_{q',c'}` with `(q', c') ∈ E`, so `(g, f)` admits a uniform exact presentation on
 `Ω_{q,c}`. -/
 theorem admits_omegaSet_of_not_mem {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0)
@@ -587,7 +587,7 @@ theorem admits_omegaSet_of_not_mem {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 
   have hne : (q, c) ≠ (e.1, e.2) := fun h => hqc (h.symm ▸ he)
   exact Set.disjoint_left.mp (omegaSet_disjoint hq (hE e he).1 hne) hu heω
 
-/-- For a set `E` as in Proposition 5.4 and a slope `q ∈ ℚ⁺` that is not the first coordinate of an
+/-- For a set `E` as in Proposition 5.3 and a slope `q ∈ ℚ⁺` that is not the first coordinate of an
 element of `E`, `(g, f)` admits a uniform exact presentation on `Ω_q`. -/
 theorem admits_omegaSlope_of_not_mem {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0)
     (hP : AdmitsUniformExactPresentation A g f (omegaOffEDef E)) {q : ℚ} (hq : 0 < q)
@@ -601,23 +601,23 @@ theorem admits_omegaSlope_of_not_mem {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E
     (hE e he).1 heω)
   exact hqE (Finset.mem_image.mpr ⟨e, he, hqe.symm⟩)
 
-/-- `W_ex = pr₁ E` (5.8). -/
+/-- `W_ex = pr₁ E` (5.6). -/
 def wallsEx (E : Finset (ℚ × ℂ)) : Finset ℚ := E.image Prod.fst
 
-/-- `W = W_sl ∪ W_ex` (5.8). -/
+/-- `W = W_sl ∪ W_ex` (5.6). -/
 def wallsAll (Wsl : Finset ℚ) (E : Finset (ℚ × ℂ)) : Finset ℚ := Wsl ∪ wallsEx E
 
-/-- `ρ(g, f) = max({0} ∪ W)` (5.8). -/
+/-- `ρ(g, f) = max({0} ∪ W)` (5.6). -/
 def rhoGF (Wsl : Finset ℚ) (E : Finset (ℚ × ℂ)) : ℚ :=
   (insert 0 (wallsAll Wsl E)).max' (Finset.insert_nonempty _ _)
 
-/-- The choices of (5.8) exist: a set `W_sl` of Proposition 5.1 (for `A`, `g`, `f` regarded over
-`𝕊₀`) and a set `E` of Proposition 5.4. -/
+/-- The choices of (5.6) exist: a set `W_sl` of Proposition 5.1 (for `A`, `g`, `f` regarded over
+`𝕊₀`) and a set `E` of Proposition 5.3. -/
 theorem wallData_exists : ∃ (Wsl : Finset ℚ) (E : Finset (ℚ × ℂ)),
     IsSliceWallSet (setCToS0 A) (mapCToS0 g) (mapCToS0 f) Wsl ∧ (∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0) ∧
       AdmitsUniformExactPresentation A g f (omegaOffEDef E) := by
   obtain ⟨Wsl, hWsl⟩ := proposition_5_1_a (setCToS0 A) (mapCToS0 g) (mapCToS0 f)
-  obtain ⟨E, hE, hP⟩ := proposition_5_4 A g f
+  obtain ⟨E, hE, hP⟩ := proposition_5_3 A g f
   exact ⟨Wsl, E, hWsl, hE, hP⟩
 
 /-- The set of pairs `(q, c) ∈ ℚ⁺ × ℂ^×` for which `(g, f)` admits no uniform exact presentation on
@@ -626,7 +626,7 @@ def exceptionalPairs : Set (ℚ × ℂ) :=
   {e | 0 < e.1 ∧ e.2 ≠ 0 ∧ ¬ AdmitsUniformExactPresentation A g f (omegaSetDef e.1 e.2)}
 
 /-- The set of pairs `(q, c)` for which no uniform exact presentation exists on `Ω_{q,c}` is
-contained in every set `E` of Proposition 5.4. -/
+contained in every set `E` of Proposition 5.3. -/
 theorem exceptionalPairs_subset {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0)
     (hP : AdmitsUniformExactPresentation A g f (omegaOffEDef E)) : exceptionalPairs A g f ⊆ ↑E := by
   rintro ⟨q, c⟩ ⟨hq, _, h⟩
@@ -635,7 +635,7 @@ theorem exceptionalPairs_subset {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 <
 
 /-- The set of exceptional pairs is finite. -/
 theorem exceptionalPairs_finite : (exceptionalPairs A g f).Finite := by
-  obtain ⟨E, hE, hP⟩ := proposition_5_4 A g f
+  obtain ⟨E, hE, hP⟩ := proposition_5_3 A g f
   exact E.finite_toSet.subset (exceptionalPairs_subset A g f hE hP)
 
 end AllExponent.Section5

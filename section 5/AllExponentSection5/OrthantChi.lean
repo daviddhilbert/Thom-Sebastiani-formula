@@ -3,7 +3,7 @@ import AllExponentSection5.Walls
 /-! # Section 5.1: slices of open orthants
 
 For nonnegative integral weights `α, β ∈ ℕ^k` (the values on the generators `e_j` of the open orthant
-`Γ_{>0}^k` of the two value functions, as in the proof of Proposition 5.1 and in Remark 5.2) put
+`Γ_{>0}^k` of the two value functions, as in the proof of Proposition 5.1) put
 
   `D_s = {t ∈ Γ_{>0}^k : α · t = 1, β · t = s}` (`orthantSlice α β 1 s`).
 

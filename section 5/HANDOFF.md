@@ -42,23 +42,25 @@
   * `omegaOffE E`, `omegaSlope q` (`Ω_q`), with the definable versions `omegaSetDef`, `omegaOffEDef`,
     `omegaSlopeDef`;
   * `exactFibres A g f` (`{((a, b), x) : g(x) = a, f(x) = b}`), `UniformExactPresentation A g f Ω`
-    (Definition 5.3; fields `N`, `P ν : LabelledLiftPiece`, `disjoint`, `cover`, `uniform_domain`,
+    (Definition 5.2; fields `N`, `P ν : LabelledLiftPiece`, `disjoint`, `cover`, `uniform_domain`,
     `uniform_volume`), `AdmitsUniformExactPresentation`, `UniformExactPresentation.fibre_nonempty_iff`;
-  * `proposition_5_4`; `omegaSet_disjoint`, `omegaSet_subset_omegaSlope`,
+  * `proposition_5_3`; `omegaSet_disjoint`, `omegaSet_subset_omegaSlope`,
     `admitsUniformExactPresentation_mono`, `admits_omegaSet_of_not_mem` (a presentation on `Ω_{q,c}`
     for `(q, c) ∉ E`), `admits_omegaSlope_of_not_mem` (on `Ω_q` for `q ∉ pr₁ E`: the input of the
     equal-order region of Section 7 off the exceptional slopes);
-  * (5.8): `wallsEx E = W_ex`, `wallsAll Wsl E = W`, `rhoGF Wsl E = ρ(g, f)`; `wallData_exists` (a set
-    `W_sl` for `A`, `g`, `f` regarded over `𝕊₀` and a set `E` of Proposition 5.4 together);
+  * (5.6): `wallsEx E = W_ex`, `wallsAll Wsl E = W`, `rhoGF Wsl E = ρ(g, f)`; `wallData_exists` (a set
+    `W_sl` for `A`, `g`, `f` regarded over `𝕊₀` and a set `E` of Proposition 5.3 together);
     `exceptionalPairs`, `exceptionalPairs_subset`, `exceptionalPairs_finite`.
-* Remark 5.2 is not formalized: a remark the paper does not use (it assumes an embedded resolution of `gf`).
+* The remark on walls from an embedded resolution (Remark 5.2 of an earlier version of the paper, since
+  removed from it) is not formalized: a remark the paper did not use (it assumed an embedded resolution
+  of `gf`).
 
 ## Notes for later sections
 
-* Proposition 5.1 is over `𝕊₀`, Proposition 5.4 over `ℂ`: for the tube and polynomial functions (over
+* Proposition 5.1 is over `𝕊₀`, Proposition 5.3 over `ℂ`: for the tube and polynomial functions (over
   `ℂ`), apply Proposition 5.1 to `setCToS0 A`, `mapCToS0 g`, `mapCToS0 f`, as `wallData_exists` does.
 * `W_sl`, `E`, `W` and `ρ(g, f)` are not single objects: theorems should take any `Wsl` with
-  `IsSliceWallSet` and any `E` with the property of Proposition 5.4 (as hypotheses), as the paper's
+  `IsSliceWallSet` and any `E` with the property of Proposition 5.3 (as hypotheses), as the paper's
   statements do ("depend on the choices in the proofs"). The jumps and `exceptionalPairs` are intrinsic.
 * Refinement invariance of `stepIntegral` (equal for walls `W ⊆ W'` when the function is constant off
   both) is a private lemma of `Walls.lean` (`stepIntegral_refine`); it can be made public (removing
