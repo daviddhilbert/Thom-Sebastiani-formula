@@ -15,3 +15,53 @@
 * Check a module with `lake build +AllExponentSection5.<Module>` (or `lake env lean <file>`), and
   the whole library with `lake build` and `lake env lean verification/AxiomAudit.lean`. The audit
   allows only `propext`, `Classical.choice` and `Quot.sound`.
+
+## What later sections use from Section 5
+
+* `Basic`: `setCToS0 A`, `mapCToS0 h` (data over `ℂ` regarded over `𝕊₀`; `mapCToS0_apply`),
+  `ratPoint q` (`{q} ⊆ Γ`, `isRationalPolyhedralSet_ratPoint`), `milnorOnValues A h φ I hI`
+  (`𝒮_h([v(φ) ∈ I])`).
+* `Walls` (for `A`, `g`, `f` over `𝕊₀`):
+  * the slice functions `sliceG A g f s = A_g(s)`, `sliceF A g f s = A_f(s)`,
+    `sliceFTilde A g f t = Ã_f(t)`, `sliceFTilde_eq_sliceF_inv`;
+  * step functions: `ConstantOffWalls W F` (constant on the open intervals of `ℚ⁺` between walls; for
+    any value type), `cellReps W`, `posCell W r`, `stepIntegral W F I` (`∫_I F dχ_b`);
+  * `IsSliceWallSet A g f W` (a set `W_sl`), `proposition_5_1_a` (one exists), `proposition_5_1_b`
+    (`𝒮_g([v(f) ∈ I]) = stepIntegral W A_g I` and `𝒮_f([v(g) ∈ I]) = stepIntegral W⁻¹ Ã_f I` for every
+    rational polyhedral `I ⊆ Γ_{>0}` and every such `W`), `proposition_5_1` (both together);
+  * the jumps: `leftLimit F w = F(w⁻)`, `rightLimit F w = F(w⁺)`, `leftLimit_eq`, `rightLimit_eq`
+    (their values from any set of walls), `jumpG A g f w = J_g(w)`, `jumpF A g f w = J_f(w)`,
+    `jumpG_eq_zero_of_not_mem`, `jumpF_eq_zero_of_not_mem`; `nonLocallyConstant`,
+    `nonLocallyConstant_subset`. The tails of Section 6 are `stepIntegral` over `(q, ∞)`, `(0, 1/q]`,
+    `(0, ∞)`, to be written as sums of jumps.
+* `OrthantChi`: `orthantSlice α β x y` (`{t ∈ Γ_{>0}^k : α·t = x, β·t = y}`), `orthantWalls`,
+  `orthantSlice_chi_constant`, `orthantSlice_inv_chi_constant`.
+* `NewtonFaces`: `rvPosSq` (`(RV^{∘∘})²`), `omegaSet q c` (`Ω_{q,c}`), `leadingTerm_off_omega` (for
+  `P ∈ ℂ[A, B]`, `rv(P(a, b))` only depends on `(rv(a), rv(b))` off finitely many `Ω_{q,c}`).
+* `Exceptional` (for `A`, `g`, `f` over `ℂ`):
+  * `omegaOffE E`, `omegaSlope q` (`Ω_q`), with the definable versions `omegaSetDef`, `omegaOffEDef`,
+    `omegaSlopeDef`;
+  * `exactFibres A g f` (`{((a, b), x) : g(x) = a, f(x) = b}`), `UniformExactPresentation A g f Ω`
+    (Definition 5.3; fields `N`, `P ν : LabelledLiftPiece`, `disjoint`, `cover`, `uniform_domain`,
+    `uniform_volume`), `AdmitsUniformExactPresentation`, `UniformExactPresentation.fibre_nonempty_iff`;
+  * `proposition_5_4`; `omegaSet_disjoint`, `omegaSet_subset_omegaSlope`,
+    `admitsUniformExactPresentation_mono`, `admits_omegaSet_of_not_mem` (a presentation on `Ω_{q,c}`
+    for `(q, c) ∉ E`), `admits_omegaSlope_of_not_mem` (on `Ω_q` for `q ∉ pr₁ E`: the input of the
+    equal-order region of Section 7 off the exceptional slopes);
+  * (5.8): `wallsEx E = W_ex`, `wallsAll Wsl E = W`, `rhoGF Wsl E = ρ(g, f)`; `wallData_exists` (a set
+    `W_sl` for `A`, `g`, `f` regarded over `𝕊₀` and a set `E` of Proposition 5.4 together);
+    `exceptionalPairs`, `exceptionalPairs_subset`, `exceptionalPairs_finite`.
+* `ResolutionWalls` (Remark 5.2, not used by the paper): `NormalCrossingsTubes A g f` (the data an
+  embedded resolution yields; the step "resolution ⇒ these data" is not formalized),
+  `NormalCrossingsTubes.walls`, `remark_5_2_formula`, `remark_5_2`.
+
+## Notes for later sections
+
+* Proposition 5.1 is over `𝕊₀`, Proposition 5.4 over `ℂ`: for the tube and polynomial functions (over
+  `ℂ`), apply Proposition 5.1 to `setCToS0 A`, `mapCToS0 g`, `mapCToS0 f`, as `wallData_exists` does.
+* `W_sl`, `E`, `W` and `ρ(g, f)` are not single objects: theorems should take any `Wsl` with
+  `IsSliceWallSet` and any `E` with the property of Proposition 5.4 (as hypotheses), as the paper's
+  statements do ("depend on the choices in the proofs"). The jumps and `exceptionalPairs` are intrinsic.
+* Refinement invariance of `stepIntegral` (equal for walls `W ⊆ W'` when the function is constant off
+  both) is a private lemma of `Walls.lean` (`stepIntegral_refine`); it can be made public (removing
+  `private` changes no statement) if Section 6 needs it.
