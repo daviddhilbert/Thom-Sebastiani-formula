@@ -1,0 +1,1622 @@
+\documentclass[12pt]{amsart}
+\usepackage{amsthm,amssymb,mathtools,etoolbox}
+\usepackage[top=2.3cm,bottom=2.3cm,left=2cm,right=2cm]{geometry}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[colorlinks=true,allcolors=MidnightBlue]{hyperref}
+\allowdisplaybreaks
+\raggedbottom
+\let\mathscr\mathcal
+\setcounter{tocdepth}{1}
+\newenvironment{conditions}{\renewcommand{\labelenumi}{\textup{(\roman{enumi})}}\begin{enumerate}}{\end{enumerate}}
+\newenvironment{assertions}{\renewcommand{\labelenumi}{\textup{(\alph{enumi})}}\begin{enumerate}}{\end{enumerate}}
+\newcommand{\Sm}[1]{\mathscr S_{#1}}
+\newcommand{\Volt}{\Vol_t}
+\newcommand{\evt}{\mathrm{ev}_t}
+\newcommand{\Ld}{\mathbb L}
+\newcommand{\Torus}{{\mathbb G_m}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kang}{\ggk^{\bm 1}\Var_{\C}}
+\newcommand{\Kangtwo}{\ggk^{\bm 2}\Var_{\C}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\theoremstyle{plain}
+ \newtheorem{thm}{Theorem}[section]
+ \newtheorem{cor}[thm]{Corollary}
+ \newtheorem{lem}[thm]{Lemma}
+ \newtheorem{fact}[thm]{Fact}
+ \newtheorem{prop}[thm]{Proposition}
+ \newtheorem{cla}[thm]{Claim}
+ \newtheorem{conj}[thm]{Conjecture}
+\theoremstyle{definition}
+ \newtheorem{defn}[thm]{Definition}
+ \newtheorem{test}[thm]{Test}
+ \newtheorem{hyp}[thm]{Hypothesis}
+ \newtheorem{crit}[thm]{Criterion}
+ \newtheorem{axio}[thm]{Axiom}
+\theoremstyle{remark}
+ \newtheorem{rem}[thm]{Remark}
+ \newtheorem{ques}[thm]{Question}
+ \newtheorem{quess}[thm]{Questions}
+ \newtheorem{ter}[thm]{Terminology}
+ \newtheorem{nota}[thm]{Notation}
+ \newtheorem{conv}[thm]{Convention}
+ \newtheorem{exam}[thm]{Example}
+
+ \numberwithin{equation}{section}
+ \renewcommand{\theequation}{\thesection.\arabic{equation}}
+
+\newtheorem*{incla}{Claim}
+\newtheorem*{sta}{\textbf{\textup{Claim}} $(\star)$}
+
+\theoremstyle{plain}
+\newtheorem*{theo}{Main Theorem}
+
+\DeclareMathOperator{\VF}{VF}
+\DeclareMathOperator{\ACVF}{ACVF}
+\DeclareMathOperator{\RV}{RV}
+\DeclareMathOperator{\DC}{DC}
+\DeclareMathOperator{\MM}{\mdl M}
+\DeclareMathOperator{\LL}{\mathcal{L}}
+\DeclareMathOperator{\OO}{\mdl O}
+\DeclareMathOperator{\II}{\mathcal{I}}
+\DeclareMathOperator{\CC}{\mathcal{C}}
+\DeclareMathOperator{\UU}{\mathfrak{U}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\otp}{otp}
+ \DeclareMathOperator{\ann}{Ann}
+ \DeclareMathOperator{\ran}{ran}
+ \DeclareMathOperator{\dom}{dom}
+ \DeclareMathOperator{\cod}{cod}
+ \DeclareMathOperator{\id}{id}
+ \DeclareMathOperator{\ad}{AD}
+ \DeclareMathOperator{\ed}{ED}
+ \DeclareMathOperator{\cd}{CD}
+ \DeclareMathOperator{\Th}{Th}
+ \DeclareMathOperator{\tp}{tp}
+ \DeclareMathOperator{\Hom}{Hom}
+ \DeclareMathOperator{\im}{im}
+ \DeclareMathOperator{\lh}{lh}
+ \DeclareMathOperator{\lcm}{lcm}
+ \DeclareMathOperator{\spec}{Spec}
+ \DeclareMathOperator{\ck}{coker}
+ \DeclareMathOperator{\aut}{Aut}
+ \DeclareMathOperator{\ext}{Ext}
+ \DeclareMathOperator{\maxlim}{max\,lim}
+ \DeclareMathOperator{\td}{tr\,deg}
+ \DeclareMathOperator{\tc}{tr\,cl}
+ \DeclareMathOperator{\ord}{Ord}
+ \DeclareMathOperator{\cha}{char}
+ \DeclareMathOperator{\ac}{\overline{ac}}
+ \DeclareMathOperator{\supp}{supp}
+ \DeclareMathOperator{\Graph}{Graph}
+ \DeclareMathOperator{\quot}{Quot}
+ \DeclareMathOperator{\acl}{acl}
+ \DeclareMathOperator{\dcl}{dcl}
+ \DeclareMathOperator{\pr}{pr}
+ \DeclareMathOperator{\alg}{ac}
+ \DeclareMathOperator{\avg}{avg}
+ \DeclareMathOperator{\tr}{tr}
+ \DeclareMathOperator{\mgl}{GL}
+\DeclareMathOperator{\msl}{SL}
+\DeclareMathOperator{\jcb}{Jcb}
+\DeclareMathOperator{\K}{\mathbb{k}}
+\DeclareMathOperator{\dvn}{div}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\res}{res}  % map into the residue field
+
+\def\Xint#1{\mathchoice
+{\XXint\displaystyle\textstyle{#1}}%
+{\XXint\textstyle\scriptstyle{#1}}%
+{\XXint\scriptstyle\scriptscriptstyle{#1}}%
+{\XXint\scriptscriptstyle\scriptscriptstyle{#1}}%
+\!\int}
+\def\XXint#1#2#3{{\setbox0=\hbox{$#1{#2#3}{\int}$}
+\vcenter{\hbox{$#2#3$}}\kern-.5\wd0}}
+\def\ddashint{\Xint=}
+\def\dashint{\Xint-}
+
+
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dS}{\mathbb{S}}
+\newcommand{\dO}{\mathbb{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\p}{$p$\nobreakdash}
+\newcommand{\omin}{$o$\nobreakdash}
+\newcommand{\bmin}{$b$\nobreakdash}
+\newcommand{\cmin}{$C$\nobreakdash}
+\newcommand{\vmin}{$V$\nobreakdash}
+\newcommand{\T}{$T$\nobreakdash}
+\newcommand{\NN}{$N$\nobreakdash}
+\newcommand{\aldash}{$\alpha$\nobreakdash}
+\newcommand{\bedash}{$\beta$\nobreakdash}
+\newcommand{\omdash}{$\omega$\nobreakdash}
+\newcommand{\gadash}{$\gamma$\nobreakdash}
+\newcommand{\lexp}[2]{{\vphantom{#2}}^{#1}{#2}}
+\newcommand{\dand}{\quad \text{and} \quad}
+\newcommand{\tand}{~\text{and}~}
+
+
+\newcommand{\gP}{\mathfrak{P}}
+\newcommand{\gR}{\mathfrak{R}}
+\newcommand{\gA}{\mathfrak{A}}
+\newcommand{\gB}{\mathfrak{B}}
+\newcommand{\gC}{\mathfrak{C}}
+\newcommand{\gD}{\mathfrak{D}}
+\newcommand{\gE}{\mathfrak{E}}
+\newcommand{\gF}{\mathfrak{F}}
+\newcommand{\gG}{\mathfrak{G}}
+\newcommand{\gH}{\mathfrak{H}}
+\newcommand{\gI}{\mathfrak{I}}
+\newcommand{\gJ}{\mathfrak{J}}
+\newcommand{\gM}{\mathfrak{M}}
+\newcommand{\gN}{\mathfrak{N}}
+\newcommand{\gO}{\mathfrak{O}}
+\newcommand{\gZ}{\mathfrak{Z}}
+\newcommand{\ga}{\mathfrak{a}}
+\newcommand{\gb}{\mathfrak{b}}
+\newcommand{\gc}{\mathfrak{c}}
+\newcommand{\gd}{\mathfrak{d}}
+\newcommand{\gee}{\mathfrak{e}}
+\newcommand{\gf}{\mathfrak{f}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\gh}{\mathfrak{h}}
+\newcommand{\gi}{\mathfrak{i}}
+\newcommand{\gj}{\mathfrak{j}}
+\newcommand{\gk}{\mathfrak{k}}
+\newcommand{\gl}{\mathfrak{l}}
+\newcommand{\gm}{\mathfrak{m}}
+\newcommand{\gn}{\mathfrak{n}}
+\newcommand{\go}{\mathfrak{o}}
+\newcommand{\gp}{\mathfrak{p}}
+\newcommand{\gq}{\mathfrak{q}}
+\newcommand{\gr}{\mathfrak{r}}
+\newcommand{\gs}{\mathfrak{s}}
+\newcommand{\gt}{\mathfrak{t}}
+\newcommand{\gu}{\mathfrak{u}}
+\newcommand{\gv}{\mathfrak{v}}
+\newcommand{\gw}{\mathfrak{w}}
+\newcommand{\gx}{\mathfrak{x}}
+\newcommand{\gy}{\mathfrak{y}}
+\newcommand{\gz}{\mathfrak{z}}
+
+\newcommand{\0}{\emptyset}
+
+
+\let\mathpzc\mathcal
+
+\newcommand{\disa}{\mathpzc a}
+\newcommand{\disb}{\mathpzc b}
+\newcommand{\disc}{\mathpzc c}
+\newcommand{\disd}{\mathpzc d}
+\newcommand{\dise}{\mathpzc e}
+\newcommand{\dish}{\mathpzc h}
+\newcommand{\diso}{\mathpzc o}
+\newcommand{\disr}{\mathpzc r}
+\newcommand{\diss}{\mathpzc s}
+\newcommand{\pM}{\mathpzc M}
+\newcommand{\pF}{\mathpzc F}
+\newcommand{\pL}{\mathpzc L}
+
+\newcommand{\dbra}[1]{% \llrrbracket{..}
+  \,[\mkern-6.8mu[\, #1 \,]\mkern-6.8mu]}
+\newcommand{\dpar}[1]{% \llrrparen{..}
+   (\mkern-4mu (#1 )\mkern-4mu )}
+
+\providecommand\given{}
+\newcommand\SetSymbol[1][]{%
+\nonscript \: #1 \vert
+\allowbreak
+\nonscript\:
+\mathopen{}}
+\DeclarePairedDelimiterX\set[1]\{\}{%
+\renewcommand\given{\SetSymbol[\delimsize]}
+#1
+}
+
+ \DeclarePairedDelimiter\abs{\lvert}{\rvert}
+ \newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\seq}[1]{\left<#1\right>}
+ \DeclarePairedDelimiterX\norm[1]\lVert\rVert{\ifblank{#1}{\:\cdot\:}{#1}}
+ \newcommand{\wt}[1]{\widetilde{#1}}
+ \newcommand{\wh}[1]{\widehat{#1}}
+ \newcommand{\usub}[2]{#1_{\textup{#2}}}
+ \newcommand{\dhat}[1]{\Hat{\Hat{#1}}}
+ \newcommand{\btd}{\bigtriangledown}
+ \newcommand{\btu}{\bigtriangleup}
+ \newcommand{\lan}[3]{\mathcal{L}_{#1 \textup{#2} #3}}
+ \newcommand{\psp}[3]{\prescript{#1}{#2}{#3}}
+
+\newcommand{\mdl}[1]{\mathcal{#1}}  % model; e.g. M
+\newcommand{\bo}[1]{\mathbf{#1}}    % boldface;
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\comp}{\thicksim}
+
+
+
+\newcommand{\limplies}{\rightarrow}
+\newcommand{\lfollows}{\rightarrow}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\ex}[1]{\exists #1 \;} % exists x ...
+\newcommand{\fa}[1]{\forall #1 \;} % forall x ...
+\newcommand{\lImplies}{\Rightarrow}
+\newcommand{\lFollows}{\Leftarrow}
+\newcommand{\lIff}{\Longleftrightarrow}
+
+\newcommand{\inot}{\mathord{\sim}}
+\newcommand{\lam}[1]{\lambda #1 \;} % lambda x ...
+
+\newcommand{\proves}{\vdash}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}
+
+\newcommand{\wtbo}[1]{\widetilde{\mathbf{#1}}}
+\newcommand{\rest}{\upharpoonright}
+\newcommand{\lbar}{\vec}
+\newcommand{\ulin}{\underline}
+\newcommand{\fun}{\longrightarrow}
+\newcommand{\efun}{\longmapsto}
+\newcommand{\sub}{\subseteq}
+\newcommand{\esub}{\preceq}
+\newcommand{\mi}{\smallsetminus}
+\newcommand{\xfun}{\xrightarrow}
+\newcommand{\dbar}[1]{\bar{\bar{#1}}}
+\newcommand{\dia}{\diamond}
+\newcommand{\colim}[1]{\underset{#1}{\text{colim}}\,}  %direct limit or colimit
+
+\newcommand{\dash}{\mathalpha{\mbox{-}}} % e.g. for Sigma^1_1-AC
+\newcommand{\goedel}[1]{\ulcorner #1 \urcorner}
+
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\concat}{\mathord{\hat{\;}}}
+
+\newbox\gnBoxA
+\newdimen\gnCornerHgt
+\setbox\gnBoxA=\hbox{$\ulcorner$}
+\global\gnCornerHgt=\ht\gnBoxA
+\newdimen\gnArgHgt
+
+\def\code #1{%
+        \setbox\gnBoxA=\hbox{$#1$}%
+        \gnArgHgt=\ht\gnBoxA%
+        \ifnum \gnArgHgt<\gnCornerHgt
+                \gnArgHgt=0pt%
+        \else
+                \advance \gnArgHgt by -\gnCornerHgt%
+        \fi
+        \raise\gnArgHgt\hbox{$\ulcorner$} \box\gnBoxA %
+                \raise\gnArgHgt\hbox{$\urcorner$}}
+
+\DeclareMathOperator{\mVF}{{\mu}{\VF}}
+\DeclareMathOperator{\mgVF}{{\mu} {\VF}}
+\DeclareMathOperator{\mRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mgRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mG}{{\mu}{\Gamma}}
+\DeclareMathOperator{\RES}{RES}
+\DeclareMathOperator{\mgRES}{{\mu}{\RES}}
+\DeclareMathOperator{\mRES}{{\mu}{\RES}}
+\DeclareMathOperator{\isp}{I_{sp}}
+\DeclareMathOperator{\misp}{\mu I_{sp}}
+\DeclareMathOperator{\mgisp}{{\mu}{I_{sp}}}
+\DeclareMathOperator{\mispdb}{\mu D_{sp}}
+\DeclareMathOperator{\mgispdb}{{\mu_{\Gamma}}{D_{sp}}}
+\DeclareMathOperator{\mgD}{{\mu}{\bb D}}
+\DeclareMathOperator{\mgE}{{\mu}{\bb E}}
+\DeclareMathOperator{\mgL}{{\mu}{\bb L}}
+\DeclareMathOperator{\mL}{{\mu}{\bb L}}
+\DeclareMathOperator{\vgRES}{{\vol_{\Gamma}}{\RES}}
+\newcommand{\maRV}[1]{{\mu_{#1}}{\RV}}
+\newcommand{\maG}[1]{{\mu_{#1}}{\Gamma}}
+\newcommand{\maRES}[1]{{\vol_{#1}}{\RES}}
+
+
+\DeclareMathOperator{\rv}{rv}
+\DeclareMathOperator{\sn}{sn}
+\DeclareMathOperator{\stan}{st}
+\DeclareMathOperator{\csn}{csn}
+\DeclareMathOperator{\rcsn}{\overline {csn}}
+\DeclareMathOperator{\vv}{val}
+\DeclareMathOperator{\orb}{orb}
+\DeclareMathOperator{\vs}{vs}
+\DeclareMathOperator{\mor}{Mor}
+\DeclareMathOperator{\gsk}{\mathbf{K}_+}
+\DeclareMathOperator{\ggk}{\mathbf{K}}
+\DeclareMathOperator{\sgsk}{!\mathbf{K}_+}
+\DeclareMathOperator{\sggk}{!\mathbf{K}}
+\DeclareMathOperator{\ob}{Ob}
+\DeclareMathOperator{\fn}{FN}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\fin}{fin}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\ispt}{I_{sp}^{\times}}
+\DeclareMathOperator{\mR}{\mathrm{R}}
+\DeclareMathOperator{\mC}{\mathrm{C}}
+\DeclareMathOperator{\hen}{HEN}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\vcr}{vcr}
+\DeclareMathOperator{\vrv}{vrv}
+\DeclareMathOperator{\RVH}{RVH}
+\DeclareMathOperator{\MON}{MON}
+\DeclareMathOperator{\can}{\mathbf{c}}
+\DeclareMathOperator{\wgt}{\mathbf w}
+\DeclareMathOperator{\pvf}{pr_{\VF}}
+\DeclareMathOperator{\prv}{pr_{\RV}}
+\DeclareMathOperator{\der}{d}
+\DeclareMathOperator{\mds}{mod}
+\DeclareMathOperator{\gal}{Gal}
+\DeclareMathOperator{\ito}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\RCVF}{RCVF}
+\DeclareMathOperator{\RCF}{RCF}
+\DeclareMathOperator{\db}{d \! b}
+\DeclareMathOperator{\bdd}{b \! d}
+\DeclareMathOperator{\var}{Var}
+\DeclareMathOperator{\TVF}{TVF}
+\DeclareMathOperator{\TRV}{TRV}
+\DeclareMathOperator{\TRES}{TRES}
+\DeclareMathOperator{\TCVF}{TCVF}
+\DeclareMathOperator{\RVV}{RV_\infty}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\lant}{\lan{T}{}{}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\LT}{$\lan{T}{}{}$\nobreakdash}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\gra}{Gr}
+\newcommand{\pard}[1]{\tfrac{\partial}{\partial x_{#1}}}
+\newcommand{\pardy}[1]{\tfrac{\partial}{\partial y_{#1}}}
+\newcommand{\ddx}{\tfrac{d}{d x}}
+\DeclareMathOperator{\bfk}{\bf k}
+\DeclareMathOperator{\BSA}{BSA_{\R}}
+\DeclareMathOperator{\puR}{\tilde \R}
+\DeclareMathOperator{\puC}{\tilde \C}
+\DeclareMathOperator{\abv}{\abs{\vv}}
+\newcommand{\ticvf}[1]{\text{T}_{#1}\text{CVF}}
+\DeclareMathOperator{\mzG}{{\mu_0}{\Gamma}}
+\DeclareMathOperator{\mzRES}{{\mu_0}{\RES}}
+\DeclareMathOperator{\mzRV}{{\mu_0}{\RV}}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\mmdl}{\mdl R_{\rv}}
+\DeclareMathOperator{\TG}{T\Gamma}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\RVar}{\R \kern -3.3 pt \Var}
+\DeclareMathOperator{\tRVar}{\tilde{\R} \kern -3.3 pt \Var}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tbk}{tbk}
+\DeclareMathOperator{\gdv}{{\ggk}^{\hat \delta}\var_{\R}}
+\DeclareMathOperator{\gmv}{{\ggk}^{\hat \mu}\var_{\C}}
+\DeclareMathOperator{\gsv}{{\ggk}^{\mu_2}\RVar}
+\DeclareMathOperator{\kuq}{{\K^{\times}} \cup \Q}
+\newcommand{\vta}{\vartheta}
+\newcommand{\vare}{\varepsilon}
+
+
+\begin{document}
+
+\title[A Thom-Sebastiani formula for all exponents]{A local Thom-Sebastiani formula\\ for all exponents}
+
+\date{Draft of 18 December 2026.}
+
+\begin{abstract}
+For two regular functions $g$, $f$ vanishing at a point of a smooth complex variety, we compute the motivic Milnor fiber of $g^N + f^M$, in the Grothendieck ring of varieties with good $\hat \mu$-actions, for all positive integers $N$, $M$. The formula consists of the terms of the local Thom-Sebastiani formula of Fichou and Yin, which is established there under the hypothesis that one exponent is sufficiently large relative to the other, together with three corrections: two sums of jumps of step functions attached to the valuative slices of $f$ and $g$, and a contact term supported on the ray of slope $N/M$. The jumps occur at finitely many walls, and the contact term vanishes for all slopes outside a finite set. Above the last wall all corrections vanish, which identifies the threshold of ``sufficiently large'' and removes it from the hypotheses of that formula, also for sums of several powers. The proofs use neither resolution of singularities nor cross-sections of the valuation: every term is a motivic volume in the sense of Forey and Yin over the field of complex Laurent series.
+\end{abstract}
+
+\maketitle
+
+\tableofcontents
+
+\section{Introduction}\label{sec:intro}
+
+Let $X$ be a smooth connected complex variety, $o \in X(\C)$ a point, and $f$, $g$ regular functions on $X$ that vanish at $o$ and are not identically zero near $o$. In \cite[\S~5]{FY} a local Thom-Sebastiani formula is established for composite functions of the form
+\[
+g^N + \sum_{2 \leq \imath \leq \ell} f^{m_\imath}, \quad m_2 \ll N \ll m_3 \ll \ldots \ll m_\ell.
+\]
+It expresses the motivic Milnor fiber of the composite function through the motivic Milnor fibers of $f$, $g$ and of their restrictions to valuative slices, combined by convolution operators. The formula is stated in a ring of varieties over $\G_m$ with $\G_m$-actions, which is isomorphic to the ring $\gmv$ of varieties with good $\hat \mu$-actions \cite[Remark~5.11]{FY}. The proof is free of resolution of singularities. It uses the hypothesis that each exponent is sufficiently large relative to the preceding ones \cite[Hypothesis~5.35]{FY} at two places: to manufacture an object with well-defined angular components out of a pair of functions \cite[Remark~5.25]{FY}, and to make two tails of the integral vanish \cite[Lemma~5.33]{FY}. The threshold is obtained by compactness and is not explicit. For $\ell = 2$ and $m_2 = 1$ the formula is related to the local Thom-Sebastiani formula of Guibert, Loeser and Merle \cite[Corollary~5.16]{guibert2006}, see \cite[(5.17)--(5.19)]{FY}.
+
+In this paper we remove that hypothesis. The main result computes the motivic Milnor fiber of $g^N + f^M$ for \emph{all} positive integers $N$, $M$. To state it, write
+\[
+q = N/M = p/r, \quad \gcd(p, r) = 1, \quad d = \gcd(N, M), \quad (N, M) = (dp, dr).
+\]
+Following Forey and Yin \cite{FoY}, we regard the tube of $o$ as a definable set over the field $\C \dpar t$ of complex Laurent series. For a definable set $D$ in the tube and a function $h$ we write
+\[
+\Sm{h}([D]) = \Vol(\set{x \in D \given \rv(h(x)) = \rv(t)}) \in \gmv
+\]
+for the motivic volume \cite[Notation~5.3]{FoY} of the part of the nonarchimedean Milnor fiber of $h$ that lies in $D$. If $h$ is a regular function on $X$ that vanishes at $o$ and is not identically zero near $o$, then, by \cite[Theorem~8.11 and Remark~8.14]{FoY}, the image of $\Sm{h} = \Sm{h}([\mdl X])$ in $\gmv[[\A]^{-1}]$ is the motivic Milnor fiber of $h$ at $o$ (Section~\ref{sec:milnor}). The two \emph{slice functions}
+\[
+A_g(s) = \Sm{g}([\vv(f) = s]), \quad A_f(s) = \Sm{f}([\vv(g) = 1/s]), \quad s \in \Q^+,
+\]
+are step functions of $s$ with finitely many walls (Proposition~\ref{prop:step}). Their jumps at a wall $w$ are
+\[
+J_g(w) = A_g(w) - A_g(w^-), \quad J_f(w) = A_f(w) - A_f(w^+),
+\]
+where $w^-$ and $w^+$ denote values on the open intervals immediately to the left and to the right of $w$. The remaining terms are as follows.
+\begin{itemize}
+  \item $R_n$ is the operator on $\gmv$ induced by $Y \efun \mu_{kn} \times^{\mu_k} Y$ for an action factoring through $\mu_k$ (Section~\ref{sec:Rm}).
+  \item $B_{N,M}$ is the angular class of the slice $\vv(g^N) = \vv(f^M) = 1$ that retains both leading terms, an element of the Grothendieck ring of the angular category of \cite[Definition~5.14]{FY}. It is defined for all exponents, and it agrees with the corresponding input of \cite[Theorem~5.37]{FY} whenever the latter is defined (Remark~\ref{rem:typo}).
+  \item $\Psi$ is the convolution operator: the operator $\Pi$ of \cite[Definition~5.16]{FY}, followed by the evaluation of the output at $\rv(t)$ and the motivic volume (Section~\ref{sec:conv}).
+  \item $K_q(d)$ is a contact term on the ray of slope $q$, defined in Definition~\ref{defn:contact}.
+\end{itemize}
+
+\begin{theo}
+Let $N$, $M$ be positive integers. Then:
+\begin{assertions}
+  \item in $\gmv$,
+  \begin{equation}\label{intro:all}
+  \begin{aligned}
+  \Sm{g^N + f^M} &= \Sm{g^N}([Z_f]) + \Sm{f^M} - \Psi(B_{N,M}) \\
+   &\quad + \sum_{w > q} R_N J_g(w) - \sum_{w \geq q} R_M J_f(w) + K_q(d);
+  \end{aligned}
+  \end{equation}
+  \item the jumps $J_g(w)$, $J_f(w)$ vanish for all but finitely many $w$;
+  \item there is a finite set $W \sub \Q^+$, depending only on $f$ and $g$ and containing the walls of $A_g$ and $A_f$, such that $K_q(d) = 0$ for all $d$ whenever $q \notin W$;
+  \item if $q$ is larger than every element of $W$, then all corrections vanish, and (\ref{intro:all}) is the local Thom-Sebastiani formula of \cite[Theorem~5.37]{FY} for $\ell = 2$.
+\end{assertions}
+\end{theo}
+
+The three corrections have a transparent origin. The tube of $o$ in the valued field is cut into the region where $g^N$ dominates, the region where $f^M$ dominates, and the region where the two have the same order. On the first two regions, \cite{FY} shows that only the exact zero sets $Z_f$, $Z_g$ contribute when the exponent is large: the rest of each region is an integral over a ray of valuations, which has bounded Euler characteristic zero once the integrand is constant along it. For arbitrary exponents the integrand is a step function, and the bounded Euler characteristic of the ray picks up exactly its jumps. The different inequalities $w > q$ and $w \geq q$ record the different endpoint conventions of the two tails. On the region of equal order, the leading terms either do not cancel, which gives the dotted part of $\Psi(B_{N,M})$, or they cancel, which forces the ratio $f^r / g^p$ to have residue a $d$th root of $-1$. The contact term measures the difference between the actual contribution of this cancellation tube and the doubly dotted part of $\Psi(B_{N,M})$, which is what the formula of \cite{FY} predicts for it.
+
+For several powers the same argument gives a formula in the arrangement of \cite[Theorem~5.37]{FY}, which only requires $N / m_2$ to lie above the last wall and puts no condition on $m_3, \ldots, m_\ell$ (Theorem~\ref{thm:many}). In particular, the hypothesis $N \ll m_3 \ll \ldots \ll m_\ell$ of \cite[Hypothesis~5.35]{FY} is not needed.
+
+No cross-section of the valuation is used. In \cite{FY} the angular classes are realized as varieties through a twistback construction, which depends on a reduced cross-section. Here, as in \cite{FoY}, every term is the motivic volume of a definable set over $\C \dpar t$, or the image under such a volume of an angular class defined over $\C$ and the rational numbers. The $\hat \mu$-actions are those of the Galois group of the Puiseux field over $\C \dpar t$, read off in Kummer coordinates \cite[Remark~7.2]{FoY:Fubini}. Section~\ref{sec:compare} explains how the formulas match those of \cite{FY}.
+
+\subsection*{Conventions}
+We use the notation of \cite{FoY} and \cite[\S~5]{FY} throughout, with the exceptions stated in Section~\ref{sec:prelim}. Statements of \cite{FoY} and \cite{FoY:Fubini} are cited by their numbers in the revisions named in the bibliography.
+
+\section{Preliminaries}\label{sec:prelim}
+
+\subsection{The ground and the tube}
+As in \cite[\S~7]{FoY:Fubini}, we work in a sufficiently saturated and strongly homogeneous elementary extension $\bb U$ of the field $\puC$ of complex Puiseux series. This is the setting of \cite[\S\S~2--4]{FoY}, with the ground of \cite[Notation~5.2]{FoY}. The comparison $\Theta$ below is constructed in \cite{FoY} on the points of $\puC$, and by \cite[Remark~7.1]{FoY:Fubini} it is transported to $\bb U$. The language has the two sorts $\VF$ and $\RV$, and no cross-section of the valuation is named. The valuation is normalized by $\vv(t) = 1$, and the value group of $\puC$ is identified with $\Q$.
+
+The ground is $\bb S = \C \dpar t$: unless additional parameters are indicated, \emph{definable} means definable over $\bb S$. Every rational number is definable over $\bb S$, as the unique solution of $N\gamma = a\vv(t)$, and $\rv(t) \in \RV(\bb S)$. We also use the smaller base $\bb S_0 = \C \cup \Q$ of \cite[\S~5]{FY}: a set is \emph{definable over $\bb S_0$} if it is definable by a formula whose parameters are complex numbers in the sort $\VF$ and rational numbers in the imaginary sort $\Gamma$. Such a set is definable over $\bb S$. The categories of \cite[\S~5]{FY} are formulated in $\puC$; since $\puC$ is an elementary substructure of $\bb U$, they are equivalent to the corresponding categories in $\bb U$, which we use instead.
+
+We write
+\[
+\vv : \VF^\times \fun \Gamma, \quad \rv : \VF \fun \RV_0 = \RV \cup \{0\}, \quad \vrv : \RV \fun \Gamma,
+\]
+and $\vv(0) = \infty$. As in \cite{FoY:Fubini}, we also write $\RV^\times$ for $\RV$ where the absence of $0$ is to be stressed. For $u \in \RV$ and $\gamma \in \Gamma$, let $u^\sharp = \rv^{-1}(u)$, let $\gamma^\sharp \sub \RV$ be the set of leading terms of value $\gamma$, and let $\gamma^{\sharp\sharp} = \vv^{-1}(\gamma) \sub \VF$. For a set $E \sub \Gamma^k$ we write $E^\sharp = \vrv^{-1}(E) \sub (\RV^\times)^k$. The residue field is denoted by $\K$; it is identified with $\vrv^{-1}(0) \cup \{0\}$.
+
+Throughout, $X$ is a smooth connected complex variety, $o \in X(\C)$, and $f$, $g$ are regular functions on $X$ with $f(o) = g(o) = 0$, neither of which vanishes identically on a neighborhood of $o$. Since the discussion is local, we may assume that $X$ is affine, embedded in $\A^n$, and that $o = 0$. The \emph{tube} of $o$ is the set
+\[
+\mdl X = X(\MM) = \set{ x \in X(\VF) \given x \in \MM^n },
+\]
+which is definable over $\C$. By Hensel's lemma, an \'etale chart at $o$ identifies $\mdl X$ with $\MM^{\dim X}$ by a bijection definable over $\C$ \cite[\S~8.2]{FoY}. All definable sets considered below are subsets of $\mdl X$, possibly with additional $\RV$-coordinates.
+
+\subsection{Integration and the motivic volume}
+An object of $\VF_*$ is a definable subset of some $\VF^n \times \RV_0^m$ with finite fibers over $\VF^n$. An object of $\RV[k]$ is a pair $\bm U = (U, p)$, where $U$ is a definable subset of some $\RV_0^{m}$ and $p : U \fun (\RV^\times)^k$ is finite-to-one. Its lift is
+\[
+\bb L \bm U = \set{(u, y) \given u \in U,\ \rv(y) = p(u)} \sub U \times \VF^k.
+\]
+The morphisms of $\RV[k]$ are the definable bijections between the underlying sets; they need not respect the designated maps $p$. Since $\bb S$ is $(\VF, \Gamma)$-generated and has a nontrivial value group, the integral of Hrushovski and Kazhdan \cite{hrushovski:kazhdan:integration:vf} is a canonical isomorphism of rings
+\[
+\int : \ggk \VF_* \fun \ggk \RV[*] / (\bm P - 1).
+\]
+It is the groupification of the isomorphism of semigroups of \cite[Theorem~3.22]{FoY}: every object $A$ of $\VF_*$ is definably bijective to $\bb L \bm U$ for some object $\bm U$ of $\RV[*]$, and then $\int [A] = [\bm U]$. The same holds over every $(\VF, \Gamma)$-generated substructure with a nontrivial value group.
+
+Let $\sggk \RES$ be the quotient of the Grothendieck ring of $\RES$ over $\bb S$ by the ideal generated by the differences $[\alpha^\sharp] - [\G_m]^n$, for all definable $\alpha \in \Gamma^n$ \cite[\S~1]{FoY:Fubini}. The bounded retraction
+\[
+\bb E_b : \ggk \RV[*] / (\bm P - 1) \fun \sggk \RES
+\]
+of \cite[\S~4]{FoY} is characterized by monomial evaluations. For an integral matrix $M = (m_{ab}) \in \GL_n(\Z)$, write $h_M(u)_a = \prod_b u_b^{m_{ab}}$. After a finite partition according to the vanishing coordinates, which are then dropped, \cite[Lemma~5.1]{FoY} applies to the parts. So every object $\bm U = (U, p)$ admits a finite partition $(U_i)_i$ with the following property: if $n_i$ is the number of nonzero coordinates of $U_i$, there are $M_i \in \GL_{n_i}(\Z)$, nonempty definable sets $V_i \sub (\RV^\times)^{m_i}$ with $\vrv(V_i) = \{\beta_i\}$, and nonempty definable sets $I_i \sub \Gamma^{\ell_i}$, with $m_i + \ell_i = n_i$, such that
+\[
+h_{M_i}(U_i) = V_i \times I_i^\sharp.
+\]
+For every such decomposition \cite[(1.1)]{FoY:Fubini}
+\begin{equation}\label{EB:eval}
+\bb E_b([\bm U]) = \sum_i \chi_b(I_i) [V_i] [\G_m]^{\ell_i}.
+\end{equation}
+In particular, $\bb E_b([\bm U])$ only depends on the underlying set $U$, not on the designated map $p$ or its degree. The bounded Euler characteristic $\chi_b$ is computed by cylindrical cell decompositions \cite[\S~1]{FoY:Fubini}. On rational polyhedra it takes the values
+\begin{equation}\label{chib:values}
+\chi_b(\text{point}) = 1, \quad \chi_b((\alpha, \beta)) = -1, \quad \chi_b((\alpha, \beta]) = \chi_b((\alpha, \infty)) = 0.
+\end{equation}
+More generally, $\chi_b(D) = (-1)^{\dim D}$ for a nonempty bounded relatively open convex polyhedron $D$, and $\chi_b(D) = 1$ for a nonempty closed convex polyhedron.
+
+A rational polyhedral set is a Boolean combination of rational closed half-spaces, so its indicator function is a $\Z$-linear combination of indicator functions of closed convex polyhedra. An injective rational affine map sends nonempty closed convex polyhedra to nonempty closed convex polyhedra. Hence it preserves $\chi_b$ on rational polyhedral sets, and so does a piecewise rational affine injection with finitely many polyhedral pieces.
+
+A prescribed leading ball has volume one: a definable singleton of $\RV$ in degree one is sent to $1$, while
+\[
+\bb E_b([\RV^{\circ\circ}]) = [\G_m] \, \chi_b((0, \infty)) = 0.
+\]
+
+By \cite[Notation~5.2]{FoY} and \cite[Notation~7.3]{FoY:Fubini}, there is a canonical isomorphism
+\[
+\Theta : \sggk \RES \fun \gmv,
+\]
+where $\gmv$ is the Grothendieck ring of complex varieties with good $\hat \mu$-actions, modulo the relations identifying linear actions on affine spaces with the trivial ones. It is described in Kummer coordinates. For $n \in \Z^+$ choose $\tau \in \puC$ with $\tau^n = t$ and put $r_n = \rv(\tau)$. Every element of $\RV(\puC)$ of value $a/n$ is uniquely of the form $c\, r_n^a$ with $c \in \C^\times$, and the Galois group $\gal(\puC / \bb S) \cong \hat \mu$ acts by
+\[
+c\, r_n^a \efun c\, \zeta^a r_n^a, \quad \zeta \in \mu_n
+\]
+\cite[Remark~7.2]{FoY:Fubini}. If $V \sub (\RV^\times)^r$ is definable with $\vrv(V) = \{\beta\}$ and $n\beta \in \Z^r$, then $\Theta([V])$ is the class of the constructible set
+\begin{equation}\label{kummer}
+\set{ c \in (\C^\times)^r \given (c_j r_n^{n\beta_j})_j \in V(\puC) },
+\end{equation}
+on which $\hat \mu$ acts through $\mu_n$ by $\zeta \cdot c = (\zeta^{n\beta_j} c_j)_j$; this class does not depend on the choices of $n$ and $\tau$ \cite[proof of Notation~7.3]{FoY:Fubini}. For instance, $\Theta([\gamma^\sharp]) = [\G_m]$ with the trivial action for every rational $\gamma$, and $\Theta([Z]) = [Z(\C)]$ with the trivial action for a residue set $Z$ defined over $\C$.
+
+The motivic volume is the composite
+\[
+\Vol = \Theta \circ \bb E_b \circ \int : \ggk \VF_* \fun \gmv
+\]
+of \cite[Notation~5.3]{FoY}. It is a ring homomorphism. If $\int [A] = [\bm U]$ and $h_{M_i}(U_i) = V_i \times I_i^\sharp$ is a decomposition as above, then \cite[(5.1)]{FoY}
+\begin{equation}\label{twist:C}
+\Vol([A]) = \sum_i \chi_b(I_i) \Theta([V_i]) [\G_m]^{\ell_i}.
+\end{equation}
+We write $\Vol(A)$ for $\Vol([A])$.
+
+\subsection{Motivic Milnor fibers}\label{sec:milnor}
+For a definable set $D \sub \mdl X$ and a definable function $h : D \fun \VF$ we put
+\[
+\Sm{h}([D]) = \Vol(\set{ x \in D \given \rv(h(x)) = \rv(t)}) \in \gmv,
+\]
+and $\Sm{h} = \Sm{h}([\mdl X])$. Note that $\rv(h(x)) = \rv(t)$ forces $\vv(h(x)) = 1$. Restrictions are often written informally, for instance $\Sm{g}([\vv(f) = s])$. For a rational function $h$, the restriction to its domain of definition is made first. We write $Z_h = \set{x \in \mdl X \given h(x) = 0}$.
+
+Let $h$ be a regular function on $X$ that vanishes at $o$ and is not identically zero near $o$. Then $\set{x \in \mdl X \given \rv(h(x)) = \rv(t)}$ is the nonarchimedean Milnor fiber $\mdl X_h$ of \cite[\S~8.2]{FoY}. By \cite[Theorem~8.11 and Remark~8.14]{FoY}, the image of $\Sm{h} = \Vol(\mdl X_h)$ in $\gmv[[\A]^{-1}]$ is the motivic Milnor fiber of $h$ at $o$, defined by Denef and Loeser through the motivic zeta function, and following \cite[Remark~8.14]{FoY} we regard $\Sm{h}$ itself as the motivic Milnor fiber. By \cite[Remark~8.15]{FoY}, it is also the motivic volume of the fiber $\set{x \in \mdl X \given h(x) = t}$.
+
+\subsection{The operators $R_m$}\label{sec:Rm}
+Let $m \in \Z^+$. For a variety $Y$ with a good $\hat \mu$-action that factors through $\mu_n$, put
+\[
+R_m(Y) = \mu_{mn} \times^{\mu_n} Y,
+\]
+the quotient of $\mu_{mn} \times Y$ by the action $\xi \cdot (\eta, y) = (\eta \xi^{-1}, \xi \cdot y)$ of the subgroup $\mu_n \sub \mu_{mn}$, on which $\hat \mu$ acts through $\mu_{mn}$ by multiplication on the first factor. As a variety, $R_m(Y)$ is the disjoint union of $m$ copies of $Y$, one for each coset of $\mu_n$ in $\mu_{mn}$.
+
+\begin{lem}\label{lem:Rm}
+\begin{assertions}
+  \item The assignment $Y \efun R_m(Y)$ induces a well-defined $\ggk \Var_{\C}$-linear map $R_m : \gmv \fun \gmv$.
+  \item $R_m(1)$ is the class $P_m$ of $\mu_m$ with the action by multiplication.
+\end{assertions}
+\end{lem}
+\begin{proof}
+If the action factors through $\mu_n$, it also factors through $\mu_{nk}$, via $\xi \efun \xi^k$. The map $[\eta, y] \efun [\eta^k, y]$ is an equivariant isomorphism from $\mu_{mnk} \times^{\mu_{nk}} Y$ onto $\mu_{mn} \times^{\mu_n} Y$: it is well defined because $[\eta \xi^{-1}, \xi^k \cdot y]$ is sent to $[\eta^k \xi^{-k}, \xi^k \cdot y] = [\eta^k, y]$, and it is bijective because the $k$th power induces a bijection between the $m$ cosets of $\mu_{nk}$ in $\mu_{mnk}$ and the $m$ cosets of $\mu_n$ in $\mu_{mn}$. So $R_m(Y)$ does not depend on $n$.
+
+The construction respects equivariant isomorphisms and decompositions into invariant locally closed pieces.
+
+It preserves goodness: if $W$ is an affine open set containing an orbit, then so is the intersection of its finitely many translates, and $\mu_{mn} \times^{\mu_n}$ of that intersection is an affine invariant open set.
+
+For a linear action $\rho$ of $\mu_n$ on $\A^r$, extend each character $\zeta \efun \zeta^a$ occurring in $\rho$ to $\mu_{mn}$ by the same formula, obtaining $\tilde \rho$. Then
+\[
+[\eta, (y, v)] \efun ([\eta, y], \tilde \rho(\eta) v)
+\]
+is an equivariant isomorphism from $R_m(Y \times (\A^r, \rho))$ onto $R_m(Y) \times (\A^r, \tilde \rho)$, so $R_m$ maps the linear-action relations to linear-action relations.
+
+If $Y'$ carries the trivial action then $R_m(Y \times Y') = R_m(Y) \times Y'$, which gives linearity over $\ggk \Var_{\C}$. This proves (a). Finally $R_m(\mathrm{pt}) = \mu_m$, which is (b).
+\end{proof}
+
+We write $P_m = R_m(1)$; thus $P_1 = 1$.
+
+\subsection{Angular classes and convolution}\label{sec:conv}
+Let $\vta = (\vta_1, \ldots, \vta_\ell)$ be a weight sequence as in \cite[\S~5.2]{FY}, and let $\lambda$ be the least positive integer such that every $\lambda \vta_i$ is an integer. We use the category $\RV^{\ac}_\vta[*]$ of \cite[Definition~5.14]{FY} over $\bb S_0$. Its objects are triples
+\[
+(U, p, \ac_1 \oplus \ac^*), \quad \ac_1 \oplus \ac^* : U \fun \vta_1^\sharp \times (1/\lambda)^\sharp,
+\]
+such that every fiber of the labels $\ac_1 \oplus \ac^*$, with the restriction of $p$, is an object of $\RV[k]$ over the labels. Its morphisms are the definable bijections that preserve the labels. We write $\ggk \RV^{\ac}_\vta[*] / (\bm P - 1)$ for the quotient of its Grothendieck ring by the ideal generated by $\bm P - 1$; it is a module over $\ggk \RV[*]$. For $\ell = 1$ the subscript $\vta$ is dropped, and the label is a single map $\ac : U \fun 1^\sharp$. For $\ell \geq 2$ we use the $\ggk \RV[*]$-module homomorphisms
+\[
+\dot \Pi_\vta, \ \ddot \Pi_\vta, \ \Pi_\vta = \ddot \Pi_\vta - \dot \Pi_\vta : \ggk \RV^{\ac}_\vta[*] / (\bm P - 1) \fun \ggk \RV^{\ac}[*] / (\bm P - 1)
+\]
+of \cite[Definition~5.16]{FY}. For $\vta = (1, 1)$ and a representative $(U, p, \ac_1 \oplus \ac_2)$, let $U'$ be the antidiagonal locus $\ac_1 = -\ac_2$. Then $\dot \Pi(\ldots)$ is represented by $U \mi U'$ with the label $\ac_1 + \ac_2$, the sum being taken in the residue vector space $1^\sharp \cup \{0\}$, and $\ddot \Pi(\ldots)$ is represented by $U' \times 1^\sharp$ with the label given by the second factor; the designated maps are those of \cite[Definition~5.16]{FY}. For longer weight sequences the operators are defined by induction: each step restricts to the antidiagonal of the first two labels, adjoins a free coordinate of the next weight as the new first label, and replaces $\ac^*$ by a power.
+
+Let $(U, p, \ac)$ be an object of $\RV^{\ac}[k]$ over $\bb S_0$. Regarded over $\bb S$, the fiber $\ac^{-1}(\rv(t))$ with the restriction of $p$ is an object of $\RV[k]$, since $\rv(t) \in \RV(\bb S)$. Fibers respect morphisms, scissor relations and multiples of $\bm P - 1$, so this defines a homomorphism of $\ggk \RV[*]$-modules
+\[
+\evt : \ggk \RV^{\ac}[*] / (\bm P - 1) \fun \ggk \RV[*] / (\bm P - 1),
+\]
+from classes over $\bb S_0$ to classes over $\bb S$. Put $\Volt = \Theta \circ \bb E_b \circ \evt$, and, for $\ell \geq 2$,
+\[
+\dot \Psi_\vta = \Volt \circ \dot \Pi_\vta, \quad \ddot \Psi_\vta = \Volt \circ \ddot \Pi_\vta, \quad \Psi_\vta = \ddot \Psi_\vta - \dot \Psi_\vta.
+\]
+These are homomorphisms from $\ggk \RV^{\ac}_\vta[*] / (\bm P - 1)$ to $\gmv$; for $\vta = (1, 1)$ we drop the subscript. The sign convention is that of \cite[Definition~5.12]{FY}, $\Psi_\vta = -(\dot \Psi_\vta - \ddot \Psi_\vta)$.
+
+\begin{rem}\label{rem:underlying}
+By (\ref{EB:eval}), $\bb E_b$ only depends on underlying sets, and the constructions of \cite[Definition~5.16]{FY} produce underlying sets and labels that only depend on the underlying set and the labels of the input. Therefore $\Volt$, $\dot \Psi_\vta$ and $\ddot \Psi_\vta$, evaluated on the class of an object $(U, p, \ac_1 \oplus \ac^*)$, only depend on $U$ and its labels, not on the designated map $p$ or its degree.
+\end{rem}
+
+\section{Uniform preparation}\label{sec:prep}
+
+This section collects three preparation statements in $\ACVF$ that replace, in the arguments below, the use of an embedded resolution of $gf$. They use only quantifier elimination for $\ACVF$ and elementary facts about polynomials and lattices. All the data are defined over $\C$, possibly with rational values, and none of the statements involves the element $t$.
+
+\begin{lem}\label{lem:elim}
+Suppose that
+\begin{conditions}
+  \item $a$ is a tuple of $\VF$-variables,
+  \item $\xi(a, w)$ is a formula over $\C$ whose free variables other than $a$ range over $\RV_0$ or $\Gamma$.
+\end{conditions}
+Then there are polynomials $F_1, \ldots, F_s \in \C[A]$ such that, for all tuples $a$, $a'$ in $\bb U$,
+\[
+\rv(F_j(a)) = \rv(F_j(a')) \text{ for all } j \quad \text{implies} \quad \xi(a, \bb U) = \xi(a', \bb U).
+\]
+The same holds if additional $\RV$- or $\Gamma$-variables, in particular rational values, are treated as parameters.
+\end{lem}
+\begin{proof}
+Replace each $\RV$-variable by a representative in $\VF$, treating the zero coordinates separately, and each $\Gamma$-variable by a representative of the corresponding value. By quantifier elimination for $\ACVF$, the resulting formula $\xi'(a, z)$ is equivalent to a Boolean combination of conditions $P(a, z) = 0$ and $\vv(P(a, z)) \leq \vv(Q(a, z))$, where $P$, $Q$ are polynomials over $\C$. Write such a polynomial as
+\[
+P(a, z) = \sum_\nu F_\nu(a) z^\nu, \quad F_\nu \in \C[A].
+\]
+The truth value of $\xi'(a, z)$ only depends on $\rv(z)$, because $\xi'$ comes from a formula in the leading terms; in particular, the representatives introduced for the $\Gamma$-variables can be quantified out at the end, so that the conclusion concerns the $\Gamma$-variables themselves.
+
+Fix $a$, $z$. Since $\bb U$ is saturated, we may choose $\epsilon$ whose value $\delta = \vv(\epsilon) > 0$ is smaller than every positive element of the value group of $\C(a, z)$, and units $u_i$ whose residues are algebraically independent over the residue field of $\C(a, z)$. Put $z_i' = z_i(1 + \epsilon u_i)$, so that $\rv(z') = \rv(z)$.
+
+Let $P$ be as above with some $F_\nu(a) \neq 0$, let
+\[
+\omega = \min_\nu \big( \vv(F_\nu(a)) + \nu \cdot \vv(z) \big),
+\]
+let $I$ be the set of indices attaining the minimum, and fix $\nu_0 \in I$. The polynomial
+\[
+Q(Z) = \sum_{\nu \in I} \res \Big( \frac{F_\nu(a) z^\nu}{F_{\nu_0}(a) z^{\nu_0}} \Big) (1 + Z)^\nu
+\]
+over the residue field is nonzero, since the polynomials $(1 + Z)^\nu$ are linearly independent. Let $j$ be the least degree of a nonzero homogeneous component of $Q$. Expanding $P(a, z')$ in powers of $\epsilon$, the terms with $\nu \notin I$ and the homogeneous components of degree less than $j$ have values exceeding $\omega$ by an element of the old value group, hence by more than any multiple of $\delta$; the component of degree $j$ has value exactly $\omega + j\delta$ because its residue at $\bar u$ is nonzero; the components of higher degree have larger values. Therefore
+\[
+\vv(P(a, z')) = \omega + j\delta.
+\]
+Every comparison of values in $\xi'(a, z')$ thus becomes a lexicographic comparison of pairs $(\omega, j)$, and every equation $P(a, z') = 0$ holds if and only if all $F_\nu(a)$ vanish. The pair $(\omega, j)$ is determined by the leading terms $\rv(F_\nu(a))$ and by $\rv(z)$. Since $\xi'(a, z)$ and $\xi'(a, z')$ have the same truth value, it only depends on these data. Taking for $F_1, \ldots, F_s$ all the coefficient polynomials $F_\nu$ that occur proves the lemma.
+\end{proof}
+
+\begin{lem}\label{lem:lift}
+Suppose that
+\begin{conditions}
+  \item $(A_a)_a$ is a family of subsets of $\VF^n$, definable over $\bb S_0$ with $\VF$-parameters $a$,
+  \item $\rho_a : A_a \fun \RV_0^e$ is a family of maps, definable over $\bb S_0$ with the same parameters.
+\end{conditions}
+Then there are finitely many families $\bm U_{\nu, a} = (U_{\nu, a}, p_{\nu, a})$ of objects of $\RV[*]$, maps $\rho_{\nu, a} : U_{\nu, a} \fun \RV_0^e$, and families of bijections
+\[
+A_a \fun \biguplus_\nu \bb L \bm U_{\nu, a}
+\]
+that transform $\rho_a$ into $\rho_{\nu, a} \circ \pr_{U_{\nu,a}}$, all definable over $\bb S_0$ with the parameters $a$. The same holds for definable subsets of $\VF^n \times \RV_0^e$ with finite fibers over $\VF^n$.
+\end{lem}
+\begin{proof}
+By Lemma~\ref{lem:elim} applied to the formulas defining $A_a$ and the graph of $\rho_a$, there are finitely many polynomials $P_j(a, x)$ over $\C$ such that membership in $A_a$ and the value of $\rho_a$ at $x$ only depend on the leading terms $\rv(P_j(a, x))$. It suffices to construct a presentation as stated on which these leading terms are functions of the $\RV$-data. We do this by induction on $n$, writing $x = (x', y)$.
+
+Fix $a$, $x'$, discard the polynomials $P_j(a, x', y)$ that vanish identically in $y$, and let $S$ be the set of roots in $y$ of the remaining ones. Its size is bounded independently of $a$, $x'$. Let $b_S$ be the average of the elements of $S$, or $0$ if $S = \0$, and let $r = \rv(y - b_S)$.
+\begin{itemize}
+  \item If $r = 0$ then $y = b_S$.
+  \item If $r \neq 0$ and no $\alpha \in S$ satisfies $\rv(\alpha - b_S) = r$, then every factor $y - \alpha$, and hence every $\rv(P_j(a, x', y))$, is constant on the ball $b_S + r^\sharp$.
+  \item Otherwise, repeat the construction inside $b_S + r^\sharp$ with the set $S_r = \set{\alpha \in S \given \rv(\alpha - b_S) = r}$; since the new centre lies in $b_S + r^\sharp$, a nonzero label $r'$ at the next step satisfies $\vrv(r') > \vrv(r)$. We have $\abs{S_r} < \abs{S}$: otherwise all the differences $\alpha - b_S$ would have the leading term $r$ and, the residue characteristic being $0$, their sum would have the leading term $\abs{S} r \neq 0$, whereas it is $0$.
+\end{itemize}
+The recursion stops after at most $\abs{S}$ steps. At each nonterminal step the chosen label is the leading term of $\alpha - b$ for some root $\alpha$ and the current centre $b$, so for fixed $a$, $x'$ there are boundedly many paths. Record the path and, at a terminal step that is not a point, the final label $r$; the last coordinate is then $b + y''$ with $y''$ an arbitrary representative of $r$.
+
+The relation between $(a, x')$ and the recorded data, together with the leading terms of the polynomials $P_j(a, x', y)$, is definable with $\VF$-parameters $(a, x')$. By Lemma~\ref{lem:elim} it only depends on $\rv(Q_h(a, x'))$ for finitely many polynomials $Q_h$. By the inductive hypothesis, applied to the $Q_h$, there is a presentation of the base on which these leading terms are functions of the $\RV$-data. Over such a presentation, append the free coordinate $y''$, when it is present, to the lifting coordinates and the recorded data to the $\RV$-data. The designated map remains finite-to-one, because over a given base label and a given final label there are boundedly many paths. The inverse bijection reconstructs $x'$ and then $y$ from the successive centres. All constructions are uniform in $a$.
+\end{proof}
+
+\begin{lem}\label{lem:homog}
+Suppose that
+\begin{conditions}
+  \item $U \sub \RV^n$ is a set definable over $\C$,
+  \item finitely many maps from $U$ into $\RV$, definable over $\C$, are given.
+\end{conditions}
+Then, after adjoining their graphs, $U$ admits a finite partition into nonempty definable pieces such that, for each piece, after an integral unimodular monomial change of the $\RV$-coordinates,
+\begin{assertions}
+  \item the piece is of the form $Z \times D^\sharp$, where $Z$ is a constructible subset of a residue torus $(\K^\times)^{n'}$ defined over $\C$ and $D \sub \Gamma^k$ is a relatively open rational polyhedral cone;
+  \item each original coordinate and each of the given maps is of the form $h(z) u^{a}$, where $h$ is a nonvanishing function on $Z$ defined over $\C$ and $a \in \Z^k$.
+\end{assertions}
+With rational value parameters, the same holds with rational polyhedra in place of cones. Sets in $\RV_0^n$ are reduced to this case by a finite partition according to the vanishing coordinates.
+\end{lem}
+\begin{proof}
+Apply the proof of Lemma~\ref{lem:elim} without $\VF$-parameters. Then every coefficient is a nonzero complex number or $0$, so the values $\omega$ are minima of integral linear forms in the values of the coordinates, and the residue conditions concern the residues of monomials of value $0$. After a finite partition by comparisons of these linear forms, a nonempty piece has a value set $D_0$ that is a relatively open rational polyhedral cone, and its residue conditions only involve characters in the lattice
+\[
+L = \set{ a \in \Z^N \given a \cdot \gamma = 0 \text{ for all } \gamma \in D_0 },
+\]
+where $N$ is the number of coordinates after the graphs are adjoined.
+
+This lattice is saturated, so a basis of $L$ extends to a basis of $\Z^N$. In the corresponding monomial coordinates the coordinates in $L$ have value $0$ and carry all the residue conditions, while the other coordinates are subject only to the value conditions. This is the asserted product decomposition, and every original coordinate is a Laurent monomial in the new coordinates.
+
+With rational value parameters $\delta$, the proof of Lemma~\ref{lem:elim} represents them by elements $y$ of $\VF$ with $\vv(y) = \delta$, and the formula depends on $y$ only through $\vv(y)$. By saturation we may choose the leading terms of $y$ generic in $\delta^\sharp$ over the coordinates. Then distinct monomials in $y$ cannot cancel in leading terms, so the value of a polynomial $\sum_\mu P_\mu(z) y^\mu$ is the minimum of the affine forms $\vv(P_\mu(z)) + \mu \cdot \delta$, and its residue conditions only involve the coefficient polynomials $P_\mu$, whose coefficients are complex numbers. The rest of the argument is the same, with affine instead of linear forms.
+\end{proof}
+
+In the situation of Lemma~\ref{lem:homog}, the value set $D$ spans $\Q^k$, since a character vanishing on $D$ would belong to $L$. Hence a map $h(z) u^a$ whose value is $0$ on the piece has $a = 0$ and is a function of $z$ alone.
+
+\section{Motivic volumes of prepared sets}\label{sec:families}
+
+\subsection{Polyhedral Fubini}
+For rational polyhedral sets the bounded Euler characteristic satisfies the values (\ref{chib:values}).
+
+\begin{lem}\label{lem:polyfub}
+Suppose that
+\begin{conditions}
+  \item $D$ is a rational polyhedral set,
+  \item $\phi : D \fun \Gamma^m$ is a piecewise rational affine map with finitely many pieces.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item $s \efun \chi_b(\phi^{-1}(s))$ is a constructible function;
+  \item we have
+  \[
+  \chi_b(D) = \int_{\Gamma^m} \chi_b(\phi^{-1}(s)) \, d\chi_b(s).
+  \]
+\end{assertions}
+\end{lem}
+\begin{proof}
+Replacing $D$ by the graph of $\phi$, which does not change $\chi_b$ because $s \efun (s, \phi(s))$ is a piecewise rational affine injection with finitely many polyhedral pieces (Section~\ref{sec:prelim}), we may assume that $\phi$ is a coordinate projection. Assertion (a) then follows from cell decomposition. By inclusion-exclusion it suffices to treat a nonempty closed convex polyhedron $D$. Then $\chi_b(D) = 1$, which follows from the definition by large closed truncations, $\phi(D)$ is a nonempty closed convex polyhedron, and every nonempty fiber is a closed convex polyhedron. So both sides are equal to $1$.
+\end{proof}
+
+\subsection{Evaluation on prepared pieces}
+A \emph{prepared piece} consists of the following data:
+\begin{conditions}
+  \item a set $P = Z \times E^\sharp \sub (\K^\times)^m \times (\RV^\times)^k$, where $Z$ is constructible and defined over $\C$ and $E \sub \Gamma^k$ is a nonempty rational polyhedral set;
+  \item finitely many functions $H_j(z, u) = h_j(z) u^{a_j}$ on $P$, with $h_j : Z \fun \K^\times$ defined over $\C$ and $a_j \in \Z^k$, such that each value $a_j \cdot s$ is constant for $s \in E$.
+\end{conditions}
+Let $L$ be the saturation of the sublattice of $\Z^k$ generated by the $a_j$, let $\kappa = \rk L$, and choose a basis $b_1, \ldots, b_k$ of $\Z^k$ such that $b_1, \ldots, b_\kappa$ is a basis of $L$. Put
+\[
+w = (u^{b_1}, \ldots, u^{b_\kappa}), \quad u'' = (u^{b_{\kappa+1}}, \ldots, u^{b_k}).
+\]
+On $P$ the coordinates $w$ have a constant value $\omega \in \Q^\kappa$, and $u''$ ranges over $E''^\sharp$, where $E''$ is the image of $E$ under $s \efun (b_j \cdot s)_{j > \kappa}$. This map is injective on $E$ and rational affine, so $\chi_b(E'') = \chi_b(E)$. Each $H_j$ is a function $\tilde h_j(z) w^{a'_j}$ of $(z, w)$.
+
+\begin{lem}\label{lem:eval}
+Suppose that
+\begin{conditions}
+  \item $P$ is a prepared piece, with $\kappa$, $w$, $\omega$ and $E''$ as above,
+  \item $V_0 \sub Z \times \omega^\sharp$ is a definable set and $V = \set{ (z, u) \in P \given (z, w) \in V_0 }$,
+  \item $p$ is a designated map that makes $(V, p)$ an object of $\RV[*]$,
+  \item $n \in \Z^+$ is such that $n\omega \in \Z^\kappa$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item we have
+  \[
+  \Theta \bb E_b ([(V, p)]) = \chi_b(E) \, \Theta([V_0]) \, [\G_m]^{k - \kappa};
+  \]
+  \item $\Theta([V_0])$ is the class of the constructible set
+  \[
+  \set{ (z, c) \in Z(\C) \times (\C^\times)^\kappa \given (z, (c_i r_n^{n\omega_i})_i) \in V_0(\puC) },
+  \]
+  on which $\zeta \in \mu_n$ acts by $\zeta \cdot (z, c) = (z, (\zeta^{n\omega_i} c_i)_i)$.
+\end{assertions}
+\end{lem}
+\begin{proof}
+Let $M \in \GL_{m+k}(\Z)$ be the identity on the coordinates $z$ and the matrix of the basis $(b_j)_j$ on the coordinates $u$. Then
+\[
+h_M(V) = V_0 \times E''^\sharp, \quad \vrv(V_0) = \{(0, \omega)\},
+\]
+which is a decomposition as in (\ref{EB:eval}). Hence
+\[
+\Theta \bb E_b ([(V, p)]) = \chi_b(E'') \, \Theta([V_0]) \, [\G_m]^{k - \kappa},
+\]
+and $\chi_b(E'') = \chi_b(E)$. This proves (a); if $V_0 = \0$, both sides vanish.
+
+Assertion (b) is (\ref{kummer}), the coordinates $z$ having value $0$.
+\end{proof}
+
+The data of a prepared piece are defined over $\C$ and the rational numbers, while the set $V_0$ may involve $\rv(t)$; this is how the evaluation at $\rv(t)$ enters. No rational point of $\RV$ is chosen: the Kummer coordinates are canonical up to the equivariant isomorphisms in \cite[proof of Notation~7.3]{FoY:Fubini}, and the free coordinates $u''$ only contribute the factor $\chi_b(E) [\G_m]^{k - \kappa}$.
+
+\begin{cor}\label{cor:single}
+Suppose that
+\begin{conditions}
+  \item $P$ is a prepared piece with a single function $H = h(z) u^a$, where $a \cdot s = 1$ for $s \in E$,
+  \item $a = e a_0$ with $a_0 \in \Z^k$ primitive and $e \in \Z^+$,
+  \item $\lambda \in \C^\times$.
+\end{conditions}
+Then
+\[
+\Theta \bb E_b ([\set{ (z, u) \in P \given H(z, u) = \lambda \rv(t)}]) = \chi_b(E) \, [X_{h, e}] \, [\G_m]^{k - 1},
+\]
+with the designated map forgotten, where
+\[
+X_{h, e} = \set{ (z, c) \in Z(\C) \times \C^\times \given h(z) c^e = 1 }
+\]
+and $\zeta \in \mu_e$ acts by $\zeta \cdot (z, c) = (z, \zeta c)$. In particular, the left-hand side does not depend on $\lambda$.
+\end{cor}
+\begin{proof}
+Here $L = \Z a_0$ and $\kappa = 1$. With $w = u^{a_0}$, which has value $1/e$ on $P$, we have $H = h(z) w^e$. Apply Lemma~\ref{lem:eval} with $n = e$ and $V_0 = \set{(z, w) \given h(z) w^e = \lambda \rv(t)}$. Writing $w = c\, r_e$ and using $r_e^e = \rv(t)$, the condition becomes $h(z) c^e = \lambda$, with $\mu_e$ acting by multiplication on $c$. If $\mu \in \C^\times$ satisfies $\mu^e = \lambda^{-1}$, then $(z, c) \efun (z, \mu c)$ is an equivariant isomorphism from this set onto $X_{h, e}$.
+\end{proof}
+
+\begin{lem}\label{lem:scalar}
+Suppose that
+\begin{conditions}
+  \item $A \sub \mdl X$ and $H : A \fun \VF$ are definable over $\bb S_0$,
+  \item $\lambda \in \C^\times$.
+\end{conditions}
+Then
+\[
+\Vol(\set{ x \in A \given \rv(H(x)) = \lambda \rv(t)}) = \Sm{H}([A]).
+\]
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{lem:lift} to $A_1 = \set{x \in A \given \vv(H(x)) = 1}$ with the leading-term map $\rv \circ H$, and then Lemma~\ref{lem:homog}, with rational value parameters, to the resulting $\RV$-data and the maps $\rho_\nu$. For every $\lambda' \in \C^\times$, the set $\set{x \in A_1 \given \rv(H(x)) = \lambda' \rv(t)}$ is then presented by the parts of the pieces on which the function representing $\rv \circ H$ equals $\lambda' \rv(t)$. Each piece is a prepared piece with this single function; pieces on which its character vanishes do not meet the condition $\vv(H) = 1$. By Corollary~\ref{cor:single}, the contribution of each piece is the same for $\lambda' = \lambda$ and $\lambda' = 1$.
+\end{proof}
+
+\subsection{Integration over a value coordinate}
+
+\begin{lem}\label{lem:unifub}
+Suppose that
+\begin{conditions}
+  \item $A \sub \mdl X$ is definable over $\bb S_0$,
+  \item $H : A \fun \VF$ and $\phi : A \fun \VF^\times$ are definable over $\bb S_0$.
+\end{conditions}
+Then there are finitely many classes $E_\nu \in \gmv$ and, for each $\nu$, a definable family $(D_{\nu, s})_{s \in \Gamma}$ of rational polyhedra with the following properties.
+\begin{assertions}
+  \item For every rational polyhedral set $I \sub \Gamma$,
+  \[
+  \begin{aligned}
+  \Sm{H}([A \cap \{\vv(\phi) \in I\}]) &= \sum_\nu \chi_b\set{(s', s) \given s \in I,\ s' \in D_{\nu, s}} E_\nu \\
+   &= \int_I \sum_\nu \chi_b(D_{\nu, s}) E_\nu \, d\chi_b(s).
+  \end{aligned}
+  \]
+  \item There is a finite partition of $\Gamma$ into points and open intervals on which all the numbers $\chi_b(D_{\nu, s})$ are constant.
+  \item With other classes $E_\nu$ and families $D_{\nu, s}$, the same holds for $\Vol(A \cap \{\vv(\phi) \in I\})$ in place of $\Sm{H}([A \cap \{\vv(\phi) \in I\}])$.
+\end{assertions}
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{lem:lift} to $A \cap \{H \neq 0\}$ with the leading-term map $(\rv \circ H, \rv \circ \phi)$, and then Lemma~\ref{lem:homog} to the resulting $\RV$-data and maps. On a piece $Z_\nu \times D_\nu^\sharp$ the two maps are $h_\nu(z) u^{a_\nu}$ and $\phi_\nu(z) u^{c_\nu}$, so that $\vv(H) = a_\nu \cdot s'$ and $\vv(\phi) = \sigma_\nu(s') = c_\nu \cdot s'$ in terms of the values $s'$ of $u$. Put
+\[
+D_{\nu, s} = \set{ s' \in D_\nu \given a_\nu \cdot s' = 1,\ \sigma_\nu(s') = s }.
+\]
+The part of the piece where $\vv(\phi) \in I$ and the first map equals $\rv(t)$ is a prepared piece with the single function $h_\nu(z) u^{a_\nu}$ over the polyhedral set $\bigcup_{s \in I} D_{\nu, s}$, which is in rational affine bijection with $\set{(s', s) \given s \in I,\ s' \in D_{\nu, s}}$. If $a_\nu = 0$ this set is empty. Otherwise Corollary~\ref{cor:single} gives the first expression in (a), with $E_\nu = [X_{h_\nu, e_\nu}] [\G_m]^{k_\nu - 1}$, and Lemma~\ref{lem:polyfub} gives the second.
+
+Assertion (b) follows from cell decomposition in $\Gamma$.
+
+For (c), use the leading-term map $\rv \circ \phi$ alone and Lemma~\ref{lem:eval} with $\kappa = 0$ and $V_0 = Z_\nu$, which gives $E_\nu = [Z_\nu(\C)] [\G_m]^{k_\nu}$.
+\end{proof}
+
+\subsection{Angular classes of definable sets}
+A \emph{leading-term map} on a set $A \sub \mdl X$ definable over $\bb S_0$ is a map $\rho = \rv \circ h$, where $h : A \fun \VF^e$ is definable over $\bb S_0$ and one of the following holds:
+\begin{conditions}
+  \item $e = 1$ and $\vv(h) = 1$ on $A$;
+  \item $e = 2$, $\vv(h_1) = k\beta$ and $\vv(h_2) = \beta$ on $A$, where $\beta \in \Q^+$ and $k \in \Z^+$.
+\end{conditions}
+In case (ii), for every weight sequence $\vta$ with $\vta_1 = k\beta$ and $1/\lambda = \beta$, these are the labels of the category $\RV^{\ac}_\vta[*]$; the remaining angular components of \cite[Definition~5.14]{FY} are the powers $(\rv \circ h_2)^{\lambda \vta_i}$. By Lemma~\ref{lem:lift}, the pair $(A, \rho)$ admits a presentation
+\begin{equation}\label{pres}
+A \simeq \biguplus_\nu \bb L \bm U_\nu, \quad \bm U_\nu = (U_\nu, p_\nu), \quad \rho = \rho_\nu \circ \pr_{U_\nu} \text{ on } \bb L \bm U_\nu,
+\end{equation}
+by objects and maps defined over $\bb S_0$. Each triple $(U_\nu, p_\nu, \rho_\nu)$ is an object of $\RV^{\ac}_\vta[*]$ over $\bb S_0$, since $p_\nu$ is finite-to-one. We put
+\[
+\textstyle \int^{\ac}[A, \rho] = \sum_\nu [(U_\nu, p_\nu, \rho_\nu)] \in \ggk \RV^{\ac}_\vta[*] / (\bm P - 1).
+\]
+
+\begin{lem}\label{lem:relreal}
+The class $\int^{\ac}[A, \rho]$ does not depend on the choice of the presentation (\ref{pres}).
+\end{lem}
+\begin{proof}
+Fix a label tuple $r$. In case (i) choose a representative $T$ of $r$ and put $Z = 1$. In case (ii) put $\zeta = r_1 / r_2^k \in \K^\times$, choose $T$ with $\rv(T) = r_2$, and choose $Z = \zeta$ if $\zeta \in \C^\times$ and otherwise a unit $Z$ with residue $\zeta$; in the latter case $\zeta$ is transcendental over $\C$. Let $\bb S'$ be the substructure generated by $\C(T, Z)$. Since $\vv(T)$ is a positive rational number, every rational value is definable over $\bb S'$. It is $\VF$-generated and has a nontrivial value group, so the integral exists over $\bb S'$ \cite[Theorem~3.22]{FoY}. The labels $r$ are definable over $\bb S'$, and the fibers over $r$ of two presentations of $(A, \rho)$ are lifts of objects of $\RV[*]$ over $\bb S'$ whose classes in $\ggk \RV[*] / (\bm P - 1)$ are both equal to $\int [\rho^{-1}(r)]$.
+
+Such an equality has a finite certificate: finite partitions, definable bijections, instances of the special relation and, for group completion, auxiliary summands. Replacing parameters in $\bb S'$ by their definitions over $\C(T, Z)$ and applying Lemma~\ref{lem:elim}, the formulas of the certificate only depend on leading terms of polynomials in $T$, $Z$. If $\zeta$ is transcendental, a nonzero polynomial $P(T, Z) = \sum_j P_j(Z) T^j$ has the leading term $P_{j_0}(\zeta) r_2^{j_0}$, where $j_0$ is the least index with $P_{j_0} \neq 0$. If $\zeta \in \C^\times$, then $Z = \zeta$, and the leading term of $P(T, \zeta)$ is $P_{j_1}(\zeta) r_2^{j_1}$, where $j_1$ is the least index with $P_{j_1}(\zeta) \neq 0$, or $0$ if there is none. In both cases the leading term is given by a function of $r$ definable over $\C$, so the certificate is defined over $\bb S_0$ and $r$.
+
+Validity of a given finite list of certificate formulas is a first-order property of $r$; the list includes a bound on the fibers of the designated maps of the auxiliary objects, which makes their finiteness first order. By compactness, finitely many lists cover the space of labels, and we refine them to a partition. On each piece, the certificates form families of partitions, label-preserving bijections, special relations and auxiliary summands over $\bb S_0$, which is an equality in $\ggk \RV^{\ac}_\vta[*] / (\bm P - 1)$. Note that the equality is obtained uniformly over the residue parameter $\zeta$, not from equalities at individual complex values of it.
+\end{proof}
+
+\begin{lem}\label{lem:convvol}
+Suppose that
+\begin{conditions}
+  \item $A \sub \mdl X$ and $h_1, h_2 : A \fun \VF$ are definable over $\bb S_0$, with $\vv(h_1) = \vv(h_2) = 1$ on $A$,
+  \item $B$ is the angular class
+  \[
+  \textstyle B = \int^{\ac}[A, (\rv \circ h_1, \rv \circ h_2)] \in \ggk \RV^{\ac}_{(1,1)}[*] / (\bm P - 1).
+  \]
+\end{conditions}
+Then
+\begin{assertions}
+  \item $\dot \Psi(B) = \Sm{h_1 + h_2}([A])$;
+  \item we have
+  \[
+  \ddot \Psi(B) = \Vol(\set{ x \in A \given \rv(h_1(x)) = -\rv(h_2(x))}).
+  \]
+\end{assertions}
+\end{lem}
+\begin{proof}
+Represent $B$ by a presentation (\ref{pres}), and let $U'_\nu \sub U_\nu$ be the antidiagonal locus $\rho_{\nu 1} = -\rho_{\nu 2}$. By \cite[Definition~5.16]{FY}, $\evt \dot \Pi(B)$ is represented by the sets
+\[
+\set{ \xi \in U_\nu \mi U'_\nu \given \rho_{\nu 1}(\xi) + \rho_{\nu 2}(\xi) = \rv(t) }.
+\]
+Off the antidiagonal, $\rv(h_1 + h_2) = \rv(h_1) + \rv(h_2)$, while on it $\vv(h_1 + h_2) > 1$. So the restriction of the presentation is a presentation of $\set{x \in A \given \rv((h_1 + h_2)(x)) = \rv(t)}$ by the same underlying sets, with the designated maps $p_\nu$. Since $\bb E_b$ only depends on underlying sets, (a) follows.
+
+Similarly, $\evt \ddot \Pi(B)$ is represented by $U'_\nu \times \{\rv(t)\}$, which is in definable bijection with $U'_\nu$, and $U'_\nu$ with $p_\nu$ presents the antidiagonal locus in $A$. This proves (b).
+\end{proof}
+
+\section{Walls and exceptional pairs}\label{sec:walls}
+
+\subsection{The walls of the slice functions}
+For $s \in \Q^+$ put
+\begin{equation}\label{slice:fun}
+A_g(s) = \Sm{g}([\vv(f) = s]), \quad A_f(s) = \Sm{f}([\vv(g) = 1/s]),
+\end{equation}
+where the slices exclude infinite values, so that $f \neq 0$ in the first and $g \neq 0$ in the second. We also write
+\[
+\tilde A_f(t') = \Sm{f}([\vv(g) = t']) = A_f(1/t').
+\]
+
+\begin{prop}\label{prop:step}
+There is a finite set $W_{\mathrm{sl}} = W_{\mathrm{sl}}(g, f) \sub \Q^+$ such that
+\begin{assertions}
+  \item $A_g$ and $A_f$ are constant on each connected component of $\Q^+ \mi W_{\mathrm{sl}}$;
+  \item for every rational polyhedral set $I \sub \Q^+$,
+  \[
+  \Sm{g}([\vv(f) \in I]) = \int_I A_g(s) \, d\chi_b(s), \quad \Sm{f}([\vv(g) \in I]) = \int_I \tilde A_f(t') \, d\chi_b(t').
+  \]
+\end{assertions}
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:lift} to $\mdl X \cap \{gf \neq 0\}$ with the leading-term map $(\rv \circ g, \rv \circ f)$, and then Lemma~\ref{lem:homog} to the resulting $\RV$-data. On each piece $Z_\nu \times D_\nu^\sharp$ the two leading terms are
+\[
+G_\nu(z, u) = g_\nu(z) u^{a_\nu}, \quad F_\nu(z, u) = f_\nu(z) u^{b_\nu},
+\]
+with value functions $\alpha_\nu(t) = a_\nu \cdot t$ and $\beta_\nu(t) = b_\nu \cdot t$, which are positive on $D_\nu$. By Corollary~\ref{cor:single}, with $G_\nu$, respectively $F_\nu$, as the single function,
+\begin{equation}\label{slice:formula}
+\begin{aligned}
+A_g(s) &= \sum_\nu \chi_b\set{t \in D_\nu \given \alpha_\nu(t) = 1,\ \beta_\nu(t) = s} \, E^g_\nu, \\
+A_f(s) &= \sum_\nu \chi_b\set{t \in D_\nu \given \alpha_\nu(t) = 1/s,\ \beta_\nu(t) = 1} \, E^f_\nu,
+\end{aligned}
+\end{equation}
+where the classes $E^g_\nu$, $E^f_\nu \in \gmv$ given by Corollary~\ref{cor:single} do not depend on $s$.
+
+Subdivide each cone $D_\nu$ into finitely many relatively open rational simplicial cones, for instance by intersecting with the coordinate orthants, taking a bounded rational section of each and triangulating it; this is a subdivision of value sets only. On a simplicial cone with rational generators $e_1, \ldots, e_m$ write $t = \sum_j x_j e_j$ with $x_j > 0$, and put $A_j = \alpha_\nu(e_j) \geq 0$, $B_j = \beta_\nu(e_j) \geq 0$. If $(A_j, B_j) = (0, 0)$ for some $j$, every slice has an unbounded open ray as a factor and contributes $0$. Otherwise every nonempty slice with both values fixed is bounded and relatively open of dimension $m - \rk(A, B)$, so it has bounded Euler characteristic
+\begin{equation}\label{slice:sign}
+(-1)^{m - \rk(A, B)}.
+\end{equation}
+If the rank is $2$, the quotient $\beta_\nu / \alpha_\nu$ is a weighted mean of the column slopes $B_j / A_j$ (with $B_j / 0 = \infty$), and the slopes attained are exactly the open interval between the smallest and the largest column slope. If the rank is $1$, the only slope attained is the common slope. Therefore
+\begin{equation}\label{walls}
+W_{\mathrm{sl}} = \bigcup_{\nu, j} \set{ B_{\nu j} / A_{\nu j} \given A_{\nu j} B_{\nu j} > 0 }
+\end{equation}
+has property (a). For $A_f$ use the linear coordinate $\vv(g)$ on the slice $\vv(f) = 1$, and reverse the order of the endpoints by $s \efun 1/s$ only afterwards. Assertion (b) follows from Lemma~\ref{lem:unifub}, applied with $H = g$ and $\phi = f$, respectively $H = f$ and $\phi = g$.
+\end{proof}
+
+The set (\ref{walls}) depends on the choices made in the proof; the set of points at which $A_g$ or $A_f$ is not locally constant is intrinsic and contained in it. For a wall $w$ we write $A(w^-)$ and $A(w^+)$ for the constant values on the open intervals immediately to the left and to the right of $w$, and define the \emph{jumps}
+\begin{equation}\label{jumps}
+J_g(w) = A_g(w) - A_g(w^-), \quad J_f(w) = A_f(w) - A_f(w^+).
+\end{equation}
+They vanish for $w \notin W_{\mathrm{sl}}$.
+
+\begin{rem}\label{rem:resolution:walls}
+If an embedded resolution of $gf$ is available, with orders $(a_i, b_i)$ of $g$, $f$ along the exceptional components, then the tube computation on the normal tori of the strata above $o$ gives formulas of the same shape as (\ref{slice:formula}) and shows that the walls lie in the set $\set{b_i / a_i \given a_i b_i > 0}$. This description is not used below.
+\end{rem}
+
+\subsection{Exceptional pairs}
+
+\begin{defn}\label{defn:uniform}
+Let $\Omega \sub \RV^2$ be definable over $\C$. The pair $(g, f)$ admits a \emph{uniform exact presentation on $\Omega$} if there are, definable over $\C$,
+\begin{conditions}
+  \item finitely many families $\bm U_{\nu, u, w}$ of objects of $\RV[*]$, indexed by $(u, w) \in \Omega$,
+  \item families of bijections, indexed by $(a, b)$ with $(\rv(a), \rv(b)) = (u, w) \in \Omega$,
+  \[
+  \set{x \in \mdl X \given g(x) = a,\ f(x) = b} \fun \biguplus_\nu \bb L \bm U_{\nu, u, w}.
+  \]
+\end{conditions}
+\end{defn}
+
+The objects $\bm U_{\nu, u, w}$ depend only on the leading terms, while the bijections may depend on $(a, b)$. In particular, whether the exact fiber is empty depends only on $(u, w)$, so the image of $(g, f)$ is saturated on the leading polydiscs in $\Omega$.
+
+\begin{prop}\label{prop:exc}
+There is a finite set $E = E(g, f) \sub \Q^+ \times \C^\times$ with the following property. For $(q, c) \in \Q^+ \times \C^\times$ with $q = p/r$ in lowest terms, let
+\[
+\Omega_{q, c} = \set{ (u, w) \in \RV^2 \given \vrv(u), \vrv(w) > 0,\ w^r = c u^p }.
+\]
+Then $(g, f)$ admits a uniform exact presentation on the complement of $\bigcup_{(q, c) \in E} \Omega_{q, c}$ in $(\RV^{\circ\circ})^2$.
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:lift} to the family of exact fibers
+\[
+X_{a, b} = \set{x \in \mdl X \given g(x) = a,\ f(x) = b}
+\]
+with $\VF$-parameters $a$, $b$. By Lemma~\ref{lem:elim}, applied to the formulas defining the $\RV$-data and the designated maps of this presentation (but not to the bijections), there is a finite set $\mdl P \sub \C[A, B]$ of nonzero polynomials such that these data only depend on the leading terms $\rv(P(a, b))$, $P \in \mdl P$.
+
+Let $P = \sum_{i, j} c_{ij} A^i B^j \in \mdl P$, with distinct monomials, and let $\alpha = \vv(a) > 0$, $\beta = \vv(b) > 0$. If the minimum of $i \alpha + j \beta$ over the monomials of $P$ is attained only once, the leading term of $P(a, b)$ is determined by $(u, w) = (\rv(a), \rv(b))$. Otherwise $\beta / \alpha$ is one of the finitely many positive rationals $(i - i') / (j' - j)$. Fix such a slope $q = p/r$ in lowest terms. The exponents on the corresponding face differ by integral multiples of $(p, -r)$, so the initial form is
+\[
+u^{i_0} w^{j_0} P_q(w^r / u^p)
+\]
+for a monomial $A^{i_0} B^{j_0}$ on the face and a nonzero Laurent polynomial $P_q \in \C[Y, Y^{-1}]$. Here $w^r / u^p$ has value $0$, so it is a residue. If $P_q(w^r / u^p) \neq 0$, the leading term of $P(a, b)$ is again determined by $(u, w)$. The nonzero roots of $P_q$ form a finite subset of $\C^\times$.
+
+Let $E$ be the set of pairs $(q, c)$ obtained in this way from all $P \in \mdl P$ and all faces. Outside $\bigcup_{(q,c) \in E} \Omega_{q, c}$ all the leading terms $\rv(P(a, b))$ are functions of $(u, w)$, hence so are the $\RV$-data and the designated maps of the presentation, while its bijections remain valid at every $(a, b)$ with these leading terms.
+\end{proof}
+
+For a slope $q$ and $c \in \C^\times$ with $(q, c) \notin E$, the set $\Omega_{q, c}$ is disjoint from all the sets $\Omega_{q', c'}$ with $(q', c') \in E$, so $(g, f)$ admits a uniform exact presentation on $\Omega_{q, c}$. If $q$ is not the first coordinate of an element of $E$, the same holds on the set $\Omega_q$ of all $(u, w) \in (\RV^{\circ\circ})^2$ with $r \vrv(w) = p \vrv(u)$, which also contains the pairs whose residue ratio $w^r / u^p$ is not a complex number. Put
+\begin{equation}\label{wallset}
+W_{\mathrm{ex}} = \pr_1 E, \quad W = W_{\mathrm{sl}} \cup W_{\mathrm{ex}}, \quad \rho(g, f) = \max(\{0\} \cup W).
+\end{equation}
+These sets depend on the choices in the proofs. The set of pairs $(q, c)$ for which no uniform exact presentation exists on $\Omega_{q, c}$ is intrinsic and contained in $E$.
+
+\section{The two tails}\label{sec:tails}
+
+\begin{lem}\label{lem:rescale}
+Suppose that
+\begin{conditions}
+  \item $h : \mdl X \fun \VF$ is definable over $\C$,
+  \item $D_0 \sub \mdl X$ is definable over $\C$, and $\phi = (\phi_1, \ldots, \phi_s)$ is a tuple of functions on $D_0$ without zeros, definable over $\C$,
+  \item $I \sub \Gamma^s$ is a rational polyhedral set,
+  \item $m \in \Z^+$.
+\end{conditions}
+Then
+\[
+\Sm{h^m}([D_0 \cap \{\vv(\phi) \in I\}]) = R_m \Sm{h}([D_0 \cap \{\vv(\phi) \in mI\}]).
+\]
+\end{lem}
+\begin{proof}
+Apply Lemma~\ref{lem:lift} to $D_0 \cap \{h \neq 0\}$ with the leading-term map $(\rv \circ h, \rv \circ \phi)$, and then Lemma~\ref{lem:homog}. Since no rational values occur, the value sets $D_\nu$ of the pieces are cones, on which $\rv \circ h = h_\nu(z) u^{a_\nu}$ and $\vv(\phi) = \sigma_\nu(s')$ for a linear map $\sigma_\nu$. Pieces with $a_\nu = 0$ do not meet $\vv(h) = 1$ or $\vv(h^m) = 1$, and are discarded. Otherwise write $a_\nu = e_\nu a_{\nu, 0}$ with $a_{\nu, 0}$ primitive and $e_\nu \in \Z^+$. By Corollary~\ref{cor:single}, the piece contributes
+\[
+\chi_b(E_\nu) [X_{h_\nu, e_\nu}] [\G_m]^{k_\nu - 1}, \quad E_\nu = \set{ s' \in D_\nu \given a_\nu \cdot s' = 1,\ \sigma_\nu(s') \in mI },
+\]
+to $\Sm{h}([D_0 \cap \{\vv(\phi) \in mI\}])$, and nothing if $E_\nu = \0$.
+
+For $h^m$ the function is $h_\nu^m u^{m a_\nu}$, with $m a_\nu = (m e_\nu) a_{\nu, 0}$, and the polyhedral set is
+\[
+\set{ s' \in D_\nu \given m a_\nu \cdot s' = 1,\ \sigma_\nu(s') \in I } = m^{-1} E_\nu,
+\]
+because $D_\nu$ is a cone and $\sigma_\nu$ is linear; it is empty if $E_\nu$ is, and its bounded Euler characteristic is $\chi_b(E_\nu)$. The class is that of
+\[
+X_{h_\nu^m, m e_\nu} = \set{ (z, c) \given (h_\nu(z) c^{e_\nu})^m = 1 },
+\]
+with $\mu_{m e_\nu}$ acting by multiplication on $c$.
+
+The map $[\eta, (z, c)] \efun (z, \eta c)$ is an equivariant isomorphism from $R_m(X_{h_\nu, e_\nu}) = \mu_{m e_\nu} \times^{\mu_{e_\nu}} X_{h_\nu, e_\nu}$ onto $X_{h_\nu^m, m e_\nu}$. Indeed, it is well defined and equivariant, and a point $(z, c')$ with $h_\nu(z) c'^{e_\nu} = \omega \in \mu_m$ has exactly the preimages $[\eta, (z, \eta^{-1} c')]$ with $\eta^{e_\nu} = \omega$, which form one class modulo $\mu_{e_\nu}$. Since $R_m$ is linear over $\ggk \Var_{\C}$ (Lemma~\ref{lem:Rm}), the lemma follows by summing over the pieces.
+\end{proof}
+
+\begin{prop}\label{prop:tails}
+Suppose that
+\begin{conditions}
+  \item $N$, $M$ are positive integers and $q = N/M$,
+  \item $T_g$ and $T_f$ are the contributions to $\Sm{g^N + f^M}$ of the regions $N \vv(g) < M \vv(f)$ and $M \vv(f) < N \vv(g)$, respectively.
+\end{conditions}
+Then
+\begin{assertions}
+  \item the two tails are
+  \[
+  \begin{aligned}
+  T_g &= \Sm{g^N}([Z_f]) + \sum_{w > q} R_N J_g(w), \\
+  T_f &= \Sm{f^M} - \sum_{w \geq q} R_M J_f(w);
+  \end{aligned}
+  \]
+  \item the attaching identities hold:
+  \[
+  \begin{aligned}
+  \Sm{g} &= \Sm{g}([Z_f]) + \sum_w J_g(w), \\
+  \Sm{f} &= \Sm{f}([Z_g]) + \sum_w J_f(w).
+  \end{aligned}
+  \]
+\end{assertions}
+\end{prop}
+\begin{proof}
+On the first region the leading term of $g^N + f^M$ is that of $g^N$, so the part of the Milnor fiber of $g^N + f^M$ in it is the set of $x$ with $\rv(g^N(x)) = \rv(t)$ and $\vv(f(x)) > 1/M$, where $\vv(f) = \infty$ is allowed. Thus $T_g = \Sm{g^N}([\vv(f) > 1/M])$. Separate the exact zero set $Z_f$. By Lemma~\ref{lem:rescale} with $m = N$ and Proposition~\ref{prop:step}(b),
+\[
+T_g = \Sm{g^N}([Z_f]) + R_N \int_{(q, \infty)} A_g(s) \, d\chi_b(s).
+\]
+Let $q < w_1 < \ldots < w_k$ be the points of $W_{\mathrm{sl}}$ above $q$ and cut $(q, \infty)$ into
+\[
+(q, w_1), \{w_1\}, (w_1, w_2), \ldots, \{w_k\}, (w_k, \infty).
+\]
+By (\ref{chib:values}) these pieces have bounded Euler characteristics $-1, 1, -1, \ldots, 1, 0$. Hence the integral is
+\[
+\sum_j \big( A_g(w_j) - A_g(w_j^-) \big) = \sum_{w > q} J_g(w).
+\]
+This holds whether or not $q$ itself is a wall.
+
+On the second region the leading term is that of $f^M$, so $T_f = \Sm{f^M}([\vv(g) > 1/N])$, which is $\Sm{f^M}$ minus the contribution of $0 < \vv(g) \leq 1/N$. By Lemma~\ref{lem:rescale} with $m = M$ and Proposition~\ref{prop:step}(b),
+\[
+T_f = \Sm{f^M} - R_M \int_{(0, 1/q]} \tilde A_f(t') \, d\chi_b(t').
+\]
+Let $t_1 < \ldots < t_k \leq 1/q$ be the walls of $\tilde A_f$ in $(0, 1/q]$ and cut the interval into $(0, t_1), \{t_1\}, \ldots, \{t_k\}$ and, if $t_k < 1/q$, the half-open interval $(t_k, 1/q]$, whose bounded Euler characteristic is $0$. The integral is $\sum_j (\tilde A_f(t_j) - \tilde A_f(t_j^-))$. Under $t' = 1/w$ the order is reversed, so $\tilde A_f(t'^-) = A_f(w^+)$, and $t' \leq 1/q$ means $w \geq q$. Hence the integral is $\sum_{w \geq q} J_f(w)$.
+
+The attaching identities follow by the same computation over $(0, \infty)$: the bounded piece $(0, w_1)$ has characteristic $-1$ and the final ray has characteristic $0$.
+\end{proof}
+
+The strict inequality in the first tail and the weak inequality in the second come from the different endpoint conventions: the first tail integrates over an interval that is open at $q$, the second over one that is closed at $1/q$.
+
+\section{The region of equal order}\label{sec:equal}
+
+Throughout this section, $N$, $M$ are positive integers and
+\[
+q = N/M = p/r, \quad \gcd(p, r) = 1, \quad d = \gcd(N, M), \quad N = dp, \quad M = dr.
+\]
+On $\mdl X \cap \{gf \neq 0\}$ put $U = f^r / g^p$.
+
+\subsection{The angular inputs}
+
+\begin{defn}\label{defn:B}
+Let
+\[
+\textstyle B_{N,M} = \int^{\ac}[\set{x \in \mdl X \given N \vv(g) = M \vv(f) = 1}, (\rv(g^N), \rv(f^M))] \in \ggk \RV^{\ac}_{(1,1)}[*] / (\bm P - 1),
+\]
+the angular class, in the sense of Section~\ref{sec:families}, of the slice $N \vv(g) = M \vv(f) = 1$ with both leading terms as labels.
+\end{defn}
+
+By Lemma~\ref{lem:convvol},
+\begin{equation}\label{B:psi}
+\begin{aligned}
+\dot \Psi(B_{N,M}) &= \Sm{g^N + f^M}([N \vv(g) = M \vv(f) = 1]), \\
+\ddot \Psi(B_{N,M}) &= \Vol(\set{ x \given N \vv(g) = M \vv(f) = 1,\ \rv(g^N) = -\rv(f^M)}).
+\end{aligned}
+\end{equation}
+By Proposition~\ref{prop:admiss} below, $B_{N,M}$ agrees with the angular input of \cite[Theorem~5.37]{FY} whenever the latter is defined; see Section~\ref{sec:compare}.
+
+\begin{defn}\label{defn:D}
+For $c \in \C^\times$ and $\gamma \in \Q^+$ let
+\[
+\begin{aligned}
+Y^\gamma_q(c) &= \set{x \in \mdl X \given gf \neq 0,\ p\vv(g) = r\vv(f) = \gamma,\ \rv(U(x)) = c}, \\
+Y_q(c) &= Y^1_q(c), \quad D_q(c) = \Vol(Y_q(c)).
+\end{aligned}
+\]
+\end{defn}
+
+\begin{lem}\label{lem:radial}
+Let $c \in \C^\times$.
+\begin{assertions}
+  \item There are finitely many constructible sets $Z_\nu$ over $\C$, integers $k_\nu \geq 0$ and rational polyhedral cones $D_\nu$ with positive linear functions $\ell_\nu$ such that, for every rational polyhedral set $I \sub \Q^+$,
+  \[
+  \Vol(\set{x \in \mdl X \given gf \neq 0,\ \rv(U(x)) = c,\ p \vv(g) \in I}) = \chi_b(I) \, D_q(c),
+  \]
+  where
+  \[
+  D_q(c) = \sum_\nu \chi_b\set{t \in D_\nu \given \ell_\nu(t) = 1} \, [Z_\nu(\C)] [\G_m]^{k_\nu}
+  \]
+  with the trivial actions. In particular $\Vol(Y^\gamma_q(c)) = D_q(c)$ for every $\gamma \in \Q^+$.
+  \item $\ddot \Psi(B_{N,M}) = \sum_{c^d = -1} D_q(c)$.
+\end{assertions}
+\end{lem}
+\begin{proof}
+Note that $\rv(U) = c$ implies $\vv(U) = 0$, that is, $p \vv(g) = r \vv(f)$. Apply Lemma~\ref{lem:lift} to the set $\set{x \given gf \neq 0,\ \rv(U) = c}$, which is definable over $\C$, with the leading-term map $\rv \circ g$, and Lemma~\ref{lem:homog} to the resulting $\RV$-data. On each piece $Z_\nu \times D_\nu^\sharp$ the cone $D_\nu$ carries the positive linear function $\ell_\nu$ representing $p \vv(g)$. By Lemma~\ref{lem:eval} with $\kappa = 0$ and $V_0 = Z_\nu$, the part of the piece where $p \vv(g) \in I$ contributes
+\[
+\chi_b\set{t \in D_\nu \given \ell_\nu(t) \in I} \, [Z_\nu(\C)] [\G_m]^{k_\nu}.
+\]
+By Lemma~\ref{lem:polyfub} applied to $\ell_\nu$, the coefficient is $\int_I \chi_b(D_\nu \cap \ell_\nu^{-1}(\gamma)) \, d\chi_b(\gamma)$. Since $D_\nu$ is a cone, $D_\nu \cap \ell_\nu^{-1}(\gamma) = \gamma \cdot (D_\nu \cap \ell_\nu^{-1}(1))$, and a rational scaling preserves $\chi_b$. So the integrand is constant and the coefficient is $\chi_b(I) \chi_b(D_\nu \cap \ell_\nu^{-1}(1))$. Taking $I = \{1\}$ identifies the sum with $D_q(c)$, and taking $I = \{\gamma\}$ gives the last assertion of (a).
+
+For (b), on the slice of $B_{N,M}$ the antidiagonal $\rv(g^N) = -\rv(f^M)$ is the condition $\rv(U)^d = -1$, which is the disjoint union of the conditions $\rv(U) = c$ with $c^d = -1$, and the common value $p\vv(g)$ there is $1/d$. So the antidiagonal locus in (\ref{B:psi}) is the disjoint union of the sets $Y^{1/d}_q(c)$, $c^d = -1$, and (a) concludes.
+\end{proof}
+
+In particular, $D_q(c)$ lies in the image of $\ggk \Var_{\C}$ in $\gmv$.
+
+\begin{defn}\label{defn:contact}
+For $c \in \C^\times$ and $m \in \Z^+$, the \emph{contact class} is
+\[
+C_q(c; m) = \Sm{g^m (U - c)}([g \neq 0,\ \vv(U - c) > 0]),
+\]
+and the \emph{contact term} is
+\[
+K_q(d) = \sum_{c^d = -1} \big( C_q(c; dp) + D_q(c) \big).
+\]
+\end{defn}
+
+These definitions make sense at every slope, with no hypothesis on the exact fibers of $(g, f)$.
+
+\begin{prop}\label{prop:contactcomp}
+Let $c \in \C^\times$. There are finitely many pieces $Z_\nu \times D_\nu^\sharp$ as in Lemma~\ref{lem:homog}, with functions $G_\nu$ and $H_\nu$ representing $\rv(g)$ and $\rv(U - c)$, all independent of $m$, with the following properties, where $\alpha_\nu$, $e_\nu$ are the value functions of $G_\nu$, $H_\nu$.
+\begin{assertions}
+  \item For every $m \in \Z^+$,
+  \[
+  C_q(c; m) = \sum_\nu \chi_b\set{t \in D_\nu \given m\alpha_\nu(t) + e_\nu(t) = 1} \, E_\nu(m),
+  \]
+  where $E_\nu(m) \in \gmv$ is the class given by Corollary~\ref{cor:single} for the function $G_\nu^m H_\nu$.
+  \item After a simplicial subdivision independent of $m$, every nonzero coefficient in (a) is equal to $(-1)^{\dim D_\nu - 1}$.
+\end{assertions}
+\end{prop}
+\begin{proof}
+Apply Lemma~\ref{lem:lift} to $\set{g \neq 0,\ 0 < \vv(U - c) < \infty}$ with the leading-term map $(\rv(g), \rv(U - c))$, then Lemma~\ref{lem:homog} and Corollary~\ref{cor:single} with the single function $G_\nu^m H_\nu$. On a simplicial cone with generators $e_j$ write $\alpha_\nu = \sum_j A_j x_j$, $e_\nu = \sum_j E_j x_j$ with $A_j, E_j \geq 0$; if some $A_j = E_j = 0$ the slice has an unbounded ray as a factor, and otherwise it is the open simplex $\set{x > 0 \given \sum_j (mA_j + E_j) x_j = 1}$.
+\end{proof}
+
+\subsection{Cancellation}
+
+\begin{thm}\label{thm:cancel}
+Suppose that
+\begin{conditions}
+  \item $c \in \C^\times$,
+  \item $(g, f)$ admits a uniform exact presentation on $\Omega_{q, c}$.
+\end{conditions}
+Then, for every $m \in \Z^+$,
+\[
+C_q(c; m) = -D_q(c).
+\]
+\end{thm}
+\begin{proof}
+Let $\bm U_{u, w} = (U_{u, w}, p_{u, w})$ denote the disjoint union of the objects of the uniform exact presentation, and consider the $\RV$-family
+\[
+\mdl R = \set{(u, w, \xi) \given (u, w) \in \Omega_{q, c},\ \xi \in U_{u, w}},
+\]
+defined over $\C$. Adjoining representatives $a \in u^\sharp$, $b \in w^\sharp$ to the lifting coordinates gives a presentation of the set of $x \in \mdl X$ with $(\rv(g(x)), \rv(f(x))) \in \Omega_{q, c}$, through $x \efun (g(x), f(x), \ldots)$.
+
+Let $a \in u^\sharp$ and $z \in \rv(t)^\sharp$ with $0 < m\vv(a) < 1$. The equation $a^m (b^r / a^p - c) = z$ is equivalent to
+\[
+b^r = a^p (c + z/a^m),
+\]
+whose right-hand side has the leading term $c u^p = w^r$, since $\vv(z/a^m) = 1 - m\vv(a) > 0$. It has exactly one solution $b \in w^\sharp$: writing $b = b_0 y$ for any $b_0 \in w^\sharp$, the equation for $y$ reduces to $y^r = 1$, which has the simple root $1$, and Hensel's lemma applies. The solution is definable by its graph, without a choice of $b_0$.
+
+Let $\mdl C$ be the contact set, the set of $x$ with $g(x) \neq 0$, $\vv(U(x) - c) > 0$ and $\rv(g(x)^m (U(x) - c)) = \rv(t)$. For $x \in \mdl C$ we have $\rv(U(x)) = c$, so $(\rv(g(x)), \rv(f(x))) \in \Omega_{q, c}$, and $0 < m\vv(g(x)) < 1$. Conversely, given $(u, w, \xi) \in \mdl R$ with $0 < m\vrv(u) < 1$, a representative $a \in u^\sharp$, an element $z \in \rv(t)^\sharp$ and lifting coordinates over $p_{u, w}(\xi)$, let $b$ be the solution above; the corresponding point $x$ of the exact fiber over $(a, b)$ satisfies $g(x)^m(U(x) - c) = z$ and $\vv(U(x) - c) = 1 - m\vv(a) > 0$. Therefore $\mdl C$ is presented by the $\RV$-data
+\[
+\set{ (u, w, \xi, \rv(t)) \given (u, w, \xi) \in \mdl R,\ 0 < m\vrv(u) < 1 },
+\]
+with lifting coordinates $a$, $z$ and those over $p_{u, w}(\xi)$. The designated map is finite-to-one, since $w$ has only $r$ possible values over $u$. In other words, the representative $b$ of $w$ has been replaced by the coordinate $z$, which ranges over the ball $\rv(t)^\sharp$.
+
+On the other hand, $\set{(u, w, \xi) \in \mdl R \given 0 < m\vrv(u) < 1}$, with lifting coordinates $a$, $b$ and those over $p_{u, w}(\xi)$, presents the set
+\[
+\mdl C' = \set{ x \in \mdl X \given gf \neq 0,\ \rv(U(x)) = c,\ 0 < p\vv(g(x)) < p/m }.
+\]
+The underlying $\RV$-sets of the two presentations are in definable bijection, by forgetting the constant coordinate $\rv(t)$. Since $\bb E_b$ only depends on underlying sets, $\Vol(\mdl C) = \Vol(\mdl C')$. By Lemma~\ref{lem:radial}(a) and (\ref{chib:values}),
+\[
+\begin{aligned}
+C_q(c; m) &= \Vol(\mdl C') \\
+ &= \chi_b((0, p/m)) \, D_q(c) \\
+ &= -D_q(c). \qedhere
+\end{aligned}
+\]
+\end{proof}
+
+\begin{cor}\label{cor:support}
+\begin{assertions}
+  \item If $(q, c) \notin E(g, f)$ then $C_q(c; m) + D_q(c) = 0$ for every $m \in \Z^+$.
+  \item For every slope $q$, the set of $c$ with $C_q(c; m) + D_q(c) \neq 0$ for some $m$ is finite.
+  \item If $q \notin W_{\mathrm{ex}}$ then $K_q(d) = 0$ for every $d \in \Z^+$.
+\end{assertions}
+\end{cor}
+\begin{proof}
+Combine Proposition~\ref{prop:exc}, the remark following it, and Theorem~\ref{thm:cancel}.
+\end{proof}
+
+\section{The formula for all exponents}\label{sec:main}
+
+\begin{thm}\label{thm:all}
+Let $N$, $M$ be positive integers, with $q$, $p$, $r$, $d$ as in Section~\ref{sec:equal}. Then:
+\begin{assertions}
+  \item we have
+  \begin{equation}\label{eq:all}
+  \begin{aligned}
+  \Sm{g^N + f^M} &= \Sm{g^N}([Z_f]) + \Sm{f^M} - \Psi(B_{N,M}) \\
+   &\quad + \sum_{w > q} R_N J_g(w) - \sum_{w \geq q} R_M J_f(w) + K_q(d);
+  \end{aligned}
+  \end{equation}
+  \item the jumps are supported on the finite set $W_{\mathrm{sl}}$;
+  \item the contact differences $C_q(c; m) + D_q(c)$ are supported on the finite set $E(g, f)$;
+  \item all three corrections vanish if $q > \rho(g, f)$.
+\end{assertions}
+\end{thm}
+\begin{proof}
+We decompose the Milnor fiber $\set{x \in \mdl X \given \rv(g^N + f^M) = \rv(t)}$ according to the comparison of $N\vv(g)$ and $M\vv(f)$.
+
+The regions where $N\vv(g) < M\vv(f)$ and where $M\vv(f) < N\vv(g)$ contribute $T_g$ and $T_f$ of Proposition~\ref{prop:tails}.
+
+The region $N\vv(g) = M\vv(f) = 1$ contributes
+\[
+\Sm{g^N + f^M}([N \vv(g) = M \vv(f) = 1]) = \dot \Psi(B_{N,M}),
+\]
+by (\ref{B:psi}).
+
+The region $N\vv(g) = M\vv(f) > 1$ does not meet the Milnor fiber.
+
+On the region $N\vv(g) = M\vv(f) < 1$, the sum has value $1$ only if the two leading terms cancel. Since $g^N + f^M = g^N(1 + U^d)$, this means $\rv(U) = c$ for some $c$ with $c^d = -1$. The roots of $1 + Y^d$ are simple, so on $\vv(U - c) > 0$
+\[
+\rv(1 + U^d) = d c^{d-1} \rv(U - c), \quad \rv(g^N + f^M) = d c^{d-1} \rv(g^N (U - c)).
+\]
+Conversely, if $\vv(U - c) > 0$ and $\vv(g^N(U - c)) = 1$ then $N\vv(g) < 1$ and $\vv(U) = 0$, which is the condition $N\vv(g) = M\vv(f)$. So the part of the Milnor fiber in this region is the disjoint union, over $c^d = -1$, of the sets
+\[
+\set{x \given g(x) \neq 0,\ \vv(U(x) - c) > 0,\ \rv(g(x)^N(U(x) - c)) = (dc^{d-1})^{-1} \rv(t)}.
+\]
+By Lemma~\ref{lem:scalar}, applied to the function $g^N(U - c)$, which is defined over $\C$, the region contributes $\sum_{c^d = -1} C_q(c; N)$.
+
+Adding up, and using Lemma~\ref{lem:radial}(b) and $\Psi = \ddot \Psi - \dot \Psi$,
+\[
+\begin{aligned}
+\Sm{g^N + f^M} &= T_g + T_f + \dot \Psi(B_{N,M}) + \sum_{c^d = -1} C_q(c; N) \\
+ &= T_g + T_f + \dot \Psi(B_{N,M}) - \ddot \Psi(B_{N,M}) + K_q(d) \\
+ &= T_g + T_f - \Psi(B_{N,M}) + K_q(d),
+\end{aligned}
+\]
+and Proposition~\ref{prop:tails} gives (\ref{eq:all}). The assertions (b), (c), (d) follow from Proposition~\ref{prop:step} and Corollary~\ref{cor:support}.
+\end{proof}
+
+\begin{rem}\label{rem:defect}
+The contact term measures the failure of the calculation of the open diagonal in \cite[Lemma~5.31 and (5.16)]{FY}. For rational $\alpha \in (0, 1)$ put
+\[
+\mdl C_{q, c; m}(\alpha) = \Sm{g^m(U - c)}([\vv(U - c) > 0,\ m\vv(g) = \alpha]).
+\]
+A presentation as in Proposition~\ref{prop:contactcomp}, retaining the value $\alpha$, is uniform over $(0, 1)$: it expresses $\mdl C_{q, c; m}(\alpha)$ as a combination of the fixed classes $E_\nu(m)$ with coefficients that are constructible functions of $\alpha$. Since $\chi_b((0, 1)) = -1$, Lemma~\ref{lem:polyfub} gives
+\[
+K_q(d) = \sum_{c^d = -1} \int_{(0, 1)} \big( \mdl C_{q, c; N}(\alpha) - D_q(c) \big) \, d\chi_b(\alpha).
+\]
+In \cite{FY} the integrand is shown to vanish when the exponents are sufficiently large; the proof of Theorem~\ref{thm:cancel} shows that it vanishes whenever the exact fibers are uniformly presented on the relevant leading polydiscs. Since bounded Euler integration can annihilate a nonzero constructible function, the vanishing of $K_q(d)$ does not by itself imply that the integrand vanishes.
+\end{rem}
+
+\section{Several powers}\label{sec:many}
+
+\subsection{A polynomial in the second function}
+
+\begin{prop}\label{prop:poly}
+Suppose that
+\begin{conditions}
+  \item $P(Y) = \sum_{2 \leq i \leq \ell} c_i Y^{m_i}$ with $c_i \in \C^\times$ and $M = m_2 < m_3 < \ldots < m_\ell$,
+  \item $N$, $q$, $p$, $r$, $d$ are as in Section~\ref{sec:equal},
+  \item $Q(Y) = P(Y) / (c_2 Y^M)$ and $B^* = 1 + c_2 U^d Q(f)$,
+  \item $B^{c_2}_{N,M}$ is defined as $B_{N,M}$ but with the second label multiplied by $c_2$.
+\end{conditions}
+Put
+\[
+C_{q, P}(c; N) = \Sm{g^N B^*}([g \neq 0,\ \vv(U - c) > 0]), \quad K_{q, P} = \sum_{c_2 c^d = -1} \big( C_{q, P}(c; N) + D_q(c) \big).
+\]
+Then:
+\begin{assertions}
+  \item we have
+  \[
+  \begin{aligned}
+  \Sm{g^N + P(f)} &= \Sm{g^N}([Z_f]) + \Sm{f^M} - \Psi(B^{c_2}_{N,M}) \\
+   &\quad + \sum_{w > q} R_N J_g(w) - \sum_{w \geq q} R_M J_f(w) + K_{q, P};
+  \end{aligned}
+  \]
+  \item $C_{q, P}(c; N) + D_q(c) = 0$ whenever $(q, c) \notin E(g, f)$; in particular $K_{q, P} = 0$ if $q \notin W_{\mathrm{ex}}$.
+\end{assertions}
+\end{prop}
+\begin{proof}
+Since $Q(0) = 1$, on $f \neq 0$ we have $\vv(P(f)) = M\vv(f)$ and $\rv(P(f)) = c_2 \rv(f^M)$. So the unequal orders contribute as in Proposition~\ref{prop:tails}, the constant $c_2$ being immaterial by Lemma~\ref{lem:scalar}. Common order one contributes $\dot \Psi(B^{c_2}_{N,M})$, by Lemma~\ref{lem:convvol}(a) applied to $h_1 = g^N$ and $h_2 = c_2 f^M$, since off the antidiagonal
+\[
+\rv(g^N + P(f)) = \rv(g^N) + c_2 \rv(f^M).
+\]
+On lower common order the leading terms cancel exactly on the conditions $\rv(U) = c$ with $c_2 c^d = -1$, where $g^N + P(f) = g^N B^*$. The analogue of Lemma~\ref{lem:radial}(b),
+\[
+\ddot \Psi(B^{c_2}_{N,M}) = \sum_{c_2 c^d = -1} D_q(c),
+\]
+holds with the same proof, and (a) follows as in Theorem~\ref{thm:all}.
+
+For (b), suppose that $(g, f)$ admits a uniform exact presentation on $\Omega_{q, c}$. Given $a \in u^\sharp$ and $z \in \rv(t)^\sharp$ with $0 < N\vv(a) < 1$, the equation $g^N B^* = z$ for the exact values $g = a$, $f = b$ reads $P(b) = z - a^N$. Its right-hand side has the leading term $-u^N = c_2 w^M$. Writing $b = b_0 y$ and dividing by $c_2 b_0^M$, all the terms of $P$ but the first become of positive value, and the reduced equation is $y^M = 1$ at $y = 1$. By Hensel's lemma there is exactly one solution $b \in w^\sharp$. The rest of the proof of Theorem~\ref{thm:cancel} applies verbatim.
+\end{proof}
+
+The individual contact classes $C_{q, P}(c; N)$ at exceptional pairs may depend on the higher powers; the finite set $E(g, f)$ controlling them does not.
+
+\subsection{The arrangement of Fichou and Yin}
+Let $M = m_2 < m_3 < \ldots < m_\ell$ and put
+\[
+H_i = g^N + \sum_{2 \leq j \leq i} f^{m_j}, \quad b'_i = \gcd(m_2, \ldots, m_i), \quad 2 \leq i \leq \ell.
+\]
+For $3 \leq i \leq \ell$ put
+\[
+L_i = \Sm{f^{m_i}}([Z_{H_{i-1}}]), \quad A_i = \Sm{f^{m_i}}([gf \neq 0,\ \rv(g^N) = -\rv(f^M)]).
+\]
+Let
+\[
+\vta^{(i)} = \Big( \frac{M}{m_i}, \frac{M}{m_i}, \frac{m_3}{m_i}, \ldots, \frac{m_i}{m_i} \Big),
+\]
+where only the first two entries occur for $i = 2$. Its least common denominator is $\lambda_i = m_i / b'_i$, since $\lambda_i m_j / m_i = m_j / b'_i$ and these integers are coprime. Let
+\[
+\textstyle B_i = \int^{\ac}[S_i, (\rv(g^N), \rv(f^{b'_i}))] \in \ggk \RV^{\ac}_{\vta^{(i)}}[*] / (\bm P - 1)
+\]
+be the angular class of the slice
+\[
+S_i = \set{x \in \mdl X \given \vv(g^N) = M / m_i,\ \vv(f^{b'_i}) = b'_i / m_i};
+\]
+this is a leading-term map of type (ii), with $\beta = 1/\lambda_i$ and $k = M / b'_i$. The remaining angular components are the powers $\rv(f^{b'_i})^{m_j / b'_i} = \rv(f^{m_j})$. In particular $B_2 = B_{N,M}$.
+
+\begin{lem}\label{lem:iter}
+For $3 \leq i \leq \ell$,
+\begin{assertions}
+  \item $\Psi_{\vta^{(i)}}(B_i) = A_i$,
+  \item we have
+  \[
+  \ddot \Psi_{\vta^{(i)}}(B_i) = \sum_{c^d = -1} D_q(c), \quad \dot \Psi_{\vta^{(i)}}(B_i) = \sum_{c^d = -1} D_q(c) - A_i.
+  \]
+\end{assertions}
+No hypothesis on the exact fibers is needed.
+\end{lem}
+\begin{proof}
+Let $(U, p, \ac_1 \oplus \ac^*)$ be the representative of $B_i$ given by a presentation (\ref{pres}) of $S_i$, with $\ac_1 = \rv(g^N)$ and $\ac^* = \rv(f^{b'_i})$. By \cite[Definition~5.16]{FY}, the first inductive step restricts to the antidiagonal locus $U'$ of $\ac_1 = -(\ac^*)^{M / b'_i}$, which is the condition $\rv(g^N) = -\rv(f^M)$. It adjoins a free coordinate $y_3$ of value $m_3 / m_i$ as the new first label and replaces $\ac^*$ by a power. At each following step the current first label is a free coordinate $y_j$, and the antidiagonal condition fixes it as the negative of the current second angular component, $y_j = -\rv(f^{m_j})$; projecting this coordinate away is a label-preserving bijection. The powers telescope, so at the last step, for the weight sequence $(1, 1)$, the input is represented by
+\[
+(1^\sharp \times U',\ p \circ \pr_{U'},\ \pr_{1^\sharp} \oplus \phi), \quad \phi = (\ac^*)^{\lambda_i} = \rv(f^{m_i}).
+\]
+
+By the base case of \cite[Definition~5.16]{FY}, $\evt \dot \Pi(\ldots)$ is represented by the set of $(y, \xi) \in 1^\sharp \times U'$ with $y + \phi(\xi) = \rv(t)$. For each $\xi$ there is exactly one such $y$ if $\phi(\xi) \neq \rv(t)$ and none otherwise, so the projection is a bijection onto $\set{\xi \in U' \given \phi(\xi) \neq \rv(t)}$. Similarly, $\evt \ddot \Pi(\ldots)$ is represented by the set of $(y, \xi)$ with $y = -\phi(\xi)$, times $\{\rv(t)\}$, which is in bijection with $U'$. Since $\bb E_b$ only depends on underlying sets,
+\[
+\begin{aligned}
+\Psi_{\vta^{(i)}}(B_i) &= \Theta \bb E_b([U']) - \Theta \bb E_b([\set{\xi \in U' \given \phi(\xi) \neq \rv(t)}]) \\
+ &= \Theta \bb E_b([\set{\xi \in U' \given \phi(\xi) = \rv(t)}]).
+\end{aligned}
+\]
+With the designated map $p$, the set $\set{\xi \in U' \given \phi(\xi) = \rv(t)}$ presents
+\[
+\set{x \given \vv(f) = 1/m_i,\ gf \neq 0,\ \rv(g^N) = -\rv(f^M),\ \rv(f^{m_i}) = \rv(t)},
+\]
+whose volume is $A_i$. This proves (a).
+
+For (b), $\ddot \Psi_{\vta^{(i)}}(B_i) = \Theta \bb E_b([U'])$ is the volume of the antidiagonal locus in $S_i$. That locus is the disjoint union of the sets $Y^\gamma_q(c)$, $c^d = -1$, with $\gamma = r/m_i$, so its volume is $\sum_{c^d = -1} D_q(c)$ by Lemma~\ref{lem:radial}(a). The last identity follows from $\Psi = \ddot \Psi - \dot \Psi$.
+\end{proof}
+
+\begin{lem}\label{lem:replace}
+Suppose that
+\begin{conditions}
+  \item $3 \leq i \leq \ell$,
+  \item $(g, f)$ admits a uniform exact presentation on $\Omega_{q, c}$ for every $c$ with $c^d = -1$.
+\end{conditions}
+Then $A_i = L_i$.
+\end{lem}
+
+By Proposition~\ref{prop:exc}, hypothesis (ii) holds whenever $q \notin W_{\mathrm{ex}}$.
+\begin{proof}
+On $\vv(f) = 1/m_i$ the sum of the powers $f^{m_j}$, $j < i$, has value $M/m_i < 1$, so $H_{i-1} = 0$ implies $g \neq 0$, $\vv(g^N) = M/m_i$ and $\rv(g^N) = -\rv(f^M)$. Thus the set defining $L_i$ is contained in the set defining $A_i$.
+
+On the latter, $(\rv(g), \rv(f))$ lies in the union of the sets $\Omega_{q, c}$, $c^d = -1$. Use the uniform exact presentation on these labels: the set defining $A_i$ is presented by the $\RV$-data
+\[
+\set{(u, w, \xi) \given (u, w) \in \Omega_{q, c} \text{ for some } c^d = -1,\ w^{m_i} = \rv(t),\ \xi \in U_{u, w}},
+\]
+with lifting coordinates $a \in u^\sharp$, $b \in w^\sharp$ and those over $p_{u, w}(\xi)$.
+
+For a representative $b \in w^\sharp$, the equation $a^N = -\sum_{2 \leq j < i} b^{m_j}$ has a right-hand side with leading term $-w^M = u^N$, hence exactly one solution $a \in u^\sharp$. So the same $\RV$-data, with the coordinate $a$ omitted from the lifting coordinates, present the set defining $L_i$; the designated map remains finite-to-one because $u$ has finitely many values over $w$. The underlying $\RV$-sets are the same, so $A_i = L_i$.
+\end{proof}
+
+\begin{thm}\label{thm:many}
+Suppose that
+\begin{conditions}
+  \item $M = m_2 < m_3 < \ldots < m_\ell$ are positive integers,
+  \item $N$ is any positive integer.
+\end{conditions}
+Then, with $P(Y) = \sum_{2 \leq j \leq \ell} Y^{m_j}$:
+\begin{assertions}
+  \item we have
+  \[
+  \begin{aligned}
+  \Sm{H_\ell} &= \Sm{g^N}([Z_f]) + \Sm{f^M} + \sum_{2 < i \leq \ell} L_i - \sum_{2 \leq i \leq \ell} \Psi_{\vta^{(i)}}(B_i) \\
+   &\quad + \sum_{w > q} R_N J_g(w) - \sum_{w \geq q} R_M J_f(w) + K_{q, P} + \sum_{2 < i \leq \ell} (A_i - L_i);
+  \end{aligned}
+  \]
+  \item all the terms in the second line vanish if $N/m_2 > \rho(g, f)$.
+\end{assertions}
+\end{thm}
+\begin{proof}
+By Proposition~\ref{prop:poly}(a) with $c_i = 1$, $\Sm{H_\ell}$ is given by the formula of Theorem~\ref{thm:all} with $K_q(d)$ replaced by $K_{q, P}$. By Lemma~\ref{lem:iter}(a),
+\[
+-\Psi(B_2) = -\sum_{2 \leq i \leq \ell} \Psi_{\vta^{(i)}}(B_i) + \sum_{2 < i \leq \ell} L_i + \sum_{2 < i \leq \ell} (A_i - L_i).
+\]
+This proves (a). Assertion (b) follows from Propositions~\ref{prop:step} and \ref{prop:poly}(b) and Lemma~\ref{lem:replace}.
+\end{proof}
+
+Exponents need not be increasing or distinct: after reordering and combining equal exponents, Proposition~\ref{prop:poly} applies to any nonzero polynomial in $f$ without constant term, and Theorem~\ref{thm:many} extends with the obvious changes of coefficients.
+
+\section{Comparison with the formula of Fichou and Yin}\label{sec:compare}
+
+\begin{prop}\label{prop:admiss}
+Suppose that
+\begin{conditions}
+  \item $q = N/M \notin W_{\mathrm{ex}}$,
+  \item $b \in \Z^+$ and $\gamma \in \Q^+$, with $b \mid M$,
+  \item $h = (g^N, f^b)$ on the set
+  \[
+  S = \set{x \in \mdl X \given \vv(g) = M\gamma / N,\ \vv(f) = \gamma},
+  \]
+  \item $\vta$ is a weight sequence with $\vta_1 = M\gamma$ and $1/\lambda = b\gamma$.
+\end{conditions}
+Then:
+\begin{assertions}
+  \item $h$ satisfies the two conditions of \cite[Definition~5.23]{FY} for $\vta$, with fiberwise integrals depending only on the leading terms;
+  \item with the angular integral $\int^{\ac}_\vta$ of \cite[Remark~5.27]{FY},
+  \[
+  \begin{aligned}
+  \textstyle \dot \Psi_\vta \big( \int^{\ac}_\vta [h] \big) &= \textstyle \dot \Psi_\vta \big( \int^{\ac}[S, \rv \circ h] \big), \\
+  \textstyle \ddot \Psi_\vta \big( \int^{\ac}_\vta [h] \big) &= \textstyle \ddot \Psi_\vta \big( \int^{\ac}[S, \rv \circ h] \big).
+  \end{aligned}
+  \]
+\end{assertions}
+\end{prop}
+\begin{proof}
+By Proposition~\ref{prop:exc} and the remark following it, $(g, f)$ admits a uniform exact presentation on $\Omega_q$.
+
+Fix target values $a'$, $b'$ with leading terms $s_1$, $s_*$. For every pair of leading terms $(u, w)$ with $u^N = s_1$ and $w^b = s_*$, Hensel's lemma gives exactly one $a \in u^\sharp$ with $a^N = a'$ and exactly one $b_0 \in w^\sharp$ with $b_0^b = b'$. The fiber of $h$ over $(a', b')$ is therefore the disjoint union of the exact fibers of $(g, f)$ over the finitely many such $(a, b_0)$, all of which have leading terms in $\Omega_q$. Through the uniform exact presentation, it is presented, uniformly in $(a', b')$, by the disjoint union $\bm U_s$ of the objects $\bm U_{u, w}$ with the root labels $(u, w)$ retained, which only depends on $s = (s_1, s_*)$. This gives both conditions of \cite[Definition~5.23]{FY}, which is (a).
+
+By \cite[Remark~5.27]{FY}, $\int^{\ac}_\vta [h]$ is represented by $\bigcup_s \bm U_s \times s$. Adjoining the target values $(a', b')$ to the lifting coordinates gives a presentation of $(S, \rv \circ h)$ with the same underlying sets and labels; only the designated maps differ. Remark~\ref{rem:underlying} gives (b).
+\end{proof}
+
+\begin{rem}\label{rem:typo}
+Applied with $b = b'_i$, $\gamma = 1/m_i$ and $\vta = \vta^{(i)}$, Proposition~\ref{prop:admiss} identifies the convolutions of $B_i$ with those of the input $\int^{\ac}_{\vta^{(i)}}[g^N_i \oplus f_i]$ of \cite[Theorem~5.37]{FY} whenever $q \notin W_{\mathrm{ex}}$. Under the coprimality assumption of \cite[Notation~5.29]{FY}, $b'_i = 1$ and $\lambda_i = m_i$ for $i > 2$, and the identification is literal. For $i = 2$, however, $\vta^{(2)} = (1, 1)$ and $\lambda_2 = 1$ (the list of values of $\lambda$ in \cite[Notation~5.29]{FY} omits this case), so \cite[Definition~5.23]{FY} requires the stored second coordinate to have value $1$, whereas $f_2$ has value $1/m_2$. The input at $i = 2$ is to be read as $g^N_2 \oplus f_2^{m_2}$, whose angular class is $B_{N,M}$; this amounts to grouping the leading roots of $f_2$ by their $m_2$th powers. Without the coprimality assumption the same reading, with $f_i^{b'_i}$, applies at the other vertices.
+\end{rem}
+
+\begin{thm}\label{thm:FY}
+Suppose that
+\begin{conditions}
+  \item $m_2 < m_3 < \ldots < m_\ell$ are positive integers,
+  \item $N$ is a positive integer with $N / m_2 > \rho(g, f)$.
+\end{conditions}
+Then, with the inputs read as in Remark~\ref{rem:typo},
+\[
+\begin{aligned}
+\Sm{g^N + \sum_{2 \leq j \leq \ell} f^{m_j}} &= \Sm{g^N}([Z_f]) + \Sm{f^{m_2}} + \sum_{2 < i \leq \ell} \Sm{f^{m_i}}([Z_{H_{i-1}}]) \\
+ &\quad - \sum_{2 \leq i \leq \ell} \Psi_{\vta^{(i)}} \big( \textstyle \int^{\ac}_{\vta^{(i)}}[g^N_i \oplus f_i] \big).
+\end{aligned}
+\]
+This is the formula of \cite[Theorem~5.37]{FY}, with every term read in the section-free form of this paper (Remark~\ref{rem:dictionary}). It holds without \cite[Hypothesis~5.35]{FY}: it suffices that $N/m_2$ exceed $\rho(g, f)$, with no condition on $m_3, \ldots, m_\ell$ and no coprimality assumption.
+\end{thm}
+\begin{proof}
+By Theorem~\ref{thm:many}(b), all the terms in the second line of Theorem~\ref{thm:many}(a) vanish, and Proposition~\ref{prop:admiss} identifies $\Psi_{\vta^{(i)}}(B_i)$ with the corresponding term.
+\end{proof}
+
+\begin{rem}\label{rem:dictionary}
+In \cite{FY} the angular classes are realized in a ring of varieties over $\G_m$ by an isomorphism $\Theta^{\ac}$ built from twistback, which depends on a reduced cross-section, and the result is compared with $\gmv$ through the fiber over $1$, denoted $\Upsilon$ \cite[Remark~5.11]{FY}. We record how this matches the present constructions; nothing in this paper depends on it.
+\begin{itemize}
+  \item By \cite[(5.18)]{FY} and \cite[Theorem~8.11 and Remark~8.14]{FoY}, the Milnor fiber $\mathscr S^\sharp_h$ of \cite{FY}, transported by $\Upsilon$, and the class $\Sm{h}$ of this paper have the same image in $\gmv[[\A]^{-1}]$, the motivic Milnor fiber of $h$. The next item gives their equality in $\gmv$ itself.
+  \item By the paragraph preceding \cite[(5.18)]{FY}, $\Upsilon \circ \Theta^{\ac} = \Theta^{\hat \mu} \circ \Upsilon_{\RES}$, where $\Upsilon_{\RES}$ is the fiber over the image of $1$ under the reduced cross-section. For the cross-section of $\puC$ given by $t^{a/n}$, this image is $\rv(t)$, so $\Upsilon_{\RES}$ is $\evt$, and $\Theta^{\hat \mu}$ is the Kummer realization $\Theta$. Since the bounded retraction of \cite[Remark~5.19]{FY} is formed fiberwise, $\Upsilon \circ \Theta^{\ac} \circ \bb E^{\ac}_b = \Volt$. Writing $\dot \Psi^{\mathrm{FY}}_\vta$ for the operator of \cite[Definition~5.12]{FY}, \cite[Lemmas~5.20 and 5.21]{FY} then give
+  \[
+  \Upsilon \circ \dot \Psi^{\mathrm{FY}}_\vta \circ \Theta^{\ac}_\vta \circ \bb E^{\ac}_{b, \vta} = \Volt \circ \dot \Pi_\vta = \dot \Psi_\vta,
+  \]
+  and similarly for $\ddot \Psi_\vta$ and $\Psi_\vta$.
+  \item The operator $(Y, \pi) \efun (Y, \pi^m)$ on varieties over $\G_m$ corresponds under $\Upsilon$ to $R_m$: the fiber of $\pi^m$ over $1$ is the union of the fibers of $\pi$ over $\mu_m$, which is $\mu_{mn} \times^{\mu_n} \pi^{-1}(1)$ for an action of weight $n$.
+\end{itemize}
+\end{rem}
+
+\begin{rem}\label{rem:five}
+Under the hypotheses of Theorem~\ref{thm:FY} one can also recover the five contributions of the decomposition \cite[(5.15)]{FY} individually. On the positive part at the $i$th vertex, replace the exact value $a$ of $g$ by $z = H_{i-1}$, which ranges over the set $\set{\vv(z) > 1} \cup \{0\}$ of volume
+\[
+1 + [\G_m] \chi_b((1, \infty)) = 1;
+\]
+this gives $L_i$. On the common-order part the same replacement, with $\vv(z) = 1$ and $\rv(z) + \rv(f^{m_i}) = \rv(t)$, gives $\dot \Psi_{\vta^{(i)}}(B_i)$. On the open segment at the $i$th vertex, the replacement with $z = H_i$, which ranges over $\rv(t)^\sharp$, identifies the contribution at each value of $m_i \vv(f)$ in $(m_i / m_{i+1}, 1)$, with $m_{\ell+1} = \infty$, with the volume of the antidiagonal locus, which is $\ddot \Psi_{\vta^{(i)}}(B_i)$ by Lemma~\ref{lem:iter}(b). Integrating over the open interval gives $-\ddot \Psi_{\vta^{(i)}}(B_i)$, as in \cite[(5.16)]{FY}.
+\end{rem}
+
+\section{Examples}\label{sec:examples}
+
+Recall that $P_n = R_n(1) \in \gmv$ is the class of $\mu_n$ with the action by multiplication; thus $P_1 = 1$, and $R_m(P_n) = P_{mn}$.
+
+\begin{exam}\label{exam:independent}
+Let $X = X' \times X''$, $o = (o', o'')$, and let $g$, $f$ be pulled back from $X'$ and $X''$, respectively.
+\begin{itemize}
+  \item For a single function $h$ over $\C$, Lemmas~\ref{lem:elim} and \ref{lem:lift}, applied with the $\VF$-parameter $a$, give presentations of the exact fibers $\set{h = a}$ that only depend on the leading terms $\rv(P(a))$ of finitely many polynomials $P \in \C[A]$; each of these is determined by $\rv(a)$, since $P$ has a unique lowest monomial. The exact fibers $\set{g = a} \times \set{f = b}$ are products of such fibers, so $(g, f)$ admits a uniform exact presentation everywhere, and $E(g, f) = \0$.
+  \item Present $\set{x'' \given f(x'') \neq 0}$ by Lemmas~\ref{lem:lift} and \ref{lem:homog} over $\C$, with the leading-term map $\rv \circ f$. As in the proof of Lemma~\ref{lem:radial}(a), $\vv(f)$ is a positive linear function on the cones of the pieces, so the volume of $\set{x'' \given \vv(f(x'')) = s}$ does not depend on $s \in \Q^+$; call it $v$. Then $A_g(s) = v \Sm{g}$ for all $s$, similarly for $A_f$, and all jumps vanish. Moreover, by Lemma~\ref{lem:unifub},
+  \[
+  \Vol(\set{x'' \given f(x'') \neq 0}) = \chi_b((0, \infty)) \, v = 0,
+  \]
+  while the tube of the smooth point $o''$ has volume $\Vol(\MM^{\dim X''}) = 1$. Hence $\Vol(Z_f) = 1$ and $\Sm{g^N}([Z_f]) = \Sm{g^N}$.
+  \item Products of presentations show that $B_{N,M}$ is the product of the angular classes $b_{g^N} = \int^{\ac}[\vv(g^N) = 1, \rv(g^N)]$ and $b_{f^M}$, formed over the two labels, so that $\Psi(B_{N,M}) = \Volt(b_{g^N} * b_{f^M})$ for the convolution product $*$ of \cite[\S~5.2]{FY}.
+\end{itemize}
+Theorem~\ref{thm:all} gives, for all $N$, $M$,
+\[
+\Sm{g^N + f^M} = \Sm{g^N} + \Sm{f^M} - \Volt(b_{g^N} * b_{f^M}),
+\]
+which is the shape of the formula \cite[(5.20)]{FY}, now for all exponents.
+\end{exam}
+
+\begin{exam}\label{exam:boundary}
+On $X = \A^2$ with coordinates $(x, y)$ and $o = 0$, let
+\[
+g = x, \quad f = x^3 (1 + xy).
+\]
+On the tube, $1 + xy$ is a unit with residue $1$, so $\vv(f) = 3\vv(x)$ and $\rv(f) = \rv(x)^3$. The Milnor fiber of $x$ is $\rv(t)^\sharp \times \MM$, of volume $1$, and that of $f$ is $\set{\rv(x)^3 = \rv(t)} \times \MM$, of volume $P_3$ by (\ref{kummer}). Hence $A_g(s) = 0$ for $s \neq 3$ and $A_g(3) = 1$, while $A_f(s) = 0$ for $s \neq 3$ and $A_f(3) = P_3$. The only wall is $3$, with
+\[
+J_g(3) = 1, \quad J_f(3) = P_3.
+\]
+At the slope $q = p/r$ the ratio $U = f^r / g^p = x^{3r - p}(1 + xy)^r$ has positive value if $q < 3$, negative value if $q > 3$, and residue $1$ if $q = 3$; in no case is its leading term a root of $-1$, so the sets $Y_q(c)$ and the contact sets with $c^d = -1$ are empty and $K_q(d) = 0$ for all $q$ and $d$. Moreover $\Sm{g^N}([Z_f]) = 0$, and the slice of $B_{N,M}$ is empty unless $N = 3M$.
+\begin{itemize}
+  \item For $N = 2$, $M = 1$, Theorem~\ref{thm:all} gives
+  \[
+  0 + P_3 - 0 + R_2 J_g(3) - J_f(3) = P_3 + P_2 - P_3 = P_2,
+  \]
+  in agreement with $g^2 + f = x^2(1 + x(1 + xy))$.
+  \item For $N > 3M$ all corrections vanish and the formula gives $\Sm{f^M} = R_M P_3 = P_{3M}$, in agreement with the leading term $\rv(x)^{3M}$.
+  \item For $N = 3$, $M = 1$, the slope is the wall. The antidiagonal $\rv(x)^3 = -\rv(x)^3$ is empty, so $\ddot \Psi(B_{3,1}) = 0$ and, by (\ref{B:psi}) and Lemma~\ref{lem:scalar},
+  \[
+  -\Psi(B_{3,1}) = \dot \Psi(B_{3,1}) = \Vol(\set{2\rv(x)^3 = \rv(t)} \times \MM) = P_3.
+  \]
+  The weak inequality in the second tail subtracts $J_f(3) = P_3$. The formula gives $P_3 + P_3 - P_3 = P_3$, in agreement with $g^3 + f = x^3(2 + xy)$.
+\end{itemize}
+\end{exam}
+
+\begin{exam}\label{exam:opposite}
+Let $f = -g$ and $N = M = 1$, so that $g^N + f^M = 0$ and its Milnor fiber is empty. Here $q = 1$, $d = 1$, $U = -1$, and the only coefficient is $c = -1$. The exact fiber $\set{g = a, f = b}$ is empty unless $b = -a$, so $(g, f)$ has no uniform exact presentation on $\Omega_{1, -1}$, and indeed $(1, -1) \in E(g, f)$. We have $A_g(s) = A_f(s) = 0$ for $s \neq 1$ and $A_g(1) = A_f(1) = \Sm{g}$, so $J_g(1) = J_f(1) = \Sm{g}$. On the slice of $B_{1,1}$ the two leading terms are opposite, so $\dot \Psi(B_{1,1}) = 0$ and
+\[
+\Psi(B_{1,1}) = \ddot \Psi(B_{1,1}) = D_1(-1) = \Vol(\set{\vv(g) = 1}).
+\] The contact class $C_1(-1; 1)$ is $0$, since $g(U + 1) = 0$, so $K_1(1) = D_1(-1)$. Theorem~\ref{thm:all} reads
+\[
+0 = 0 + \Sm{g} - D_1(-1) + 0 - \Sm{g} + D_1(-1),
+\]
+in which the contact term is nonzero whenever $D_1(-1) \neq 0$. For instance, for $g = x$ on $\A^1$ we have $\Sm{g} = 1$ and
+\[
+D_1(-1) = \Vol(1^{\sharp\sharp}) = \Theta([1^\sharp]) = [\G_m] \neq 0.
+\]
+\end{exam}
+
+\begin{rem}\label{rem:resolution:contact}
+If an embedded resolution of $gf$ is available, the tube computation on its normal tori shows that the contact difference $C_q(c; m) + D_q(c)$ can only be nonzero if $q$ is the common slope $b_i / a_i$ of a stratum on which the two order vectors are proportional and $c$ is a critical value of the restriction of the unit $f^r / g^p$ to that stratum. This gives another finite bound for the exceptional pairs; it is not used in this paper.
+\end{rem}
+
+\begin{thebibliography}{10}
+
+\bibitem{FY}
+Goulwen Fichou and Yimu Yin, \emph{Motivic integration and {M}ilnor fiber}, arXiv:1810.03561v2.
+
+\bibitem{FoY}
+Arthur Forey and Yimu Yin, \emph{Bounded integral and motivic {M}ilnor fiber}, manuscript with Lean formalization, \url{https://github.com/daviddhilbert/diamond-integral}, release \texttt{formalization-v1.0}, file \texttt{paper/bounded-integral-motivic-milnor-fiber.tex}.
+
+\bibitem{FoY:Fubini}
+Arthur Forey and Yimu Yin, \emph{Fubini theorems for motivic volume}, manuscript with Lean formalization, \url{https://github.com/daviddhilbert/Fubini-theorems}, commit \texttt{3b46071}, file \texttt{paper/fubini-theorems.tex}.
+
+\bibitem{guibert2006}
+Gil Guibert, Fran\c{c}ois Loeser, and Michel Merle, \emph{Iterated vanishing cycles, convolution, and a motivic analogue of a conjecture of {S}teenbrink}, Duke Math. J. \textbf{132} (2006), no.~3, 409--457.
+
+\bibitem{hrushovski:kazhdan:integration:vf}
+Ehud Hrushovski and David Kazhdan, \emph{Integration in valued fields}, Algebraic geometry and number theory, Progr. Math., vol. 253, Birkh\"{a}user, Boston, MA, 2006, pp.~261--405.
+
+\end{thebibliography}
+
+\end{document}
