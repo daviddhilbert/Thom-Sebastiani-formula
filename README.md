@@ -95,7 +95,22 @@ contains:
 Lemmas 4.4, 4.5 and 4.7 are stated for every set definable over `ℂ ∪ ℚ`, not only for subsets
 of the tube.
 
-The results of Sections 5–11 are not formalized yet.
+Section 5 (Walls and exceptional pairs) is formalized in full;
+[`section 5/TARGETS.md`](section%205/TARGETS.md) lists its statements with their Lean names. It
+contains:
+
+- the slice functions (5.1) and Proposition 5.1 (the walls of the slice functions), with the
+  computation on slices of open orthants from its proof;
+- the jumps (5.5), which vanish off the walls, and the intrinsic set of points where a slice
+  function is not locally constant;
+- Definition 5.2 (uniform exact presentations) and Proposition 5.3 (exceptional pairs);
+- the statements after Proposition 5.3, and the sets `W_ex`, `W` and the number `ρ(g, f)` of (5.6).
+
+The integral `∫_I A_g(s) dχ_b(s)` of Proposition 5.1 (b) is defined in Lean as a finite sum over
+the cells cut out by the walls. Proposition 5.1 is stated for every set definable over `ℂ ∪ ℚ`,
+and Proposition 5.3 for every set definable over `ℂ`.
+
+The results of Sections 6–11 are not formalized yet.
 
 Build and audit:
 
