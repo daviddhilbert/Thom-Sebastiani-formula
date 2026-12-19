@@ -79,7 +79,24 @@ contains:
   - for sets in `RV₀^n`, by the partition according to the vanishing coordinates;
 - the remark after Lemma 3.3: the value set of each piece spans `ℚ^k`.
 
-The results of Sections 4–11 are not formalized yet.
+Section 4 (Motivic volumes of prepared sets) is formalized in full;
+[`section 4/TARGETS.md`](section%204/TARGETS.md) lists its statements with their Lean names. It
+contains:
+
+- Lemma 4.1 (polyhedral Fubini for the bounded Euler characteristic);
+- Lemma 4.2 (evaluation of motivic volumes on prepared pieces) and Corollary 4.3, with the
+  Kummer varieties `X_{h,e}`;
+- Lemma 4.4 (scalar invariance) and Lemma 4.5 (integration over a value coordinate);
+- leading-term maps, presentations (4.1) and the angular class `∫^ac[A, ρ]`;
+- Lemma 4.6 (the angular class does not depend on the presentation), in both cases of the paper,
+  with no hypothesis; the gluing over the labels is done with germs of labelled classes instead
+  of finite certificates and compactness;
+- Lemma 4.7 (the convolutions of an angular class as volumes).
+
+Lemmas 4.4, 4.5 and 4.7 are stated for every set definable over `ℂ ∪ ℚ`, not only for subsets
+of the tube.
+
+The results of Sections 5–11 are not formalized yet.
 
 Build and audit:
 
