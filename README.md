@@ -61,8 +61,28 @@ lists its statements with their Lean names. It contains:
   `Π̈_ϑ`, the evaluation at `rv(t)`, the convolutions `Ψ_ϑ`, and Remark 2.2.
 
 A few inputs are used in the form in which the paper cites them, for instance Hensel's lemma for
-an étale chart; the notes of `TARGETS.md` list them. The results of Sections 3–11 are not
-formalized yet.
+an étale chart; the notes of `TARGETS.md` list them.
+
+Section 3 (Uniform preparation) is formalized as well;
+[`section 3/TARGETS.md`](section%203/TARGETS.md) lists its statements with their Lean names. It
+contains:
+
+- Lemma 3.1 (elimination): the fiber over a tuple `a` of a set definable over `ℂ`, also with
+  `RV`- or `Γ`-parameters (in particular rational values), depends only on the leading terms of
+  finitely many complex polynomials in `a`;
+- Lemma 3.2 (lifts retaining the labels), uniformly in the `VF`-parameters, over `ℂ ∪ ℚ` and
+  over `ℂ`;
+- Lemma 3.3 (homogeneous decomposition), over `ℂ` with relatively open rational polyhedral cones,
+  and with rational value parameters with relatively open rational polyhedra;
+- the remark after Lemma 3.3: the value set of each piece spans `ℚ^k`.
+
+Two points of Lemma 3.3 are not formalized:
+
+- the residue factors are proved definable over `ℂ`, but their constructibility is not restated;
+- the reduction of sets in `RV₀^n` to sets in `(RV^×)^n`, by the vanishing coordinates, is left
+  out.
+
+The results of Sections 4–11 are not formalized yet.
 
 Build and audit:
 
