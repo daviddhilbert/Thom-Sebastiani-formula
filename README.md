@@ -1,7 +1,7 @@
 # A local Thom–Sebastiani formula for all exponents
 
-This repository contains a paper, and later its Lean 4 formalization, on the motivic Milnor
-fiber of `g^N + f^M` for two regular functions `g`, `f` vanishing at a point of a smooth
+This repository contains a paper, and its Lean 4 formalization (in progress), on the motivic
+Milnor fiber of `g^N + f^M` for two regular functions `g`, `f` vanishing at a point of a smooth
 complex variety, for all positive integers `N`, `M`.
 
 The formula consists of the terms of the local Thom–Sebastiani formula of Fichou and Yin
@@ -48,9 +48,21 @@ built on
 dependencies are those of that release of diamond-integral, with Lean 4.35.0 and Mathlib
 `56a0058`.
 
-So far it contains only its starting point, in Section 2 (see `section 2/STATUS.md`): the motivic Milnor fiber of a complex
-polynomial as the motivic volume of `{x : rv f(x) = rv t}` (Forey–Yin, Remark 8.15), taken from
-diamond-integral. The results of the paper are not formalized yet.
+Section 2 (Preliminaries) is formalized in full; [`section 2/TARGETS.md`](section%202/TARGETS.md)
+lists its statements with their Lean names. It contains:
+
+- the ground `ℂ((t))`, the smaller base `ℂ ∪ ℚ` of Fichou and Yin, and the tube of the point;
+- equations (2.1)–(2.4): the monomial evaluation of the bounded retraction, the values of the
+  bounded Euler characteristic (also on convex polyhedra), the Kummer description of the
+  comparison `Θ`, and the motivic volume of a set with a monomial decomposition;
+- the operator `𝒮_h([D])` and its comparison with the motivic Milnor fiber of Denef and Loeser;
+- the operators `R_m` and Lemma 2.1;
+- the angular category `RV^ac_ϑ[*]` of Fichou and Yin over `ℂ ∪ ℚ`, the operators `Π̇_ϑ` and
+  `Π̈_ϑ`, the evaluation at `rv(t)`, the convolutions `Ψ_ϑ`, and Remark 2.2.
+
+A few inputs are used in the form in which the paper cites them, for instance Hensel's lemma for
+an étale chart; the notes of `TARGETS.md` list them. The results of Sections 3–11 are not
+formalized yet.
 
 Build and audit:
 
