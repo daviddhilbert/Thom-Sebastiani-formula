@@ -1,7 +1,7 @@
 # Section 5 status
 
-Started on 19 December 2026. Library `AllExponentSection5`, root module `AllExponentSection5` (imports
-every module below except `ResolutionWalls`; none of them has a `sorry`). The targets, their Lean names
+Started and finished on 19 December 2026. Library `AllExponentSection5`, root module
+`AllExponentSection5` (imports every module below; none has a `sorry`). The targets, their Lean names
 and status are in `TARGETS.md`.
 
 * `Basic.lean`: rational points of `Γ` as rational polyhedral sets, `𝒮_h([v(φ) ∈ I])`, data over `ℂ`
@@ -25,8 +25,13 @@ and status are in `TARGETS.md`.
   the sets `Ω_{q,c}`, `Ω_q` and of the exact fibers over `ℂ`; Lemma 3.2 over `ℂ` on the exact fibers,
   Lemma 3.1 on the domains and designated maps of the families, `leadingTerm_off_omega`, and the
   restriction of a presentation to the parameters in `Ω`.
-* `ResolutionWalls.lean` (Remark 5.2): stated, for the data an embedded resolution yields (note 8 of
-  `TARGETS.md`); not imported by the root.
+* `ResolutionWalls.lean` (Remark 5.2): done, for the data an embedded resolution yields (note 8 of
+  `TARGETS.md`; the step "embedded resolution ⇒ these data" is not formalized). The Milnor slices
+  partitioned along the parts and carried to the tubes (base change of bijections, additivity of
+  classes); a unimodular monomial change of the normal coordinates (Smith normal form) that splits each
+  tube slice into a product of an `s`-independent set and the lift of a polyhedron; the class of a
+  product; `χ_b` of that polyhedron equal to that of the orthant slice; `OrthantChi` for the walls; the
+  formula for `A_f` by exchanging `g` and `f`.
 
-`lake build` and the axiom audit pass (709 declarations of the formalization, 19 December 2026). No
-warning comes from the Section 5 files.
+Every row of `TARGETS.md` is proved; `lake build` and the axiom audit pass (748 declarations of the
+formalization, 19 December 2026). No warning comes from the Section 5 files.
