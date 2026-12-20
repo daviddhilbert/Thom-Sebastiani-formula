@@ -1,6 +1,6 @@
 # A local Thom–Sebastiani formula for all exponents
 
-This repository contains a paper, and its Lean 4 formalization (in progress), on the motivic
+This repository contains a paper, and its Lean 4 formalization, on the motivic
 Milnor fiber of `g^N + f^M` for two regular functions `g`, `f` vanishing at a point of a smooth
 complex variety, for all positive integers `N`, `M`.
 
@@ -20,10 +20,10 @@ of complex Laurent series.
 
 ## Contents
 
-- [`paper/all-exponent.tex`](paper/all-exponent.tex): the paper (draft), with its compiled
+- [`paper/all-exponent.tex`](paper/all-exponent.tex): the paper, with its compiled
   [PDF](paper/all-exponent.pdf).
 - `section 1`, ..., `section 11`: the Lean 4 formalization, one folder and one library
-  `AllExponentSectionN` per section of the paper (in progress), each with `TARGETS.md` (the
+  `AllExponentSectionN` per section of the paper, each with `TARGETS.md` (the
   statements of the section and their Lean names and status), `STATUS.md` and `HANDOFF.md`;
   [`AllExponent.lean`](AllExponent.lean) imports them all.
 - [`verification/AxiomAudit.lean`](verification/AxiomAudit.lean): the axiom audit.
@@ -47,6 +47,11 @@ built on
 [integration-in-ACVF](https://github.com/daviddhilbert/integration-in-ACVF). The pins of all
 dependencies are those of that release of diamond-integral, with Lean 4.35.0 and Mathlib
 `56a0058`.
+
+The formalization covers Sections 2–10. Section 1 has no statements of its own: the Main Theorem
+of the introduction is stated and proved in Section 8, and its identification with the formula of
+Fichou and Yin in Section 10 ([`section 1/TARGETS.md`](section%201/TARGETS.md) points to the
+declarations). Section 11 (Examples) is not formalized.
 
 Section 2 (Preliminaries) is formalized in full; [`section 2/TARGETS.md`](section%202/TARGETS.md)
 lists its statements with their Lean names. It contains:
@@ -92,7 +97,7 @@ contains:
   with no hypothesis, following the paper's proof by germs of labelled classes at a label;
 - Lemma 4.7 (the convolutions of an angular class as volumes).
 
-Lemmas 4.4, 4.5 and 4.7 are stated for every set definable over `ℂ ∪ ℚ`, not only for subsets
+As in the paper, Lemmas 4.4–4.7 hold for every set definable over `ℂ ∪ ℚ`, not only for subsets
 of the tube.
 
 Section 5 (Walls and exceptional pairs) is formalized in full;
@@ -108,15 +113,16 @@ contains:
 
 The integral `∫_I A_g(s) dχ_b(s)` of Proposition 5.1 (b) is defined, as in the paper, as a finite
 sum over the cells cut out by the walls. Proposition 5.1 is stated for every set definable over `ℂ ∪ ℚ`,
-and Proposition 5.3 for every set definable over `ℂ`.
+and Proposition 5.3 for every set definable over `ℂ`. Proposition 5.1 is proved through Lemma 4.5;
+of the computation (5.2)–(5.4) in the paper's proof, only the constancy on slices of one open orthant
+is formalized.
 
 Section 6 (The two tails) is formalized in full;
 [`section 6/TARGETS.md`](section%206/TARGETS.md) lists its statements with their Lean names. It
 contains:
 
 - the regions of unequal order and the tails `T_g` and `T_f`;
-- Lemma 6.1 (rescaling), for every tuple `φ` of functions definable over `ℂ`; the paper's
-  hypothesis that the `φ_i` have no zeros is not needed;
+- Lemma 6.1 (rescaling), for every tuple `φ` of functions definable over `ℂ`;
 - the integrals of a step function over `(q, ∞)` and `(0, t₀]` as sums of its jumps;
 - Proposition 6.2 (both tails and both attaching identities).
 
@@ -131,9 +137,11 @@ contains:
 - the classes `B_{N,M}` (Definition 7.1) and the two formulas (7.1) for their images;
 - the sets `Y^γ_q(c)` and the classes `D_q(c)` (Definition 7.2);
 - Lemma 7.3 (radial invariance), both parts, with `Vol(Y^γ_q(c)) = D_q(c)` for every `γ`;
-- the contact classes and contact terms (Definition 7.4), and Proposition 7.5, both parts, with the
-  simplicial subdivision;
-- Theorem 7.6 (cancellation) and Corollary 7.7 (support of the contact terms).
+- the contact classes and contact terms (Definition 7.4), and Proposition 7.5: (a) for every
+  presentation of the contact set by pieces as in Lemma 3.3, and (b) a simplicial subdivision of
+  those pieces;
+- Theorem 7.6 (cancellation), also on each slice `m v(g) = α` that enters Remark 8.2, and
+  Corollary 7.7 (support of the contact terms).
 
 These results are stated for any set `A` and functions `g`, `f` definable over `ℂ`. Proposition 7.5,
 Theorem 7.6 and Corollary 7.7 take `v(g) > 0` on `A` as a hypothesis, where the paper uses it; it
@@ -147,16 +155,19 @@ contains:
   contribution `∑_{c^d = −1} C_q(c; N)` of the region `N v(g) = M v(f) < 1`;
 - Theorem 8.1 (a)–(d) with (8.1), for any set `A` and functions `g`, `f` definable over `ℂ`, with
   `v(g) > 0` on `A` as the only hypothesis;
-- Remark 8.2, the contact term `K_q(d)` as an integral over `(0, 1)`;
+- Remark 8.2: the slices `𝒞_{q,c;m}(α)` as combinations of the classes `E_ν(m)` of Proposition 7.5
+  with constructible coefficients, the contact term `K_q(d)` as an integral over `(0, 1)`, and the
+  vanishing of the integrand under uniform exact presentations;
 - the Main Theorem of the introduction, (a)–(d), as closed statements on the tube of the origin of an
-  affine variety `X = V(F) ⊆ 𝔸^n`, for complex polynomials `g`, `f` with `g(0) = 0`; there the left
-  side is the motivic Milnor fiber of `g^N + f^M`.
+  affine variety `X = V(F) ⊆ 𝔸^n`, for complex polynomials `g`, `f` with `g(0) = 0`, with `W` the
+  set (5.6) in (c) and (d); there the left side is the motivic volume of the nonarchimedean Milnor
+  fiber of `g^N + f^M`, which Section 2 compares with the motivic Milnor fiber of Denef and Loeser.
 
 In (d) the corrections vanish and the formula reduces to
 `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`; that this is the formula of Fichou–Yin,
 Theorem 5.37, for `ℓ = 2` is the subject of Section 10.
 
-Section 9 (Several powers) is formalized in full;
+The numbered results of Section 9 (Several powers) are formalized;
 [`section 9/TARGETS.md`](section%209/TARGETS.md) lists its statements with their Lean names. It
 contains:
 
@@ -182,21 +193,25 @@ Lean names. It contains:
   `𝒳^♯_{h,γ}` of [FY, Notation 5.29], the two conditions of [FY, Definition 5.23], and the angular
   integral `∫^ac_ϑ` of [FY, Remark 5.27];
 - Proposition 10.1 (a) and (b);
-- Remark 10.2: the inputs `g_i^N ⊕ f_i^{b'_i}` of [FY, Theorem 5.37], whose angular classes are the
-  classes `B_i` of Section 9, with `B_{N,M}` at `i = 2`;
+- Remark 10.2: the maps `g_i^N ⊕ f_i^{b'_i}`, which are the inputs of [FY, Theorem 5.37] read as in
+  the remark; their angular classes are the classes `B_i` of Section 9, with `B_{N,M}` at `i = 2`,
+  and the convolutions of their angular integrals in the sense of Fichou and Yin are those of the
+  `B_i`;
 - Theorem 10.3, the formula of [FY, Theorem 5.37] for all `m_2 < … < m_ℓ` and `N/m_2 > ρ(g, f)`,
   without [FY, Hypothesis 5.35], for any set `A` with `v(g) > 0` and `v(f) > 0`, and as a closed
   statement on the tube of the origin for complex polynomials with `g(0) = f(0) = 0`;
 - the identification announced in the Main Theorem (d): on the tube, for complex polynomials with
   `g(0) = 0`, the reduced formula is the formula of [FY, Theorem 5.37] for `ℓ = 2`.
 
-The second condition of [FY, Definition 5.23] is stated in the uniform form that [FY, Remark 5.27]
-uses: the fibers are presented by objects that depend only on the leading terms. The angular
-integral is formed from one such presentation, and its convolutions are proved not to depend on the
-choice. Remark 10.4 (the dictionary with the twistback) is outside the formalization, and Remark
+The sets `𝒳^♯_{h,γ}` are the scalar case of [FY, Notation 5.29]. The second condition of
+[FY, Definition 5.23] is formalized in a sufficient strengthening, the uniform form that
+[FY, Remark 5.27] uses: the fibers are presented by one presentation whose objects depend only on
+the leading terms. The angular integral is built from a chosen such presentation, and its
+convolutions are proved not to depend on the choice. Theorem 10.3 is the section-free form of
+[FY, Theorem 5.37], with the inputs corrected as in Remark 10.2, for `A`, `g`, `f` definable over
+`ℂ`. Remark 10.4 (the dictionary with the twistback) is outside the formalization, and Remark
 10.5 is not used in the paper.
 
-The results of Section 11 (Examples) are not formalized.
 
 Build and audit:
 
