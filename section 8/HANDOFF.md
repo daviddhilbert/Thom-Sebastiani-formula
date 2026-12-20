@@ -43,6 +43,10 @@ maps `g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpa
   `AdmitsUniformExactPresentation … (omegaOffEDef E)`) and state their conclusions for
   `W = wallsAll Wsl E`; (d) adds, for `q` above every element of `W`, the vanishing of the
   corrections and the reduced formula `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`.
+  `milnorOpC_eq_zero_of_forall_eq_zero` (any `A`: `h = 0` on `A` gives `𝒮_h = 0`),
+  `polyMapC_tubeC_eq_zero_of_vanishing`, `milnorOp_tubeC_eq_zero_of_vanishing`,
+  `milnorSumPow_tubeC_eq_zero_of_vanishing` (if `(P h)^e ∈ (F_1, …, F_k)` with `P(0) ≠ 0`, then
+  `h = 0` on the tube and `𝒮_h = 0`).
 * `Remark`: `ratIoo a b` (`(a, b) ⊆ Γ`, rational polyhedral), `contactSlice A g f q c m α`
   (`𝒞_{q,c;m}(α)`), `remark_8_2_presentation_cells` (a presentation by Lemma 4.5),
   `remark_8_2_walls`, `remark_8_2`.
@@ -55,9 +59,9 @@ maps `g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpa
 * `RemarkPresentation` (imports `RemarkCells` and Section 7's `ContactPresentation`):
   `ContactSliceFormula` (the slice analogue of `ContactFormula`, same quantification over the Kummer
   data `e`, `a₀`, `X`), `ContactPresentation.contactSliceFormula` (every presentation),
-  `remark_8_2_presentation` (Remark 8.2: one presentation with `ContactFormula`,
-  `ContactSliceFormula` and, for each `m`, common rational points off whose cells all coefficients
-  are constant).
+  `remark_8_2_presentation` (Remark 8.2, with `hg : ∀ x : A, 1 < v(g x)`: one presentation with
+  positive value functions on the cones, `ContactFormula`, `ContactSliceFormula` and, for each `m`,
+  common rational points off whose cells all coefficients are constant).
 
 ## Private lemmas that may be reused
 

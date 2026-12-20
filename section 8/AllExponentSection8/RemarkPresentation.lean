@@ -1,5 +1,5 @@
 import AllExponentSection8.RemarkCells
-import AllExponentSection7.ContactPresentation
+import AllExponentSection7.ContactSubdivision
 
 /-! # Section 8: Remark 8.2, the presentation of `𝒞_{q,c;m}(α)` by the classes `E_ν(m)`
 
@@ -14,11 +14,18 @@ constructible functions of `α`."
   (Proposition 7.5 (a)).
 * `ContactPresentation.contactSliceFormula`: every presentation of Proposition 7.5
   (`ContactPresentation`) satisfies it.
-* **Remark 8.2, the presentation** (`remark_8_2_presentation`): there is a presentation of
-  Proposition 7.5 satisfying both Proposition 7.5 (a) (`ContactFormula`) and `ContactSliceFormula`,
-  with the same pieces and classes, whose coefficients `α ↦ χ_b{…}` are constructible functions of
-  `α`: for each `m`, constant on the cells cut out by finitely many rational points (from
-  `contactSliceCell_piecewiseConstant`, `RemarkCells`, which holds for every piece). -/
+* **Remark 8.2, the presentation** (`remark_8_2_presentation`): if `v(g) > 0` on `A` (as on the
+  tube), there is a presentation of Proposition 7.5 whose value functions `α_ν`, `e_ν` are positive
+  on `D_ν`, satisfying both Proposition 7.5 (a) (`ContactFormula`) and `ContactSliceFormula`, with
+  the same pieces and classes, whose coefficients `α ↦ χ_b{…}` are constructible functions of `α`:
+  for each `m`, constant on the cells cut out by finitely many rational points (from
+  `contactSliceCell_piecewiseConstant`, `RemarkCells`, which holds for every piece).
+
+`ContactSliceFormula` quantifies over the factorizations `m a_{ν,0} + a_{ν,1} = e_ν a₀_ν` with `a₀_ν`
+primitive, as `ContactFormula` does; such a factorization exists when `m a_{ν,0} + a_{ν,1} ≠ 0`. The
+positivity of `α_ν`, `e_ν` on the (nonempty) cone `D_ν`, which is where `v(g) > 0` enters, excludes
+`m a_{ν,0} + a_{ν,1} = 0`, so that the formulas are not vacuous. The statements for every
+presentation and every piece need no hypothesis. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -510,10 +517,11 @@ theorem ContactPresentation.contactSliceFormula {q : ℚ} {c : ℂ}
     ContactSliceFormula A g f q c PR.piece :=
   contactSliceFormula_of_cone A g f PR.piece (ContactPresentation.isConePresentation A g f PR)
 
-/-- **Remark 8.2 (the presentation retaining `α`).** A presentation as in Proposition 7.5, retaining
-the value `α`, is uniform: there is a presentation (pieces `Z_ν × D_ν^♯` with functions `G_ν`, `H_ν`
-representing `rv(g)`, `rv(U − c)`, independent of `m` and `α`) such that, with the same classes
-`E_ν(m)`:
+/-- **Remark 8.2 (the presentation retaining `α`).** Let `v(g) > 0` on `A` (as on the tube). A
+presentation as in Proposition 7.5, retaining the value `α`, is uniform: there is a presentation
+(pieces `Z_ν × D_ν^♯` with functions `G_ν`, `H_ν` representing `rv(g)`, `rv(U − c)`, independent of
+`m` and `α`) such that the value functions `α_ν(t) = a_{ν,0} · t` and `e_ν(t) = a_{ν,1} · t` are
+positive on `D_ν`, and, with the same classes `E_ν(m)`:
 
 * (a) `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)` for every `m ∈ ℤ⁺`
   (Proposition 7.5 (a));
@@ -522,15 +530,18 @@ representing `rv(g)`, `rv(U − c)`, independent of `m` and `α`) such that, wit
 * (c) the coefficients in (b) are constructible functions of `α`: for each `m`, there are finitely
   many rational points such that `α ↦ χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1, m α_ν(t) = α}` is
   constant, for every `ν`, on each cell of the partition of `ℚ` that they cut out. -/
-theorem remark_8_2_presentation (q : ℚ) (c : ℂ) :
+theorem remark_8_2_presentation (q : ℚ) (c : ℂ)
+    (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)) :
     ∃ PR : ContactPresentation A g f q c,
+      (∀ ν, ∀ t ∈ (PR.piece ν).D,
+        1 < monomial t ((PR.piece ν).a 0) ∧ 1 < monomial t ((PR.piece ν).a 1)) ∧
       ContactFormula A g f q c PR.piece ∧ ContactSliceFormula A g f q c PR.piece ∧
       ∀ m : ℕ, ∃ pts : Finset ℚ, ∀ ν, ∀ α α' : ℚ,
         (∀ w ∈ pts, (α < w ↔ α' < w) ∧ (α = w ↔ α' = w)) →
           chiOf S_base (contactSliceCell (PR.piece ν) m α) =
             chiOf S_base (contactSliceCell (PR.piece ν) m α') := by
   obtain ⟨PR⟩ := contactPresentation_nonempty A g f q c
-  refine ⟨PR, ContactPresentation.contactFormula A g f PR,
+  refine ⟨PR, ContactPresentation.value_pos A g f PR hg, ContactPresentation.contactFormula A g f PR,
     ContactPresentation.contactSliceFormula A g f PR, fun m => ?_⟩
   choose pts hpts using fun ν => contactSliceCell_piecewiseConstant (PR.piece ν) m
   refine ⟨Finset.univ.biUnion pts, fun ν α α' h => hpts ν α α' fun w hw => h w ?_⟩
