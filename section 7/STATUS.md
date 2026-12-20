@@ -14,7 +14,8 @@
   * `SliceCancellation`: `C_{q,c;m}(α) = D_q(c)` for rational `α ∈ (0, 1)`.
 
   Each module builds on its own with no warning. The axiom audit of Sections 1–7 with the three
-  modules passes (895 declarations; 855 before). The statements are not reviewed yet.
+  modules passes (895 declarations; 855 before). The statements were re-audited against the paper
+  on 20 December 2026.
 * 20 December 2026, later: the three modules are imported by the section root. The paper's names
   go to the paper-strength statements: `proposition_7_5_a` and `proposition_7_5_b`, new in
   `ContactSubdivision`. The earlier, weaker forms are renamed `proposition_7_5_a_volume` and

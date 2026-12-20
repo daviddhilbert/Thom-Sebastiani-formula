@@ -82,9 +82,16 @@ All declarations are in the namespace `AllExponent.Section7`.
 
    (b) and the positivity use `hg`, through `ContactPresentation.value_pos`. The earlier
    `proposition_7_5_a_volume` and `proposition_7_5_b_volume` (`ContactPieces`, `ContactSimplicial`)
-   are weaker: their pieces carry only the volume identities
-   of `IsConePresentation`, not the bijections, and (b) there gives some pieces with simplicial
-   cones, not a subdivision of the pieces of (a).
+   are weaker: their pieces carry only the volume identities of `IsConePresentation`, not the
+   bijections, and (b) there gives some pieces with simplicial cones, not a subdivision of the
+   pieces of (a).
+
+   Caveat: `ContactPresentation.contactFormula` and `contactPresentation_formula` do not assume
+   `hg`. At an `m` where `m a_{ν,0} + a_{ν,1} = 0` for some `ν`, no primitive `a₀` exists, so the
+   hypotheses of `ContactFormula` cannot be met and the formula holds vacuously at that `m`. The
+   paper-named `proposition_7_5_a` and `proposition_7_5_b` assume `hg`, which rules this out: by
+   `ContactPresentation.value_pos`, `m α_ν + e_ν > 0` on the nonempty cone `D_ν`, so
+   `m a_{ν,0} + a_{ν,1} ≠ 0`.
 6. **`E(g, f)` and `W_ex`.** Corollary 7.7 (a), (c) hold for every finite set `E` with the property
    of Proposition 5.3 (`hE`, `hEP`), as in Section 5's notes; (b) quantifies over `c ∈ ℂ^×` (for
    `c = 0` the definitions are not the paper's objects).
@@ -92,7 +99,10 @@ All declarations are in the namespace `AllExponent.Section7`.
    not a statement.
 8. **Review.** The statements were reviewed for faithfulness to the paper (19 December 2026): all
    faithful and true, no change needed. The statements added on 20 December 2026 (modules
-   `ContactPresentation`, `ContactSubdivision`, `SliceCancellation`) have not been reviewed yet.
+   `ContactPresentation`, `ContactSubdivision`, `SliceCancellation`, and the paper-named
+   `proposition_7_5_a`, `proposition_7_5_b`, `theorem_7_6_slice`) were re-audited against the paper
+   on 20 December 2026: at least as strong as the paper, with no vacuity in the paper-named
+   statements (see the caveat in note 5 for the helpers without `hg`).
 9. **Proofs.** They follow the paper's.
    * Lemma 7.3 (a): cone charts (`ConeCharts`: Lemma 3.2 and Lemma 3.3 over `ℂ`, with every chart
      point realizing a value of the leading-term map) for `rv(g^p)` on
