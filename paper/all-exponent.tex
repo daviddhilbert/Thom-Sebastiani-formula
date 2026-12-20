@@ -440,7 +440,7 @@ for the motivic volume \cite[Notation~5.3]{FoY} of the part of the nonarchimedea
 \[
 A_g(s) = \Sm{g}([\vv(f) = s]), \quad A_f(s) = \Sm{f}([\vv(g) = 1/s]), \quad s \in \Q^+,
 \]
-are step functions of $s$ with finitely many walls (Proposition~\ref{prop:step}). Their jumps at a wall $w$ are
+are step functions of $s$ with finitely many walls (Proposition~\ref{prop:step}). Their jumps at $w \in \Q^+$ are
 \[
 J_g(w) = A_g(w) - A_g(w^-), \quad J_f(w) = A_f(w) - A_f(w^+),
 \]
@@ -716,6 +716,8 @@ In the situation of Lemma~\ref{lem:homog}, the value set $D$ spans $\Q^k$, since
 
 \section{Motivic volumes of prepared sets}\label{sec:families}
 
+Lemmas~\ref{lem:scalar}--\ref{lem:convvol}, with $\Sm{H}([A])$ and $\int^{\ac}[A, \rho]$ defined by the same formulas, are stated for subsets of $\mdl X$, but their proofs do not use this: they hold for every set $A \sub \VF^n$ definable over $\bb S_0$.
+
 \subsection{Polyhedral Fubini}
 For rational polyhedral sets the bounded Euler characteristic satisfies the values (\ref{chib:values}).
 
@@ -840,7 +842,7 @@ Then there are finitely many classes $E_\nu \in \gmv$ and, for each $\nu$, a def
    &= \int_I \sum_\nu \chi_b(D_{\nu, s}) E_\nu \, d\chi_b(s).
   \end{aligned}
   \]
-  \item There is a finite partition of $\Gamma$ into points and open intervals on which all the numbers $\chi_b(D_{\nu, s})$ are constant.
+  \item There is a finite set $W \sub \Q$ such that all the numbers $\chi_b(D_{\nu, s})$ are constant on each open interval of $\Gamma$ between consecutive points of $\{-\infty\} \cup W \cup \{\infty\}$.
   \item With other classes $E_\nu$ and families $D_{\nu, s}$, the same holds for $\Vol(A \cap \{\vv(\phi) \in I\})$ in place of $\Sm{H}([A \cap \{\vv(\phi) \in I\}])$.
 \end{assertions}
 \end{lem}
@@ -851,7 +853,7 @@ D_{\nu, s} = \set{ s' \in D_\nu \given a_\nu \cdot s' = 1,\ \sigma_\nu(s') = s }
 \]
 The part of the piece where $\vv(\phi) \in I$ and the first map equals $\rv(t)$ is a prepared piece with the single function $h_\nu(z) u^{a_\nu}$ over the polyhedral set $\bigcup_{s \in I} D_{\nu, s}$, which is in rational affine bijection with $\set{(s', s) \given s \in I,\ s' \in D_{\nu, s}}$. If $a_\nu = 0$ this set is empty. Otherwise Corollary~\ref{cor:single} gives the first expression in (a), with $E_\nu = [X_{h_\nu, e_\nu}] [\G_m]^{k_\nu - 1}$, and Lemma~\ref{lem:polyfub} gives the second.
 
-Assertion (b) follows from cell decomposition in $\Gamma$.
+Assertion (b) follows from cell decomposition in $\Gamma$: the endpoints of the cells are definable over $\bb S_0$, hence rational.
 
 For (c), use the leading-term map $\rv \circ \phi$ alone and Lemma~\ref{lem:eval} with $\kappa = 0$ and $V_0 = Z_\nu$, which gives $E_\nu = [Z_\nu(\C)] [\G_m]^{k_\nu}$.
 \end{proof}
@@ -1035,11 +1037,17 @@ where the slices exclude infinite values, so that $f \neq 0$ in the first and $g
 \tilde A_f(t') = \Sm{f}([\vv(g) = t']) = A_f(1/t').
 \]
 
+We write $\Gamma_{>0}$ for the set of positive values. Let $A$ be a function on $\Q^+$ with values in $\gmv$, and suppose that there is a finite set $W \sub \Q^+$ such that $A$ is constant on the rational points of each open interval between consecutive points of $\{0\} \cup W \cup \{\infty\}$. The \emph{cells} of $W$ are these open intervals, as subsets of $\Gamma_{>0}$, and the points of $W$. Every cell $C$ contains rational points, and we write $A(C)$ for the value of $A$ on them. For a rational polyhedral set $I \sub \Gamma_{>0}$ we put
+\[
+\int_I A(s) \, d\chi_b(s) = \sum_C \chi_b(I \cap C) \, A(C),
+\]
+the sum over the cells $C$ of $W$. Adding points to $W$ splits a cell into finitely many cells on which $A$ takes the same value, so by additivity of $\chi_b$ the integral does not depend on $W$.
+
 \begin{prop}\label{prop:step}
 There is a finite set $W_{\mathrm{sl}} = W_{\mathrm{sl}}(g, f) \sub \Q^+$ such that
 \begin{assertions}
-  \item $A_g$ and $A_f$ are constant on each connected component of $\Q^+ \mi W_{\mathrm{sl}}$;
-  \item for every rational polyhedral set $I \sub \Q^+$,
+  \item $A_g$ and $A_f$ are constant on the rational points of each open interval between consecutive points of $\{0\} \cup W_{\mathrm{sl}} \cup \{\infty\}$;
+  \item for every rational polyhedral set $I \sub \Gamma_{>0}$,
   \[
   \Sm{g}([\vv(f) \in I]) = \int_I A_g(s) \, d\chi_b(s), \quad \Sm{f}([\vv(g) \in I]) = \int_I \tilde A_f(t') \, d\chi_b(t').
   \]
@@ -1050,7 +1058,7 @@ Apply Lemma~\ref{lem:lift} to $\mdl X \cap \{gf \neq 0\}$ with the leading-term 
 \[
 G_\nu(z, u) = g_\nu(z) u^{a_\nu}, \quad F_\nu(z, u) = f_\nu(z) u^{b_\nu},
 \]
-with value functions $\alpha_\nu(t) = a_\nu \cdot t$ and $\beta_\nu(t) = b_\nu \cdot t$, which are positive on $D_\nu$. By Corollary~\ref{cor:single}, with $G_\nu$, respectively $F_\nu$, as the single function,
+with value functions $\alpha_\nu(t) = a_\nu \cdot t$ and $\beta_\nu(t) = b_\nu \cdot t$, which are nonnegative on $D_\nu$. Pieces with $a_\nu = 0$, respectively $b_\nu = 0$, do not meet $\vv(g) = 1$, respectively $\vv(f) = 1$; for them we put $E^g_\nu = 0$, respectively $E^f_\nu = 0$. By Corollary~\ref{cor:single} applied to the other pieces, with $G_\nu$, respectively $F_\nu$, as the single function,
 \begin{equation}\label{slice:formula}
 \begin{aligned}
 A_g(s) &= \sum_\nu \chi_b\set{t \in D_\nu \given \alpha_\nu(t) = 1,\ \beta_\nu(t) = s} \, E^g_\nu, \\
@@ -1063,14 +1071,16 @@ Subdivide each cone $D_\nu$ into finitely many relatively open rational simplici
 \begin{equation}\label{slice:sign}
 (-1)^{m - \rk(A, B)}.
 \end{equation}
-If the rank is $2$, the quotient $\beta_\nu / \alpha_\nu$ is a weighted mean of the column slopes $B_j / A_j$ (with $B_j / 0 = \infty$), and the slopes attained are exactly the open interval between the smallest and the largest column slope. If the rank is $1$, the only slope attained is the common slope. Therefore
+If the rank is $2$, the quotient $\beta_\nu / \alpha_\nu$ is a weighted mean of the column slopes $B_j / A_j$ (with $B_j / 0 = \infty$), and the slopes attained are exactly the open interval between the smallest and the largest column slope. If the rank is $1$, at most one slope in $\Q^+$ is attained, namely the common slope when it is finite and positive. Therefore
 \begin{equation}\label{walls}
 W_{\mathrm{sl}} = \bigcup_{\nu, j} \set{ B_{\nu j} / A_{\nu j} \given A_{\nu j} B_{\nu j} > 0 }
 \end{equation}
-has property (a). For $A_f$ use the linear coordinate $\vv(g)$ on the slice $\vv(f) = 1$, and reverse the order of the endpoints by $s \efun 1/s$ only afterwards. Assertion (b) follows from Lemma~\ref{lem:unifub}, applied with $H = g$ and $\phi = f$, respectively $H = f$ and $\phi = g$.
+has property (a). For $A_f$ use the linear coordinate $\vv(g)$ on the slice $\vv(f) = 1$, and reverse the order of the endpoints by $s \efun 1/s$ only afterwards.
+
+Assertion (b) follows from Lemma~\ref{lem:unifub}, applied on $\mdl X \cap \{f \neq 0\}$ with $H = g$ and $\phi = f$, respectively on $\mdl X \cap \{g \neq 0\}$ with $H = f$ and $\phi = g$. Indeed, Lemma~\ref{lem:unifub}(a) with $I = \{s\}$ gives $A_g(s) = \sum_\nu \chi_b(D_{\nu, s}) E_\nu$ for $s \in \Q^+$. By Lemma~\ref{lem:unifub}(b), there is a finite set $W \sub \Q$ such that all the numbers $\chi_b(D_{\nu, s})$ are constant, at rational and at nonrational $s$, on each open interval of $\Gamma$ between consecutive points of $\{-\infty\} \cup W \cup \{\infty\}$. Put $W^+ = W \cap \Q^+$. Then the same holds on each open interval of $\Gamma_{>0}$ between consecutive points of $\{0\} \cup W^+ \cup \{\infty\}$. So, for $I \sub \Gamma_{>0}$, the integral in Lemma~\ref{lem:unifub}(a) is the integral of $A_g$ defined above, computed with $W^+$; similarly for $\tilde A_f$.
 \end{proof}
 
-The set (\ref{walls}) depends on the choices made in the proof; the set of points at which $A_g$ or $A_f$ is not locally constant is intrinsic and contained in it. For a wall $w$ we write $A(w^-)$ and $A(w^+)$ for the constant values on the open intervals immediately to the left and to the right of $w$, and define the \emph{jumps}
+The set (\ref{walls}) depends on the choices made in the proof; the set of points at which $A_g$ or $A_f$ is not locally constant is intrinsic and contained in it. For $w \in \Q^+$ we write $A(w^-)$ and $A(w^+)$ for the constant values on the open intervals immediately to the left and to the right of $w$, and define the \emph{jumps}
 \begin{equation}\label{jumps}
 J_g(w) = A_g(w) - A_g(w^-), \quad J_f(w) = A_f(w) - A_f(w^+).
 \end{equation}
@@ -1109,7 +1119,7 @@ Let $P = \sum_{i, j} c_{ij} A^i B^j \in \mdl P$, with distinct monomials, and le
 \[
 u^{i_0} w^{j_0} P_q(w^r / u^p)
 \]
-for a monomial $A^{i_0} B^{j_0}$ on the face and a nonzero Laurent polynomial $P_q \in \C[Y, Y^{-1}]$. Here $w^r / u^p$ has value $0$, so it is a residue. If $P_q(w^r / u^p) \neq 0$, the leading term of $P(a, b)$ is again determined by $(u, w)$. The nonzero roots of $P_q$ form a finite subset of $\C^\times$.
+for a monomial $A^{i_0} B^{j_0}$ on the face and a nonzero Laurent polynomial $P_q \in \C[Y, Y^{-1}]$. Here $w^r / u^p$ has value $0$, so it is a residue. If $P_q(w^r / u^p) \neq 0$, the leading term of $P(a, b)$ is again determined by $(u, w)$. Since $\C$ is algebraically closed, every root of $P_q$ in the residue field $\K$ lies in $\C$. So if $P_q(w^r / u^p) = 0$, then $w^r = c u^p$ for a nonzero root $c \in \C^\times$ of $P_q$, that is, $(u, w) \in \Omega_{q, c}$. The nonzero roots of $P_q$ form a finite subset of $\C^\times$.
 
 Let $E$ be the set of pairs $(q, c)$ obtained in this way from all $P \in \mdl P$ and all faces. Outside $\bigcup_{(q,c) \in E} \Omega_{q, c}$ all the leading terms $\rv(P(a, b))$ are functions of $(u, w)$, hence so are the $\RV$-data and the designated maps of the presentation, while its bijections remain valid at every $(a, b)$ with these leading terms.
 \end{proof}
@@ -1126,7 +1136,7 @@ These sets depend on the choices in the proofs. The set of pairs $(q, c)$ for wh
 Suppose that
 \begin{conditions}
   \item $h : \mdl X \fun \VF$ is definable over $\C$,
-  \item $D_0 \sub \mdl X$ is definable over $\C$, and $\phi = (\phi_1, \ldots, \phi_s)$ is a tuple of functions on $D_0$ without zeros, definable over $\C$,
+  \item $D_0 \sub \mdl X$ is definable over $\C$, and $\phi = (\phi_1, \ldots, \phi_s)$ is a tuple of functions on $D_0$, definable over $\C$,
   \item $I \sub \Gamma^s$ is a rational polyhedral set,
   \item $m \in \Z^+$.
 \end{conditions}
@@ -1136,6 +1146,8 @@ Then
 \]
 \end{lem}
 \begin{proof}
+A point where some $\phi_i$ vanishes lies in neither $\{\vv(\phi) \in I\}$ nor $\{\vv(\phi) \in mI\}$, since $I \sub \Gamma^s$. So we may assume that $\phi$ has no zeros on $D_0$.
+
 Apply Lemma~\ref{lem:lift} to $D_0 \cap \{h \neq 0\}$ with the leading-term map $(\rv \circ h, \rv \circ \phi)$, and then Lemma~\ref{lem:homog}. Since no rational values occur, the value sets $D_\nu$ of the pieces are cones, on which $\rv \circ h = h_\nu(z) u^{a_\nu}$ and $\vv(\phi) = \sigma_\nu(s')$ for a linear map $\sigma_\nu$. Pieces with $a_\nu = 0$ do not meet $\vv(h) = 1$ or $\vv(h^m) = 1$, and are discarded. Otherwise write $a_\nu = e_\nu a_{\nu, 0}$ with $a_{\nu, 0}$ primitive and $e_\nu \in \Z^+$. By Corollary~\ref{cor:single}, the piece contributes
 \[
 \chi_b(E_\nu) [X_{h_\nu, e_\nu}] [\G_m]^{k_\nu - 1}, \quad E_\nu = \set{ s' \in D_\nu \given a_\nu \cdot s' = 1,\ \sigma_\nu(s') \in mI },
@@ -1194,7 +1206,7 @@ By (\ref{chib:values}) these pieces have bounded Euler characteristics $-1, 1, -
 \]
 This holds whether or not $q$ itself is a wall.
 
-On the second region the leading term is that of $f^M$, so $T_f = \Sm{f^M}([\vv(g) > 1/N])$, which is $\Sm{f^M}$ minus the contribution of $0 < \vv(g) \leq 1/N$. By Lemma~\ref{lem:rescale} with $m = M$ and Proposition~\ref{prop:step}(b),
+On the second region the leading term is that of $f^M$, so $T_f = \Sm{f^M}([\vv(g) > 1/N])$, which, since $\vv(g) > 0$ on $\mdl X$, is $\Sm{f^M}$ minus the contribution of $0 < \vv(g) \leq 1/N$. By Lemma~\ref{lem:rescale} with $m = M$ and Proposition~\ref{prop:step}(b),
 \[
 T_f = \Sm{f^M} - R_M \int_{(0, 1/q]} \tilde A_f(t') \, d\chi_b(t').
 \]
@@ -1245,7 +1257,7 @@ Y_q(c) &= Y^1_q(c), \quad D_q(c) = \Vol(Y_q(c)).
 \begin{lem}\label{lem:radial}
 Let $c \in \C^\times$.
 \begin{assertions}
-  \item There are finitely many constructible sets $Z_\nu$ over $\C$, integers $k_\nu \geq 0$ and rational polyhedral cones $D_\nu$ with positive linear functions $\ell_\nu$ such that, for every rational polyhedral set $I \sub \Q^+$,
+  \item There are finitely many constructible sets $Z_\nu$ over $\C$, integers $k_\nu \geq 0$ and rational polyhedral cones $D_\nu$ with positive linear functions $\ell_\nu$ such that, for every rational polyhedral set $I \sub \Gamma_{>0}$,
   \[
   \Vol(\set{x \in \mdl X \given gf \neq 0,\ \rv(U(x)) = c,\ p \vv(g) \in I}) = \chi_b(I) \, D_q(c),
   \]
@@ -1262,7 +1274,7 @@ Note that $\rv(U) = c$ implies $\vv(U) = 0$, that is, $p \vv(g) = r \vv(f)$. App
 \[
 \chi_b\set{t \in D_\nu \given \ell_\nu(t) \in I} \, [Z_\nu(\C)] [\G_m]^{k_\nu}.
 \]
-By Lemma~\ref{lem:polyfub} applied to $\ell_\nu$, the coefficient is $\int_I \chi_b(D_\nu \cap \ell_\nu^{-1}(\gamma)) \, d\chi_b(\gamma)$. Since $D_\nu$ is a cone, $D_\nu \cap \ell_\nu^{-1}(\gamma) = \gamma \cdot (D_\nu \cap \ell_\nu^{-1}(1))$, and a rational scaling preserves $\chi_b$. So the integrand is constant and the coefficient is $\chi_b(I) \chi_b(D_\nu \cap \ell_\nu^{-1}(1))$. Taking $I = \{1\}$ identifies the sum with $D_q(c)$, and taking $I = \{\gamma\}$ gives the last assertion of (a).
+By Lemma~\ref{lem:polyfub} applied to $\ell_\nu$, the coefficient is $\int_I \chi_b(D_\nu \cap \ell_\nu^{-1}(\gamma)) \, d\chi_b(\gamma)$. For $\gamma \in \Q^+$, since $D_\nu$ is a cone, $D_\nu \cap \ell_\nu^{-1}(\gamma) = \gamma \cdot (D_\nu \cap \ell_\nu^{-1}(1))$, and a rational scaling preserves $\chi_b$. By Lemma~\ref{lem:polyfub}(a), the integrand is a constructible function defined over $\Q$, so it is constant on each open interval of $\Gamma_{>0}$ between consecutive points of a finite subset of $\Q^+$, and each such interval contains rational points. So the integrand is constant on $\Gamma_{>0}$ and the coefficient is $\chi_b(I) \chi_b(D_\nu \cap \ell_\nu^{-1}(1))$. Taking $I = \{1\}$ identifies the sum with $D_q(c)$, and taking $I = \{\gamma\}$ gives the last assertion of (a).
 
 For (b), on the slice of $B_{N,M}$ the antidiagonal $\rv(g^N) = -\rv(f^M)$ is the condition $\rv(U)^d = -1$, which is the disjoint union of the conditions $\rv(U) = c$ with $c^d = -1$, and the common value $p\vv(g)$ there is $1/d$. So the antidiagonal locus in (\ref{B:psi}) is the disjoint union of the sets $Y^{1/d}_q(c)$, $c^d = -1$, and (a) concludes.
 \end{proof}
@@ -1405,6 +1417,8 @@ Adding up, and using Lemma~\ref{lem:radial}(b) and $\Psi = \ddot \Psi - \dot \Ps
 and Proposition~\ref{prop:tails} gives (\ref{eq:all}). The assertions (b), (c), (d) follow from Proposition~\ref{prop:step} and Corollary~\ref{cor:support}.
 \end{proof}
 
+Of the hypotheses on $X$, $f$ and $g$, Theorem~\ref{thm:all} uses only $g(o) = 0$, through $\vv(g) > 0$ on $\mdl X$: in the computation of $T_f$ in Proposition~\ref{prop:tails}, and in Lemma~\ref{lem:radial}, Theorem~\ref{thm:cancel} and Corollary~\ref{cor:support}. So (\ref{eq:all}) and assertions (b)--(d) hold in $\gmv$ without assuming that $f(o) = 0$, that $X$ is smooth or connected, or that $f$ and $g$ do not vanish identically near $o$. These hypotheses serve to identify $\Sm{h}$ with the motivic Milnor fiber of Denef and Loeser (Section~\ref{sec:milnor}).
+
 \begin{rem}\label{rem:defect}
 The contact term measures the failure of the calculation of the open diagonal in \cite[Lemma~5.31 and (5.16)]{FY}. For rational $\alpha \in (0, 1)$ put
 \[
@@ -1446,7 +1460,7 @@ Then:
 \end{assertions}
 \end{prop}
 \begin{proof}
-Since $Q(0) = 1$, on $f \neq 0$ we have $\vv(P(f)) = M\vv(f)$ and $\rv(P(f)) = c_2 \rv(f^M)$. So the unequal orders contribute as in Proposition~\ref{prop:tails}, the constant $c_2$ being immaterial by Lemma~\ref{lem:scalar}. Common order one contributes $\dot \Psi(B^{c_2}_{N,M})$, by Lemma~\ref{lem:convvol}(a) applied to $h_1 = g^N$ and $h_2 = c_2 f^M$, since off the antidiagonal
+Since $Q(0) = 1$ and $\vv(f) > 0$ on $\mdl X$, on $f \neq 0$ we have $\vv(P(f)) = M\vv(f)$ and $\rv(P(f)) = c_2 \rv(f^M)$. So the unequal orders contribute as in Proposition~\ref{prop:tails}, the constant $c_2$ being immaterial by Lemma~\ref{lem:scalar}. Common order one contributes $\dot \Psi(B^{c_2}_{N,M})$, by Lemma~\ref{lem:convvol}(a) applied to $h_1 = g^N$ and $h_2 = c_2 f^M$, since off the antidiagonal
 \[
 \rv(g^N + P(f)) = \rv(g^N) + c_2 \rv(f^M).
 \]

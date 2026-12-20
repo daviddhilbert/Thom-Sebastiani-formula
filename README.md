@@ -106,8 +106,8 @@ contains:
 - Definition 5.2 (uniform exact presentations) and Proposition 5.3 (exceptional pairs);
 - the statements after Proposition 5.3, and the sets `W_ex`, `W` and the number `ρ(g, f)` of (5.6).
 
-The integral `∫_I A_g(s) dχ_b(s)` of Proposition 5.1 (b) is defined in Lean as a finite sum over
-the cells cut out by the walls. Proposition 5.1 is stated for every set definable over `ℂ ∪ ℚ`,
+The integral `∫_I A_g(s) dχ_b(s)` of Proposition 5.1 (b) is defined, as in the paper, as a finite
+sum over the cells cut out by the walls. Proposition 5.1 is stated for every set definable over `ℂ ∪ ℚ`,
 and Proposition 5.3 for every set definable over `ℂ`.
 
 Section 6 (The two tails) is formalized in full;
