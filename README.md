@@ -124,7 +124,22 @@ These results are stated for any set `A` and functions `g`, `f` definable over `
 takes `v(g) > 0` and `v(f) > 0` on `A` as hypotheses, where the paper uses them; they hold on the
 tube.
 
-The results of Sections 7–11 are not formalized yet.
+Section 7 (The region of equal order) is formalized in full;
+[`section 7/TARGETS.md`](section%207/TARGETS.md) lists its statements with their Lean names. It
+contains:
+
+- the classes `B_{N,M}` (Definition 7.1) and the two formulas (7.1) for their images;
+- the sets `Y^γ_q(c)` and the classes `D_q(c)` (Definition 7.2);
+- Lemma 7.3 (radial invariance), both parts, with `Vol(Y^γ_q(c)) = D_q(c)` for every `γ`;
+- the contact classes and contact terms (Definition 7.4), and Proposition 7.5, both parts, with the
+  simplicial subdivision;
+- Theorem 7.6 (cancellation) and Corollary 7.7 (support of the contact terms).
+
+These results are stated for any set `A` and functions `g`, `f` definable over `ℂ`. Proposition 7.5,
+Theorem 7.6 and Corollary 7.7 take `v(g) > 0` on `A` as a hypothesis, where the paper uses it; it
+holds on the tube.
+
+The results of Sections 8–11 are not formalized yet.
 
 Build and audit:
 
