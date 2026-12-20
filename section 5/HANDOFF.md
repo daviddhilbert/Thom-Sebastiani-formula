@@ -24,23 +24,25 @@
 * `Walls` (for `A`, `g`, `f` over `𝕊₀`):
   * the slice functions `sliceG A g f s = A_g(s)`, `sliceF A g f s = A_f(s)`,
     `sliceFTilde A g f t = Ã_f(t)`, `sliceFTilde_eq_sliceF_inv`;
-  * step functions: `ConstantOffWalls W F` (constant on the open intervals of `ℚ⁺` between walls; for
-    any value type), `cellReps W`, `posCell W r`, `stepIntegral W F I` (`∫_I F dχ_b`);
+  * step functions: `ConstantOffWalls W F` (constant on the rational points of each open interval
+    between consecutive points of `{0} ∪ W ∪ {∞}`; for any value type), `cellReps W`, `posCell W r`,
+    `stepIntegral W F I` (`∫_I F dχ_b = ∑_C χ_b(I ∩ C) F(C)`, as defined before Proposition 5.1);
   * `IsSliceWallSet A g f W` (a set `W_sl`), `proposition_5_1_a` (one exists), `proposition_5_1_b`
     (`𝒮_g([v(f) ∈ I]) = stepIntegral W A_g I` and `𝒮_f([v(g) ∈ I]) = stepIntegral W⁻¹ Ã_f I` for every
     rational polyhedral `I ⊆ Γ_{>0}` and every such `W`), `proposition_5_1` (both together);
   * the jumps: `leftLimit F w = F(w⁻)`, `rightLimit F w = F(w⁺)`, `leftLimit_eq`, `rightLimit_eq`
     (their values from any set of walls), `jumpG A g f w = J_g(w)`, `jumpF A g f w = J_f(w)`,
     `jumpG_eq_zero_of_not_mem`, `jumpF_eq_zero_of_not_mem`; `nonLocallyConstant`,
-    `nonLocallyConstant_subset`. The tails of Section 6 are `stepIntegral` over `(q, ∞)`, `(0, 1/q]`,
-    `(0, ∞)`, to be written as sums of jumps.
+    `nonLocallyConstant_subset`. Section 6 writes `stepIntegral` over `(q, ∞)` and `(0, t₀]` as sums
+    of jumps.
 * `OrthantChi`: `orthantSlice α β x y` (`{t ∈ Γ_{>0}^k : α·t = x, β·t = y}`), `orthantWalls`,
-  `orthantSlice_chi_constant`, `orthantSlice_inv_chi_constant`.
+  `orthantSlice_chi_constant`, `orthantSlice_inv_chi_constant` (one open orthant; not used by the
+  proof of Proposition 5.1, which goes through Lemma 4.5).
 * `NewtonFaces`: `rvPosSq` (`(RV^{∘∘})²`), `omegaSet q c` (`Ω_{q,c}`), `leadingTerm_off_omega` (for
   `P ∈ ℂ[A, B]`, `rv(P(a, b))` only depends on `(rv(a), rv(b))` off finitely many `Ω_{q,c}`).
 * `Exceptional` (for `A`, `g`, `f` over `ℂ`):
-  * `omegaOffE E`, `omegaSlope q` (`Ω_q`), with the definable versions `omegaSetDef`, `omegaOffEDef`,
-    `omegaSlopeDef`;
+  * `omegaOffE E` (`(RV^{∘∘})² ∖ ⋃_{(q,c) ∈ E} Ω_{q,c}`), `omegaSlope q` (`Ω_q`), with the definable
+    versions `omegaSetDef`, `omegaOffEDef`, `omegaSlopeDef`;
   * `exactFibres A g f` (`{((a, b), x) : g(x) = a, f(x) = b}`), `UniformExactPresentation A g f Ω`
     (Definition 5.2; fields `N`, `P ν : LabelledLiftPiece`, `disjoint`, `cover`, `uniform_domain`,
     `uniform_volume`), `AdmitsUniformExactPresentation`, `UniformExactPresentation.fibre_nonempty_iff`;
@@ -62,5 +64,5 @@
   `IsSliceWallSet` and any `E` with the property of Proposition 5.3 (as hypotheses), as the paper's
   statements do ("depend on the choices in the proofs"). The jumps and `exceptionalPairs` are intrinsic.
 * Refinement invariance of `stepIntegral` (equal for walls `W ⊆ W'` when the function is constant off
-  both) is a private lemma of `Walls.lean` (`stepIntegral_refine`); it can be made public (removing
-  `private` changes no statement) if Section 6 needs it.
+  both; the paper's "the integral does not depend on `W`") is a private lemma of `Walls.lean`
+  (`stepIntegral_refine`); removing `private` would change no statement.

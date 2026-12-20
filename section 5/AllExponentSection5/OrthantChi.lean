@@ -7,10 +7,15 @@ For nonnegative integral weights `α, β ∈ ℕ^k` (the values on the generator
 
   `D_s = {t ∈ Γ_{>0}^k : α · t = 1, β · t = s}` (`orthantSlice α β 1 s`).
 
-The function `s ↦ χ_b(D_s)` on `ℚ⁺` is constant on each connected component of the complement of the
-column slopes `{β_j / α_j : α_j β_j > 0}` (`orthantWalls`): `orthantSlice_chi_constant`. The same
-holds for `s ↦ χ_b{t ∈ Γ_{>0}^k : α · t = 1/s, β · t = 1}` (`orthantSlice_inv_chi_constant`), the
-slice used for `A_f`. -/
+The function `s ↦ χ_b(D_s)` is constant on the rational points of each open interval between
+consecutive points of `{0} ∪ W ∪ {∞}`, where `W = {β_j / α_j : α_j β_j > 0}` is the set of column
+slopes (`orthantWalls`): `orthantSlice_chi_constant`. The same holds for
+`s ↦ χ_b{t ∈ Γ_{>0}^k : α · t = 1/s, β · t = 1}` (`orthantSlice_inv_chi_constant`), the slice used
+for `A_f`.
+
+This is the cone computation of the paper's proof of Proposition 5.1 (a), for one open orthant. The
+sign (5.3) appears only in a private helper, for rank `2`, and (5.2) is not formalized. Proposition
+5.1 is proved through Lemma 4.5 instead (`Walls`), so no other module uses this one. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -455,7 +460,8 @@ private theorem orthantSlice_nonempty_iff_of_rank_two {k : ℕ} (α β : Fin k �
         _ = (s * A) / A := by rw [hβ_sum]
         _ = s := mul_div_cancel_right₀ s hA_pos.ne'
 
-/-- On each component of `ℚ⁺ ∖ W`, the sign of `β_j - s α_j` is constant for every column `j`. -/
+/-- On the rational points of each open interval between consecutive points of `{0} ∪ W ∪ {∞}`, the
+sign of `β_j - s α_j` is constant for every column `j`. -/
 private theorem slope_sign_iff_off_walls {k : ℕ} (α β : Fin k → ℕ)
     {s s' : ℚ} (hs : 0 < s) (hs' : 0 < s')
     (hsW : s ∉ orthantWalls α β) (hs'W : s' ∉ orthantWalls α β)
@@ -903,8 +909,8 @@ private theorem chiOf_orthantSlice_inv_eq {k : ℕ} (a b : Fin k → ℤ) {s : �
 
 end OrthantChiHelpers
 
-/-- `s ↦ χ_b{t ∈ Γ_{>0}^k : α · t = 1, β · t = s}` is constant on each connected component of
-`ℚ⁺ ∖ {β_j / α_j : α_j β_j > 0}`. -/
+/-- `s ↦ χ_b{t ∈ Γ_{>0}^k : α · t = 1, β · t = s}` is constant on the rational points of each open
+interval between consecutive points of `{0} ∪ W ∪ {∞}`, `W = {β_j / α_j : α_j β_j > 0}`. -/
 theorem orthantSlice_chi_constant {k : ℕ} (α β : Fin k → ℕ) :
     ConstantOffWalls (orthantWalls α β)
       (fun s => chiOf S_base (orthantSlice (fun j => (α j : ℤ)) (fun j => (β j : ℤ)) 1 s)) := by
@@ -936,8 +942,8 @@ theorem orthantSlice_chi_constant {k : ℕ} (α β : Fin k → ℕ) :
       rw [orthantSlice_eq_empty_of_rank_le_one α β hrank hs hsW,
           orthantSlice_eq_empty_of_rank_le_one α β hrank hs' hs'W]
 
-/-- `s ↦ χ_b{t ∈ Γ_{>0}^k : α · t = 1/s, β · t = 1}` is constant on each connected component of
-`ℚ⁺ ∖ {β_j / α_j : α_j β_j > 0}`. -/
+/-- `s ↦ χ_b{t ∈ Γ_{>0}^k : α · t = 1/s, β · t = 1}` is constant on the rational points of each open
+interval between consecutive points of `{0} ∪ W ∪ {∞}`, `W = {β_j / α_j : α_j β_j > 0}`. -/
 theorem orthantSlice_inv_chi_constant {k : ℕ} (α β : Fin k → ℕ) :
     ConstantOffWalls (orthantWalls α β)
       (fun s => chiOf S_base (orthantSlice (fun j => (α j : ℤ)) (fun j => (β j : ℤ)) s⁻¹ 1)) := by

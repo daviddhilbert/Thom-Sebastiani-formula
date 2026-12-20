@@ -9,20 +9,22 @@ functions `g`, `f`) and `s ∈ ℚ⁺`, the slice functions (5.1) are
 
 (`sliceG`, `sliceF`, `sliceFTilde`); the slices exclude infinite values.
 
-* `ConstantOffWalls W F`: `F` is constant on each open interval of `ℚ⁺` between consecutive points of
-  `{0} ∪ W ∪ {∞}` (the paper's "connected components of `ℚ⁺ ∖ W`"; `ℚ⁺` itself is totally
-  disconnected).
-* `stepIntegral W F I`: the integral `∫_I F(s) dχ_b(s)` of a function `F : ℚ⁺ → K^μ̂ Var_ℂ` that is
-  constant on the cells of `Γ_{>0}` cut out by the finite set `W ⊆ ℚ⁺`: the walls themselves and the
-  open intervals between them. It is `∑_C χ_b(I ∩ C) F(r_C)` over the cells `C`, with a rational
-  point `r_C ∈ C` (`cellReps`, `posCell`).
+* `ConstantOffWalls W F`: `F` is constant on the rational points of each open interval between
+  consecutive points of `{0} ∪ W ∪ {∞}`.
+* `stepIntegral W F I`: the integral defined in the paper before Proposition 5.1. The cells of a
+  finite set `W ⊆ ℚ⁺` are the open intervals between consecutive points of `{0} ∪ W ∪ {∞}`, as subsets
+  of `Γ_{>0}`, and the points of `W`; for `F : ℚ⁺ → K^μ̂ Var_ℂ` constant on the rational points of
+  each cell and a rational polyhedral set `I ⊆ Γ_{>0}`,
+  `∫_I F(s) dχ_b(s) = ∑_C χ_b(I ∩ C) F(C)`, the sum over the cells `C`, where `F(C) = F(r_C)` for a
+  rational point `r_C ∈ C` (`cellReps`, `posCell`). It does not depend on `W`.
 * **Proposition 5.1**: there is a finite set `W_sl ⊆ ℚ⁺` such that (a) `A_g` and `A_f` are constant
-  on the components of `ℚ⁺ ∖ W_sl` (`proposition_5_1_a`; `IsSliceWallSet`), and (b) for every
-  rational polyhedral set `I ⊆ ℚ⁺`, `𝒮_g([v(f) ∈ I]) = ∫_I A_g(s) dχ_b(s)` and
-  `𝒮_f([v(g) ∈ I]) = ∫_I Ã_f(t') dχ_b(t')` (`proposition_5_1_b`, for every such `W_sl`;
-  `proposition_5_1`, both together).
-* The jumps (5.5): `A(w⁻)`, `A(w⁺)` are the values on the open intervals immediately to the left and
-  to the right of `w` (`leftLimit`, `rightLimit`), `J_g(w) = A_g(w) − A_g(w⁻)` and
+  on the rational points of each open interval between consecutive points of `{0} ∪ W_sl ∪ {∞}`
+  (`proposition_5_1_a`; `IsSliceWallSet`), and (b) for every rational polyhedral set `I ⊆ Γ_{>0}`,
+  `𝒮_g([v(f) ∈ I]) = ∫_I A_g(s) dχ_b(s)` and `𝒮_f([v(g) ∈ I]) = ∫_I Ã_f(t') dχ_b(t')`
+  (`proposition_5_1_b`, for every such `W_sl`; `proposition_5_1`, both together). Both assertions
+  are proved through Lemma 4.5 (`lemma_4_5_ab`), as in the paper's proof of (b).
+* The jumps (5.5), for every `w ∈ ℚ⁺`: `A(w⁻)`, `A(w⁺)` are the values on the open intervals
+  immediately to the left and to the right of `w` (`leftLimit`, `rightLimit`), `J_g(w) = A_g(w) − A_g(w⁻)` and
   `J_f(w) = A_f(w) − A_f(w⁺)` (`jumpG`, `jumpF`). They vanish for `w ∉ W_sl`
   (`jumpG_eq_zero_of_not_mem`, `jumpF_eq_zero_of_not_mem`).
 * The set of points at which `A_g` or `A_f` is not locally constant (`nonLocallyConstant`) is
@@ -68,8 +70,8 @@ theorem sliceFTilde_eq_sliceF_inv (t : ℚ) : sliceFTilde A g f t = sliceF A g f
 
 /-! ## Step functions and their integrals -/
 
-/-- `F : ℚ → X` (for instance `X = K^μ̂ Var_ℂ` or `ℤ`) is constant on each open interval of `ℚ⁺` between consecutive points of
-`{0} ∪ W ∪ {∞}`: the paper's "constant on each connected component of `ℚ⁺ ∖ W`". -/
+/-- `F : ℚ → X` (for instance `X = K^μ̂ Var_ℂ` or `ℤ`) is constant on the rational points of each
+open interval between consecutive points of `{0} ∪ W ∪ {∞}`. -/
 def ConstantOffWalls {X : Type*} (W : Finset ℚ) (F : ℚ → X) : Prop :=
   ∀ s s' : ℚ, 0 < s → 0 < s' → s ∉ W → s' ∉ W → (∀ w ∈ W, s < w ↔ s' < w) → F s = F s'
 
@@ -91,16 +93,18 @@ that lie on the same side as `r` of every positive point of `W`, and are equal t
 def posCell (W : Finset ℚ) (r : ℚ) : Set (Fin 1 → GammaU) :=
   {s | 1 < s 0 ∧ ∀ w ∈ W, 0 < w → ((s 0 < ratVal w ↔ r < w) ∧ (s 0 = ratVal w ↔ r = w))}
 
-/-- The integral `∫_I F(s) dχ_b(s)` of a function `F : ℚ⁺ → K^μ̂ Var_ℂ` that is constant on the
-cells of `Γ_{>0}` cut out by the finite set `W ⊆ ℚ⁺`: `∑_C χ_b(I ∩ C) F(r_C)`, the sum over the cells
-`C` (the points of `W` and the open intervals between them), with `r_C ∈ C` rational. -/
+/-- The integral `∫_I F(s) dχ_b(s) = ∑_C χ_b(I ∩ C) F(C)` defined before Proposition 5.1, for
+`F : ℚ⁺ → K^μ̂ Var_ℂ` constant on the rational points of each cell of the finite set `W ⊆ ℚ⁺`: the sum
+over the cells `C` (the open intervals between consecutive points of `{0} ∪ W ∪ {∞}`, as subsets of
+`Γ_{>0}`, and the points of `W`), with `F(C) = F(r_C)` for a rational point `r_C ∈ C`. -/
 def stepIntegral (W : Finset ℚ) (F : ℚ → KMuHatVar) (I : Set (Fin 1 → GammaU)) : KMuHatVar :=
   ∑ r ∈ cellReps W, chiOf S_base (I ∩ posCell W r) • F r
 
 /-! ## Proposition 5.1 -/
 
 /-- `W` is a set of walls of the slice functions: a finite subset of `ℚ⁺` such that `A_g` and `A_f`
-are constant on each connected component of `ℚ⁺ ∖ W` (Proposition 5.1 (a)). -/
+are constant on the rational points of each open interval between consecutive points of
+`{0} ∪ W ∪ {∞}` (Proposition 5.1 (a)). -/
 def IsSliceWallSet (W : Finset ℚ) : Prop :=
   (∀ w ∈ W, 0 < w) ∧ ConstantOffWalls W (sliceG A g f) ∧ ConstantOffWalls W (sliceF A g f)
 
@@ -797,8 +801,8 @@ private theorem milnorOnValues_eq_stepIntegral {m : ℕ}
           exact Finset.sum_congr rfl fun ν _ => by rw [intChi_polyFibreChi_ratPoint]
 
 /-- **Proposition 5.1 (a) (the walls of the slice functions).** There is a finite set
-`W_sl = W_sl(g, f) ⊆ ℚ⁺` such that `A_g` and `A_f` are constant on each connected component of
-`ℚ⁺ ∖ W_sl`. -/
+`W_sl = W_sl(g, f) ⊆ ℚ⁺` such that `A_g` and `A_f` are constant on the rational points of each open
+interval between consecutive points of `{0} ∪ W_sl ∪ {∞}`. -/
 theorem proposition_5_1_a : ∃ W : Finset ℚ, IsSliceWallSet A g f W := by
   obtain ⟨Wg, hWg_pos, hWg_const⟩ := exists_walls_milnorOnValues A g f
   obtain ⟨Wf', hWf'_pos, hWf'_const⟩ := exists_walls_milnorOnValues A f g
@@ -817,13 +821,15 @@ theorem proposition_5_1_a : ∃ W : Finset ℚ, IsSliceWallSet A g f W := by
   · exact hWf_pos w hw
 
 /-- **Proposition 5.1 (b).** For every finite set `W ⊆ ℚ⁺` and every rational polyhedral set
-`I ⊆ ℚ⁺` (that is, `I ⊆ Γ_{>0}`):
+`I ⊆ Γ_{>0}`:
 
-* if `A_g` is constant on the connected components of `ℚ⁺ ∖ W`, then
-  `𝒮_g([v(f) ∈ I]) = ∫_I A_g(s) dχ_b(s)`;
-* if `A_f` is constant on the connected components of `ℚ⁺ ∖ W`, then
-  `𝒮_f([v(g) ∈ I]) = ∫_I Ã_f(t') dχ_b(t')`, where `Ã_f` is constant on the components of the
-  complement of `W⁻¹ = {1/w : w ∈ W}`. -/
+* if `A_g` is constant on the rational points of each open interval between consecutive points of
+  `{0} ∪ W ∪ {∞}`, then `𝒮_g([v(f) ∈ I]) = ∫_I A_g(s) dχ_b(s)`, the integral computed with `W`;
+* if `A_f` is constant on the rational points of each open interval between consecutive points of
+  `{0} ∪ W ∪ {∞}`, then `𝒮_f([v(g) ∈ I]) = ∫_I Ã_f(t') dχ_b(t')`, the integral computed with
+  `W⁻¹ = {1/w : w ∈ W}`, off which `Ã_f` is constant.
+
+Since `W` is arbitrary, the integral does not depend on it. -/
 theorem proposition_5_1_b (W : Finset ℚ) (hW : ∀ w ∈ W, 0 < w) :
     (ConstantOffWalls W (sliceG A g f) →
       ∀ (I : Set (Fin 1 → GammaU)) (hI : IsRationalPolyhedralSet I), (∀ s ∈ I, 1 < s 0) →
@@ -845,8 +851,9 @@ theorem proposition_5_1_b (W : Finset ℚ) (hW : ∀ w ∈ W, 0 < w) :
 /-- **Proposition 5.1 (the walls of the slice functions).** There is a finite set
 `W_sl = W_sl(g, f) ⊆ ℚ⁺` such that
 
-* (a) `A_g` and `A_f` are constant on each connected component of `ℚ⁺ ∖ W_sl`;
-* (b) for every rational polyhedral set `I ⊆ ℚ⁺`,
+* (a) `A_g` and `A_f` are constant on the rational points of each open interval between consecutive
+  points of `{0} ∪ W_sl ∪ {∞}`;
+* (b) for every rational polyhedral set `I ⊆ Γ_{>0}`,
   `𝒮_g([v(f) ∈ I]) = ∫_I A_g(s) dχ_b(s)` and `𝒮_f([v(g) ∈ I]) = ∫_I Ã_f(t') dχ_b(t')`. -/
 theorem proposition_5_1 : ∃ W : Finset ℚ, IsSliceWallSet A g f W ∧
     ∀ (I : Set (Fin 1 → GammaU)) (hI : IsRationalPolyhedralSet I), (∀ s ∈ I, 1 < s 0) →
