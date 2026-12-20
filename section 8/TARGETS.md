@@ -6,7 +6,8 @@ Theorem of the introduction. The local Thom-Sebastiani formula for all exponents
 Status words: **proved** (compiles without `sorry`, axioms only `propext`, `Classical.choice`,
 `Quot.sound`); **stated** (statement in Lean, proof open); **open** (not started).
 
-Every row is proved (19 December 2026).
+Every row is proved (19 December 2026; the Main Theorem (c), (d) restated on 20 December 2026 to
+provide the data of (5.6)).
 
 All declarations are in the namespace `AllExponent.Section8`.
 
@@ -20,7 +21,7 @@ All declarations are in the namespace `AllExponent.Section8`.
 | Theorem 8.1 (b), (c), (d) | `theorem_8_1_b`, `theorem_8_1_c`, `theorem_8_1_d` | `MainFormula` | proved |
 | Theorem 8.1 | `theorem_8_1` | `MainFormula` | proved |
 | The tube `𝒳` of `X = V(F) ⊆ 𝔸^n` over `ℂ`, polynomial functions on it, `v(h) > 0` on `𝒳` if `h(0) = 0`, the Milnor fibers of polynomials | `tubeC`, `polyMapC`, `polyMapC_graph_definable`, `polyMapC_value_pos`, `powMap_polyMapC`, `milnorSumPow_polyMapC`, `milnorOpC_tubeC`, `milnorSumPow_tubeC` | `Tube` | proved |
-| Main Theorem (introduction) (a), equation (1.1), (b), (c), (d) | `main_theorem_a`, `main_theorem_b`, `main_theorem_c`, `main_theorem_d` | `Tube` | proved |
+| Main Theorem (introduction) (a), equation (1.1), (b), (c), (d); the set `W = W_sl ∪ W_ex` of (5.6) is a set of walls | `main_theorem_a`, `main_theorem_b`, `main_theorem_c`, `main_theorem_d`, `isSliceWallSet_wallsAll` | `Tube` | proved |
 | Remark 8.2: `𝒞_{q,c;m}(α)`, the uniform presentation, the step function, the formula for `K_q(d)` | `ratIoo`, `isRationalPolyhedralSet_ratIoo`, `contactSlice`, `remark_8_2_presentation`, `remark_8_2_walls`, `remark_8_2` | `Remark` | proved |
 
 ## Notes
@@ -49,11 +50,16 @@ All declarations are in the namespace `AllExponent.Section8`.
    `o` to the origin (smoothness and an étale chart enter only in Section 2's identification of
    `𝒮_h([𝒳])` with the motivic Milnor fiber, `milnorOp_smooth_hasLimit`). Only `g(o) = 0` is
    assumed; it gives `v(g) > 0` on the tube (`polyMapC_value_pos`). The sums over `w > q`, `w ≥ q`
-   are `finsum`s over all rationals, finite by (b). (c) and (d) assert a set `W` of walls of `A_g`,
-   `A_f` in the sense of Proposition 5.1 (in the proof `W = W_sl ∪ W_ex`); (d) includes (c) for the
-   same `W`, and states the reduced formula `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`.
-   Its identification with the formula of Fichou–Yin, Theorem 5.37 (for `ℓ = 2`), is the subject of
-   Section 10 (Section 10's targets). `milnorOpC_tubeC` and `milnorSumPow_tubeC` identify the terms
+   are `finsum`s over all rationals, finite by (b). In (c) and (d), `W` is the set of (5.6): the
+   statements provide a set `W_sl` of Proposition 5.1 (`IsSliceWallSet`) and a set `E = E(g, f)` of
+   Proposition 5.3 (pairs in `ℚ⁺ × ℂ^×`, with a uniform exact presentation off their sets
+   `Ω_{q,c}`), and state every conclusion for `W = W_sl ∪ pr₁ E` (`wallsAll Wsl E`): it is a set of
+   walls of `A_g`, `A_f` in the sense of Proposition 5.1, and `K_q(d) = 0` for `q ∉ W`. (d) includes
+   (c) for the same data, and states, for `q` larger than every element of `W`, the vanishing of the
+   three corrections and the reduced formula
+   `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`. Its identification with the formula of
+   Fichou–Yin, Theorem 5.37 (for `ℓ = 2`), is Section 10's `main_theorem_d_fy`. `milnorOpC_tubeC` and
+   `milnorSumPow_tubeC` identify the terms
    `𝒮_h` and `𝒮_{g^N + f^M}` with Section 2's `milnorOp` of the polynomials on `𝒳`, so with the
    motivic Milnor fiber (Section 2: `milnorOp_variety_eq_exact_fiber`, `milnorOp_smooth_hasLimit`,
    `milnorOp_affine_eq_milnorClass`).
@@ -69,7 +75,9 @@ All declarations are in the namespace `AllExponent.Section8`.
    with `N = d |q.num|`. The last two sentences of the remark are explanations, not statements.
 6. **Review.** The statements were reviewed for faithfulness to the paper (19 December 2026): all
    faithful and true; one optional strengthening applied (`remark_8_2_presentation` states the
-   piecewise constancy of the coefficients).
+   piecewise constancy of the coefficients). On 20 December 2026 the Main Theorem (c), (d) were
+   restated to provide the data `W_sl`, `E` of (5.6) and to state their conclusions for
+   `W = W_sl ∪ W_ex`, as in the paper's (c).
 7. **Proofs.** They follow the paper's proof of Theorem 8.1.
    * `milnorSumPow_decomposition`: the Milnor fiber of `g^N + f^M` is the disjoint union of its parts
      in `N v(g) < M v(f)`, `M v(f) < N v(g)`, `N v(g) = M v(f) = 1` and `N v(g) = M v(f) < 1` (on

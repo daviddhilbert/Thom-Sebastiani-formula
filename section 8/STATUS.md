@@ -6,5 +6,5 @@ contribution `∑_{c^d = −1} C_q(c; N)` of the region `N v(g) = M v(f) < 1`, t
 introduction (a)–(d) as closed statements on the tube of an affine variety, and Remark 8.2. The
 section root imports every module; `lake build` and the axiom audit pass. See `TARGETS.md`.
 
-Open: the identification of the reduced formula of the Main Theorem (d) with the formula of
-Fichou–Yin, Theorem 5.37, belongs to Section 10.
+The identification of the reduced formula of the Main Theorem (d) with the formula of Fichou–Yin,
+Theorem 5.37, for `ℓ = 2`, is Section 10's `main_theorem_d_fy`.

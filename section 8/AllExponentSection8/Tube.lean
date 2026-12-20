@@ -18,7 +18,9 @@ need `f(0) = 0`.
   `milnorOp_affine_eq_milnorClass`) this is the motivic Milnor fiber.
 * **The Main Theorem** (a)–(d) (`main_theorem_a`, `main_theorem_b`, `main_theorem_c`,
   `main_theorem_d`), as closed statements on `𝒳`. The sums over `w > q` and `w ≥ q` are finite sums
-  (`finsum`) over all rationals, which make sense by (b). In (d), the corrections vanish and (1.1)
+  (`finsum`) over all rationals, which make sense by (b). In (c) and (d), `W = W_sl ∪ W_ex` is the
+  set of (5.6), for data `W_sl`, `E` of Propositions 5.1 and 5.3 that the statements provide
+  (`isSliceWallSet_wallsAll`: it is again a set of walls). In (d), the corrections vanish and (1.1)
   becomes `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`; its identification with the
   local Thom–Sebastiani formula of Fichou–Yin, Theorem 5.37 (for `ℓ = 2`), is the subject of
   Section 10. -/
@@ -143,6 +145,24 @@ private theorem constantOffWalls_mono {X : Type*} {W W' : Finset ℚ} (hsub : W 
     hF s s' hs hs' (fun h => hsW' (hsub h)) (fun h => hs'W' (hsub h))
       (fun w hw => hside w (hsub hw))
 
+/-- The set `W = W_sl ∪ W_ex` of (5.6), for a set `W_sl` of Proposition 5.1 and a set `E` of pairs
+in `ℚ⁺ × ℂ^×`, is again a set of walls of Proposition 5.1: it consists of positive rationals, and
+`A_g`, `A_f` are constant off it. -/
+theorem isSliceWallSet_wallsAll
+    (A : GammaGroundDefSet ambient.hc C_base (rawMixedSpace (M := 𝕌) n 0))
+    (g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpace (M := 𝕌) 1)))
+    {Wsl : Finset ℚ} {E : Finset (ℚ × ℂ)}
+    (hWsl : IsSliceWallSet (setCToS0 A) (mapCToS0 g) (mapCToS0 f) Wsl)
+    (hE : ∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0) :
+    IsSliceWallSet (setCToS0 A) (mapCToS0 g) (mapCToS0 f) (wallsAll Wsl E) := by
+  refine ⟨?_, constantOffWalls_mono Finset.subset_union_left hWsl.2.1,
+    constantOffWalls_mono Finset.subset_union_left hWsl.2.2⟩
+  intro w hw
+  rcases Finset.mem_union.mp hw with hwsl | hwex
+  · exact hWsl.1 w hwsl
+  · obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hwex
+    exact (hE e he).1
+
 /-- **Main Theorem (a)**, equation (1.1). For complex polynomials `g`, `f` on `X = V(F)` with
 `g(0) = 0`, positive integers `N`, `M`, `q = N/M` and `d = gcd(N, M)`, on the tube `𝒳`:
 `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M}) + ∑_{w > q} R_N J_g(w)
@@ -205,43 +225,48 @@ theorem main_theorem_b {k : ℕ} (F : Fin k → MvPolynomial (Fin n) ℂ) (g f :
   obtain ⟨hG, hF⟩ := theorem_8_1_b (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f) hW
   exact ⟨W.finite_toSet.subset hG, W.finite_toSet.subset hF⟩
 
-/-- **Main Theorem (c).** There is a finite set `W ⊆ ℚ⁺`, depending only on `f` and `g`, containing
-the walls of `A_g` and `A_f` (a set of walls of Proposition 5.1), such that `K_q(d) = 0` for all `d`
-whenever `q ∉ W`. -/
+/-- **Main Theorem (c).** Let `W_sl` be a set of walls of Proposition 5.1 and `E = E(g, f)` a set of
+Proposition 5.3: a finite set of pairs in `ℚ⁺ × ℂ^×` off whose sets `Ω_{q,c}` the pair `(g, f)` admits
+a uniform exact presentation. Such data exist, and for the finite set
+`W = W_sl ∪ W_ex ⊆ ℚ⁺`, `W_ex = pr₁ E`, of (5.6): `W` contains the walls of `A_g` and `A_f` (it is
+again a set of walls of Proposition 5.1), and `K_q(d) = 0` for all `d` whenever `q ∉ W`. -/
 theorem main_theorem_c {k : ℕ} (F : Fin k → MvPolynomial (Fin n) ℂ) (g f : MvPolynomial (Fin n) ℂ)
     (hg : MvPolynomial.constantCoeff g = 0) :
-    ∃ W : Finset ℚ,
+    ∃ (Wsl : Finset ℚ) (E : Finset (ℚ × ℂ)),
       IsSliceWallSet (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
-        (mapCToS0 (polyMapC (tubeC F) f)) W ∧
-      ∀ q : ℚ, 0 < q → q ∉ W → ∀ d : ℕ+,
+        (mapCToS0 (polyMapC (tubeC F) f)) Wsl ∧
+      (∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0) ∧
+      AdmitsUniformExactPresentation (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f)
+        (omegaOffEDef E) ∧
+      IsSliceWallSet (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
+        (mapCToS0 (polyMapC (tubeC F) f)) (wallsAll Wsl E) ∧
+      ∀ q : ℚ, 0 < q → q ∉ wallsAll Wsl E → ∀ d : ℕ+,
         contactTerm (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f) q d = 0 := by
-  obtain ⟨Wsl, E, hW, hE, hEP⟩ :=
+  obtain ⟨Wsl, E, hWsl, hE, hEP⟩ :=
     wallData_exists (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f)
-  refine ⟨wallsAll Wsl E, ⟨?_, ?_, ?_⟩, ?_⟩
-  · intro w hw
-    rcases Finset.mem_union.mp hw with hwsl | hwex
-    · exact hW.1 w hwsl
-    · obtain ⟨e, he, rfl⟩ := Finset.mem_image.mp hwex
-      exact (hE e he).1
-  · exact constantOffWalls_mono Finset.subset_union_left hW.2.1
-  · exact constantOffWalls_mono Finset.subset_union_left hW.2.2
-  · intro q hq hqW d
-    have hqEx : q ∉ wallsEx E := fun h => hqW (Finset.mem_union_right _ h)
-    exact corollary_7_7_c (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f)
-      hE hEP (polyMapC_value_pos F g hg) q hq hqEx d
+  refine ⟨Wsl, E, hWsl, hE, hEP, isSliceWallSet_wallsAll _ _ _ hWsl hE, ?_⟩
+  intro q hq hqW d
+  have hqEx : q ∉ wallsEx E := fun h => hqW (Finset.mem_union_right _ h)
+  exact corollary_7_7_c (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f)
+    hE hEP (polyMapC_value_pos F g hg) q hq hqEx d
 
-/-- **Main Theorem (d).** For a set `W` as in (c): if `q = N/M` is larger than every element of `W`,
-then all corrections vanish, and (1.1) reads `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`.
-(That this is the local Thom–Sebastiani formula of Fichou–Yin, Theorem 5.37, for `ℓ = 2`, is shown in
-Section 10.) -/
+/-- **Main Theorem (d).** For data `W_sl`, `E` and `W = W_sl ∪ W_ex` of (5.6) as in (c): if
+`q = N/M` is larger than every element of `W`, then all corrections vanish, and (1.1) reads
+`𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`. (That this is the local Thom–Sebastiani
+formula of Fichou–Yin, Theorem 5.37, for `ℓ = 2`, is shown in Section 10.) -/
 theorem main_theorem_d {k : ℕ} (F : Fin k → MvPolynomial (Fin n) ℂ) (g f : MvPolynomial (Fin n) ℂ)
     (hg : MvPolynomial.constantCoeff g = 0) :
-    ∃ W : Finset ℚ,
+    ∃ (Wsl : Finset ℚ) (E : Finset (ℚ × ℂ)),
       IsSliceWallSet (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
-        (mapCToS0 (polyMapC (tubeC F) f)) W ∧
-      (∀ q : ℚ, 0 < q → q ∉ W → ∀ d : ℕ+,
+        (mapCToS0 (polyMapC (tubeC F) f)) Wsl ∧
+      (∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0) ∧
+      AdmitsUniformExactPresentation (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f)
+        (omegaOffEDef E) ∧
+      IsSliceWallSet (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
+        (mapCToS0 (polyMapC (tubeC F) f)) (wallsAll Wsl E) ∧
+      (∀ q : ℚ, 0 < q → q ∉ wallsAll Wsl E → ∀ d : ℕ+,
         contactTerm (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f) q d = 0) ∧
-      ∀ N M : ℕ+, (∀ w ∈ W, w < (N : ℚ) / M) →
+      ∀ N M : ℕ+, (∀ w ∈ wallsAll Wsl E, w < (N : ℚ) / M) →
         (∑ᶠ (w : ℚ) (_ : (N : ℚ) / M < w),
               Rm N (jumpG (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
                 (mapCToS0 (polyMapC (tubeC F) f)) w) = 0 ∧
@@ -255,8 +280,8 @@ theorem main_theorem_d {k : ℕ} (F : Fin k → MvPolynomial (Fin n) ℂ) (g f :
               milnorOpC (tubeC F) (powMap (polyMapC (tubeC F) f) M) -
             psiConv WeightSeq.oneOne le_rfl
               (angularInputB (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f) N M) := by
-  obtain ⟨W, hW, hK⟩ := main_theorem_c F g f hg
-  refine ⟨W, hW, hK, fun N M hgt => ?_⟩
+  obtain ⟨Wsl, E, hWsl, hE, hEP, hW, hK⟩ := main_theorem_c F g f hg
+  refine ⟨Wsl, E, hWsl, hE, hEP, hW, hK, fun N M hgt => ?_⟩
   have hq0 : (0 : ℚ) < (N : ℚ) / M := div_pos (Nat.cast_pos.mpr N.pos) (Nat.cast_pos.mpr M.pos)
   have hG : (∑ᶠ (w : ℚ) (_ : (N : ℚ) / M < w),
         Rm N (jumpG (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
@@ -265,7 +290,7 @@ theorem main_theorem_d {k : ℕ} (F : Fin k → MvPolynomial (Fin n) ℂ) (g f :
     · exact Finset.sum_empty
     · intro w hne
       refine ⟨fun hlt => ?_, fun h => (Finset.notMem_empty w h).elim⟩
-      have hwW : w ∉ W := fun hmem => lt_irrefl w ((hgt w hmem).trans hlt)
+      have hwW : w ∉ wallsAll Wsl E := fun hmem => lt_irrefl w ((hgt w hmem).trans hlt)
       exact (hne (by
         rw [jumpG_eq_zero_of_not_mem (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
           (mapCToS0 (polyMapC (tubeC F) f)) hW (hq0.trans hlt) hwW, map_zero])).elim
@@ -276,11 +301,11 @@ theorem main_theorem_d {k : ℕ} (F : Fin k → MvPolynomial (Fin n) ℂ) (g f :
     · exact Finset.sum_empty
     · intro w hne
       refine ⟨fun hle => ?_, fun h => (Finset.notMem_empty w h).elim⟩
-      have hwW : w ∉ W := fun hmem => not_le_of_gt (hgt w hmem) hle
+      have hwW : w ∉ wallsAll Wsl E := fun hmem => not_le_of_gt (hgt w hmem) hle
       exact (hne (by
         rw [jumpF_eq_zero_of_not_mem (setCToS0 (tubeC F)) (mapCToS0 (polyMapC (tubeC F) g))
           (mapCToS0 (polyMapC (tubeC F) f)) hW (lt_of_lt_of_le hq0 hle) hwW, map_zero])).elim
-  have hqW : (N : ℚ) / M ∉ W := fun hmem => lt_irrefl _ (hgt _ hmem)
+  have hqW : (N : ℚ) / M ∉ wallsAll Wsl E := fun hmem => lt_irrefl _ (hgt _ hmem)
   let d : ℕ+ := ⟨Nat.gcd N M, Nat.gcd_pos_of_pos_left _ N.pos⟩
   have hK0 : contactTerm (tubeC F) (polyMapC (tubeC F) g) (polyMapC (tubeC F) f) ((N : ℚ) / M)
       (Nat.gcd N M) = 0 := hK ((N : ℚ) / M) hq0 hqW d
