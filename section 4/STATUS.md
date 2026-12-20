@@ -37,3 +37,8 @@ and status are in `TARGETS.md`.
 
 Every row of `TARGETS.md` is proved; `lake build` and the axiom audit pass (620 declarations of the
 formalization, 19 December 2026). No warning comes from the Section 4 files.
+
+20 December 2026: notes and docstrings follow the corrected wording of the paper. Lemmas 4.4–4.7
+hold for every `A ⊆ VF^n` definable over `𝕊₀`; the points of Lemma 4.5 (b) are rational; the integer
+`n` of Lemma 4.2 belongs to (b); the paper's proof of Lemma 4.6 glues by germs, as the Lean proof
+does. No statement changed.

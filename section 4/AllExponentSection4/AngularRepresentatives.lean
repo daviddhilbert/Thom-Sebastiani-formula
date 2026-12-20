@@ -8,7 +8,7 @@ import IntegrationSection6.GammaTuplePromotion
 
 /-! # Section 4.4, proof of Lemma 4.6: stable representatives and descent of RV sets
 
-The key mathematical step of the proof of Lemma 4.6 (`paper/all-exponent.tex`, lines 859–911):
+The key mathematical step of the proof of Lemma 4.6 (the descent step of the paper's proof):
 over each label `r` in a paper label space (`1^♯` or `(kβ)^♯ × β^♯`), choose a VF representative
 `a` and a `Br r`-definable locus containing `a` on which `rv(f(b))` is constant for every complex
 polynomial `f`, and deduce that every RV-predicate definable over `Vr r a = 𝕊₀ ∪ {r} ∪ {a}` is

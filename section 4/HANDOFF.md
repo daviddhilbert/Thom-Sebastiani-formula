@@ -32,9 +32,10 @@
   any `X : RVObjectOver S_base d` with a definable bijection `X.domain ≃ V`.
 * `Scalar`: `lemma_4_4` (`Vol({rv(H) = λ rv(t)}) = 𝒮_H([A])` for `A`, `H` over `𝕊₀`).
 * `ValueFubini`: `valueRestrict A φ I hI` (`A ∩ {v(φ) ∈ I}`), `polyFibre`, `polyOver`,
-  `polyFibreChi`, `PiecewiseConstantChi` (constancy on the cells cut out by finitely many rational
-  points), `lemma_4_5_ab`, `lemma_4_5_c`. The walls of Section 5 are the rational points of
-  `PiecewiseConstantChi`.
+  `polyFibreChi`, `PiecewiseConstantChi` (a finite set `W ⊆ ℚ`, `pts`, such that the numbers
+  `χ_b(D_{ν,s})` are constant on each open interval between consecutive points of
+  `{−∞} ∪ W ∪ {∞}`, as in Lemma 4.5 (b)), `lemma_4_5_ab`, `lemma_4_5_c`. The walls of Section 5 are
+  the points of this set `W`.
 * `Presentation`: `LeadingTermMap A Λ` (`h`, `mem`; `ρ`), `leadingTermMap_case_i_iff`,
   `leadingTermMap_case_ii`, `labelledLift`, `Presentation` (`N`, `deg`, `obj`, `p_finite`, `part`,
   `part_subset`, `disjoint`, `cover`, `bij`, `label`), `Presentation.cls`, `presentation_exists`,
@@ -58,7 +59,9 @@
 
 * Lemma 4.6 holds for every label space with `PaperLabels` (subsets of `1^♯`, and of every
   `(kβ)^♯ × β^♯`, also when it is not `labelSpace ϑ`): `lemma_4_6_of_paperLabels`.
-* Lemmas 4.4, 4.5 and 4.7 hold for every `A ⊆ VF^n` definable over `𝕊₀`, not only for `A ⊆ 𝒳`.
+* Lemmas 4.4–4.7 are stated for every `A ⊆ VF^n` definable over `𝕊₀`, as the paper says at the
+  start of Section 4.
+* Lemma 4.2: only (b) takes the integer `n` with `nω ∈ ℤ^κ`, as in the paper (`lemma_4_2_b`).
 * `chiOf` and `intChi` are `0` on sets that are not definable over a small base; for rational
   polyhedral sets and their fibers over parameters they are the Euler characteristics (Lemma 4.1).
 * The Section 4 modules import the Section 2 and Section 3 roots.

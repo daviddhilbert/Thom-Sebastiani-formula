@@ -9,15 +9,15 @@ For `A ⊆ VF^n`, `H : A → VF` and `φ : A → VF^×` definable over `𝕊₀`
 * (a) for every rational polyhedral set `I ⊆ Γ`,
   `𝒮_H([A ∩ {v(φ) ∈ I}]) = ∑_ν χ_b{(s', s) : s ∈ I, s' ∈ D_{ν,s}} E_ν
      = ∫_I ∑_ν χ_b(D_{ν,s}) E_ν dχ_b(s)`;
-* (b) there is a finite partition of `Γ` into points and open intervals on which all the numbers
-  `χ_b(D_{ν,s})` are constant;
+* (b) there is a finite set `W ⊆ ℚ` such that all the numbers `χ_b(D_{ν,s})` are constant on each
+  open interval of `Γ` between consecutive points of `{−∞} ∪ W ∪ {∞}`;
 * (c) with other classes and families, the same holds for `Vol(A ∩ {v(φ) ∈ I})`.
 
 A family `(D_{ν,s})_s` is given by its total space `𝒟_ν ⊆ Γ^{k_ν} × Γ` (the last coordinate is `s`),
 a rational polyhedral set; `D_{ν,s}` is its fiber (`polyFibre`), and `χ_b(D_{ν,s})` is computed over
 `𝕊` with `s` adjoined. The `K^μ̂ Var_ℂ`-valued integral `∫_I ∑_ν χ_b(D_{ν,s}) E_ν dχ_b(s)` is
-`∑_ν (∫_I χ_b(D_{ν,s}) dχ_b(s)) E_ν`. In (b) the partition is the one cut out by finitely many
-rational points. Since (a) and (b) refer to the same classes and families, they are one statement,
+`∑_ν (∫_I χ_b(D_{ν,s}) dχ_b(s)) E_ν`. In (b) the set `W` is `pts` in `PiecewiseConstantChi`.
+Since (a) and (b) refer to the same classes and families, they are one statement,
 `lemma_4_5_ab`; (c) is `lemma_4_5_c`. -/
 
 set_option autoImplicit false
@@ -198,8 +198,9 @@ def polyFibreChi {k : ℕ} (𝒟 : Set (Fin (k + 1) → GammaU)) (I : Set (Fin 1
   fun s => if s ∈ I then chiOf (GammaBaseExtension.withGamma S_base (Set.range s)) (polyFibre 𝒟 (s 0))
     else 0
 
-/-- The numbers `χ_b(D_{ν,s})` are constant on the cells of the partition of `Γ` cut out by
-finitely many rational points (the points themselves and the open intervals between them). -/
+/-- There is a finite set `W ⊆ ℚ` (`pts`) such that the numbers `χ_b(D_{ν,s})` are constant on each
+open interval of `Γ` between consecutive points of `{−∞} ∪ W ∪ {∞}` (and, trivially, at each point
+of `W`). -/
 def PiecewiseConstantChi {N : ℕ} (k : Fin N → ℕ) (𝒟 : ∀ ν, Set (Fin (k ν + 1) → GammaU)) : Prop :=
   ∃ pts : Finset ℚ, ∀ ν, ∀ s s' : GammaU,
     (∀ q ∈ pts, (s < ratVal q ↔ s' < ratVal q) ∧ (s = ratVal q ↔ s' = ratVal q)) →
@@ -1452,8 +1453,8 @@ and, for each `ν`, a definable family `(D_{ν,s})_{s ∈ Γ}` of rational polyh
 * (a) for every rational polyhedral set `I ⊆ Γ`,
   `𝒮_H([A ∩ {v(φ) ∈ I}]) = ∑_ν χ_b{(s', s) : s ∈ I, s' ∈ D_{ν,s}} E_ν`
   and `𝒮_H([A ∩ {v(φ) ∈ I}]) = ∫_I ∑_ν χ_b(D_{ν,s}) E_ν dχ_b(s)`;
-* (b) there is a finite partition of `Γ` into points and open intervals on which all the numbers
-  `χ_b(D_{ν,s})` are constant. -/
+* (b) there is a finite set `W ⊆ ℚ` such that all the numbers `χ_b(D_{ν,s})` are constant on each
+  open interval of `Γ` between consecutive points of `{−∞} ∪ W ∪ {∞}`. -/
 theorem lemma_4_5_ab {n : ℕ} (A : GammaGroundDefSet ambient.hc S0_base (rawMixedSpace (M := 𝕌) n 0))
     (H : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc S0_base (rawVFSpace (M := 𝕌) 1)))
     (φ : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc S0_base (rawVFSpace (M := 𝕌) 1)))

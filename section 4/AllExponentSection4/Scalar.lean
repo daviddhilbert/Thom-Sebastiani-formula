@@ -9,8 +9,8 @@ import FubiniTheorems.Fubini.NativeRVGroundTransfer
 /-! # Section 4.2: scalar invariance (Lemma 4.4)
 
 For `A ⊆ VF^n` and `H : A → VF` definable over `𝕊₀ = ℂ ∪ ℚ` and `λ ∈ ℂ^×`,
-`Vol({x ∈ A : rv(H(x)) = λ rv(t)}) = 𝒮_H([A])` (`lemma_4_4`). The paper states it for `A ⊆ 𝒳`; the
-statement here holds for every `A ⊆ VF^n`. -/
+`Vol({x ∈ A : rv(H(x)) = λ rv(t)}) = 𝒮_H([A])` (`lemma_4_4`). As the paper says at the start of
+Section 4, this holds for every `A ⊆ VF^n` definable over `𝕊₀`. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

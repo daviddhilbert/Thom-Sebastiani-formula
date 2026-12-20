@@ -38,17 +38,21 @@ All declarations are in the namespace `AllExponent.Section4`.
    object of `RV[*]`" is any object `X` of `RV[d]` whose underlying set is in definable bijection
    with `V`; this is more general than the paper, since `𝔼_b` only depends on the underlying set.
 3. **Kummer coordinates.** Lemma 4.2 (b) is written through the Kummer frame `finiteFrame n` of the
-   Puiseux field, exactly as (2.3) (`eq_2_3`); Corollary 4.3 is stated for every diagonal
+   Puiseux field, exactly as (2.3) (`eq_2_3`). As in the paper, only (b) takes the integer `n` with
+   `nω ∈ ℤ^κ`: `lemma_4_2_b` holds for every such `n`. Corollary 4.3 is stated for every diagonal
    constructible object with the weights and domain of `X_{h,e}`, and `corollary_4_3_exists` says
    that such an object exists.
-4. **The sets `A`.** Lemmas 4.4, 4.5 and 4.7 are stated for every `A ⊆ VF^n` definable over `𝕊₀`,
-   not only for `A ⊆ 𝒳`. `PreparedPiece.Z` is definable over `ℂ`; it is then constructible over `ℂ`
-   by Section 3 (`lemma_3_3_constructible`).
+4. **The sets `A`.** Lemmas 4.4–4.7, with `𝒮_H([A])` and `∫^ac[A, ρ]` defined by the same
+   formulas, are stated for every `A ⊆ VF^n` definable over `𝕊₀`, as the paper says at the start of
+   Section 4. `PreparedPiece.Z` is definable over `ℂ`; it is then constructible over `ℂ` by
+   Section 3 (`lemma_3_3_constructible`).
 5. **Lemma 4.5.** (a) and (b) refer to the same classes `E_ν` and families `D_{ν,s}`, so they form one
    declaration, `lemma_4_5_ab`. A family `(D_{ν,s})_s` is given by its total space `𝒟_ν`, a rational
-   polyhedral set. In (b) the partition of `Γ` is the one cut out by finitely many *rational* points
-   (the paper does not say rational; Section 5 uses that the walls are rational). The
-   `K^μ̂ Var_ℂ`-valued integral `∫_I ∑_ν χ_b(D_{ν,s}) E_ν dχ_b(s)` is `∑_ν (∫_I χ_b(D_{ν,s}) dχ_b(s)) E_ν`.
+   polyhedral set. In (b) the finite set `W ⊆ ℚ` is `pts` in `PiecewiseConstantChi`: the numbers
+   `χ_b(D_{ν,s})` are constant on each open interval of `Γ` between consecutive points of
+   `{−∞} ∪ W ∪ {∞}` (constancy at the points of `W` is trivial). Section 5 uses that the walls are
+   rational. The `K^μ̂ Var_ℂ`-valued integral `∫_I ∑_ν χ_b(D_{ν,s}) E_ν dχ_b(s)` is
+   `∑_ν (∫_I χ_b(D_{ν,s}) dχ_b(s)) E_ν`.
 6. **Leading-term maps and presentations.** A leading-term map with labels in `Λ` is `ρ = rv ∘ h` with
    `h` definable over `𝕊₀` and values of `ρ` in `Λ`. Case (i) is `Λ = 1^♯` (equivalent to `v(h) = 1`,
    `leadingTermMap_case_i_iff`); case (ii) is `Λ = ϑ₁^♯ × (1/λ)^♯` for a weight sequence `ϑ`
