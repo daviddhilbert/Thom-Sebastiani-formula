@@ -45,6 +45,17 @@ maps `g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpa
   corrections and the reduced formula `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`.
 * `Remark`: `ratIoo a b` (`(a, b) ⊆ Γ`, rational polyhedral), `contactSlice A g f q c m α`
   (`𝒞_{q,c;m}(α)`), `remark_8_2_presentation`, `remark_8_2_walls`, `remark_8_2`.
+* `RemarkSlice` (imports Section 7's `ContactPieces` and `SliceCancellation`): `contactSliceCell P m α`
+  (`{t ∈ D : m α_P(t) + e_P(t) = 1, m α_P(t) = α}` for a `ConePiece 2`),
+  `contactSlice_eq_contactSliceClass` (no hypotheses), `remark_8_2_integrand_eq_zero` (the
+  hypotheses of Theorem 7.6, `m : ℕ+`, rational `α ∈ (0, 1)`).
+* `RemarkCells`: `contactSliceCell_piecewiseConstant` (for every piece and `m`, finitely many rational
+  points off whose cells `α ↦ χ_b(contactSliceCell P m α)` is constant).
+* `RemarkPresentation` (imports Section 7's `ContactPresentation`): `ContactSliceFormula` (the slice
+  analogue of `ContactFormula`, same quantification over the Kummer data `e`, `a₀`, `X`),
+  `ContactPresentation.contactSliceFormula` (every presentation), `remark_8_2_slice_presentation`
+  (one presentation with `ContactFormula` and `ContactSliceFormula`).
+* The three modules above are proved and not yet imported by the section root.
 
 ## Private lemmas that may be reused
 
@@ -57,3 +68,9 @@ Removing `private` from these changes no statement.
 * `Remark.lean`, for `stepIntegral` over `(0, 1)`: the cells of a set of walls
   (`exists_mem_posCell`, `posCell_disjoint`, `posCell_definable`) and `sum_chiOf_ratIoo_cells`
   (`∑_C χ_b((0, 1) ∩ C) = −1`).
+* `RemarkSlice.lean`: `rs_milnorOp_eq_of_carrier_eq` (`milnorOp` depends only on the carrier and
+  the values of the function).
+* `RemarkCells.lean`: piecewise constancy of `χ_b` of the fibers of a family definable over `𝕊`,
+  and the passage from the base `𝕊 ∪ {s}` to `𝕊` at rational `s`.
+* `RemarkPresentation.lean`: the target `{y : y_0^m y_1 = rv(t), v(y_0) = α/m}` over `𝕊`, and the
+  slice version of the computation of Proposition 7.5 (a) on each piece.

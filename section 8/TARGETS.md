@@ -7,7 +7,9 @@ Status words: **proved** (compiles without `sorry`, axioms only `propext`, `Clas
 `Quot.sound`); **stated** (statement in Lean, proof open); **open** (not started).
 
 Every row is proved (19 December 2026; the Main Theorem (c), (d) restated on 20 December 2026 to
-provide the data of (5.6)).
+provide the data of (5.6); Remark 8.2 with the classes `E_ν(m)` of Proposition 7.5 and the vanishing
+of its integrand added on 20 December 2026). The modules `RemarkSlice`, `RemarkCells` and
+`RemarkPresentation` are proved but not yet imported by the section root.
 
 All declarations are in the namespace `AllExponent.Section8`.
 
@@ -22,7 +24,11 @@ All declarations are in the namespace `AllExponent.Section8`.
 | Theorem 8.1 | `theorem_8_1` | `MainFormula` | proved |
 | The tube `𝒳` of `X = V(F) ⊆ 𝔸^n` over `ℂ`, polynomial functions on it, `v(h) > 0` on `𝒳` if `h(0) = 0`, the Milnor fibers of polynomials | `tubeC`, `polyMapC`, `polyMapC_graph_definable`, `polyMapC_value_pos`, `powMap_polyMapC`, `milnorSumPow_polyMapC`, `milnorOpC_tubeC`, `milnorSumPow_tubeC` | `Tube` | proved |
 | Main Theorem (introduction) (a), equation (1.1), (b), (c), (d); the set `W = W_sl ∪ W_ex` of (5.6) is a set of walls | `main_theorem_a`, `main_theorem_b`, `main_theorem_c`, `main_theorem_d`, `isSliceWallSet_wallsAll` | `Tube` | proved |
-| Remark 8.2: `𝒞_{q,c;m}(α)`, the uniform presentation, the step function, the formula for `K_q(d)` | `ratIoo`, `isRationalPolyhedralSet_ratIoo`, `contactSlice`, `remark_8_2_presentation`, `remark_8_2_walls`, `remark_8_2` | `Remark` | proved |
+| Remark 8.2: `𝒞_{q,c;m}(α)`, a uniform presentation (Lemma 4.5), the step function, the formula for `K_q(d)` | `ratIoo`, `isRationalPolyhedralSet_ratIoo`, `contactSlice`, `remark_8_2_presentation`, `remark_8_2_walls`, `remark_8_2` | `Remark` | proved |
+| Remark 8.2: `𝒞_{q,c;m}(α)` is Section 7's `C_{q,c;m}(α)`; the sets `{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1, m α_ν(t) = α}` | `contactSlice_eq_contactSliceClass`, `contactSliceCell` | `RemarkSlice` | proved |
+| Remark 8.2: the integrand `𝒞_{q,c;m}(α) − D_q(c)` vanishes when the exact fibers are uniformly presented on `Ω_{q,c}` (the hypotheses of Theorem 7.6) | `remark_8_2_integrand_eq_zero` | `RemarkSlice` | proved |
+| Remark 8.2: a presentation as in Proposition 7.5, retaining `α`, expresses `𝒞_{q,c;m}(α)` by the fixed classes `E_ν(m)` | `ContactSliceFormula`, `ContactPresentation.contactSliceFormula`, `remark_8_2_slice_presentation` | `RemarkPresentation` | proved |
+| Remark 8.2: the coefficients are constructible functions of `α` | `contactSliceCell_piecewiseConstant` | `RemarkCells` | proved |
 
 ## Notes
 
@@ -65,14 +71,29 @@ All declarations are in the namespace `AllExponent.Section8`.
    `milnorOp_affine_eq_milnorClass`).
 5. **Remark 8.2.** `contactSlice A g f q c m α` is the paper's `𝒞_{q,c;m}(α)` (the slice
    `m v(g) = α` of the contact set, written `v(g^m) = α`); it is Section 5's slice function `A_g` for
-   the contact set, `g^m (U − c)` and `g^m`. "A presentation ... uniform over `(0, 1)`" is
-   `remark_8_2_presentation` (Lemma 4.5: fixed classes `E_ν` and coefficients `χ_b` of the fibers of
-   rational polyhedral sets, constant on the cells cut out by finitely many rational points; the
-   classes are not required to be the `E_ν(m)` of Proposition 7.5). The integral
+   the contact set, `g^m (U − c)` and `g^m`; `contactSlice_eq_contactSliceClass` identifies it with
+   Section 7's `contactSliceClass`. "A presentation as in Proposition 7.5, retaining the value `α`,
+   is uniform over `(0, 1)`" is `ContactPresentation.contactSliceFormula`: every presentation of
+   Proposition 7.5 (`ContactPresentation`, pieces `Z_ν × D_ν^♯` with `G_ν`, `H_ν` representing
+   `rv(g)`, `rv(U − c)`) gives, for every `m ∈ ℤ⁺` and every rational `α`,
+   `𝒞_{q,c;m}(α) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1, m α_ν(t) = α} E_ν(m)`, with the classes
+   `E_ν(m)` of Corollary 4.3 for `G_ν^m H_ν`, exactly as in Section 7's `ContactFormula`
+   (`ContactSliceFormula`); `remark_8_2_slice_presentation` provides one presentation with both
+   formulas. The coefficients are constructible functions of `α`, constant on the cells cut out by
+   finitely many rational points, for every piece (`contactSliceCell_piecewiseConstant`). The formula
+   is stated for every rational `α`, not only `α ∈ (0, 1)`. The weaker `remark_8_2_presentation`
+   (Lemma 4.5: some fixed classes and coefficients `χ_b` of fibers of rational polyhedral sets)
+   remains. The integral
    `∫_{(0,1)} … dχ_b(α)` of the step function `α ↦ 𝒞_{q,c;N}(α) − D_q(c)` is Section 5's
    `stepIntegral W _ (ratIoo 0 1)`, for any finite `W ⊆ ℚ⁺` off which the integrands are constant
    (`remark_8_2_walls`: such `W` exist). The formula is stated for every slope `q > 0` and `d ∈ ℤ⁺`,
-   with `N = d |q.num|`. The last two sentences of the remark are explanations, not statements.
+   with `N = d |q.num|`. "The proof of Theorem 7.6 shows that it vanishes whenever the exact fibers
+   are uniformly presented on the relevant leading polydiscs" is `remark_8_2_integrand_eq_zero`:
+   under the hypotheses of Theorem 7.6 (`c ≠ 0`, a uniform exact presentation of `(g, f)` on
+   `Ω_{q,c}`, `v(g) > 0`), `𝒞_{q,c;m}(α) − D_q(c) = 0` for every `m ∈ ℤ⁺` and every rational
+   `α ∈ (0, 1)` (from Section 7's `contactSlice_integrand_eq_zero`). The remark's sentence on
+   Fichou–Yin's large exponents and its last sentence (bounded Euler integration can annihilate a
+   nonzero constructible function) are commentary, not statements.
 6. **Review.** The statements were reviewed for faithfulness to the paper (19 December 2026): all
    faithful and true; one optional strengthening applied (`remark_8_2_presentation` states the
    piecewise constancy of the coefficients). On 20 December 2026 the Main Theorem (c), (d) were
