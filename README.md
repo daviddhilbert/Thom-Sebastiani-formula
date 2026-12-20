@@ -156,7 +156,25 @@ In (d) the corrections vanish and the formula reduces to
 `𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`; that this is the formula of Fichou–Yin,
 Theorem 5.37, for `ℓ = 2` is the subject of Section 10.
 
-The results of Sections 9–11 are not formalized yet.
+Section 9 (Several powers) is formalized in full;
+[`section 9/TARGETS.md`](section%209/TARGETS.md) lists its statements with their Lean names. It
+contains:
+
+- Proposition 9.1 (a) and (b), the formula for `g^N + P(f)`, for every nonzero complex polynomial
+  `P` without constant term, with `M` its lowest degree and `c_2` the coefficient of `Y^M`; (b) gives
+  `C_{q,P}(c; N) + D_q(c) = 0` off the exceptional pairs for the `c` with `c_2 c^d = −1`, which are
+  the `c` that enter `K_{q,P}`;
+- the arrangement of Fichou and Yin: the weight sequences `ϑ^{(i)}`, the slices `S_i` and their
+  angular classes `B_i`, with `B_2 = B_{N,M}`;
+- Lemma 9.2, `Ψ_{ϑ^{(i)}}(B_i) = A_i`, with no hypothesis on the exact fibers, and Lemma 9.3,
+  `A_i = L_i` under uniform exact presentations;
+- Theorem 9.4 (a) and (b), for exponents `M = m_2 < … < m_ℓ` and any `N`.
+
+These results are stated for any set `A` and functions `g`, `f` definable over `ℂ`. Proposition 9.1
+(a) and Theorem 9.4 (a) take `v(g) > 0` and `v(f) > 0` on `A`, and the parts (b) take `v(g) > 0`;
+both hold on the tube.
+
+The results of Sections 10 and 11 are not formalized yet.
 
 Build and audit:
 
