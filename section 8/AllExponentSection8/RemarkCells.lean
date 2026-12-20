@@ -4,9 +4,10 @@ import AllExponentSection8.RemarkSlice
 
 For a piece `Z × D^♯` of Proposition 7.5 and `m ∈ ℤ⁺`, the coefficient
 `α ↦ χ_b{t ∈ D : m α_P(t) + e_P(t) = 1, m α_P(t) = α}` of `E_P(m)` in the presentation of
-`𝒞_{q,c;m}(α)` (`RemarkPresentation`) is a constructible function of `α`: it is constant on the cells
-of the partition of `ℚ` cut out by finitely many rational points (the points themselves and the open
-intervals between them) (`contactSliceCell_piecewiseConstant`). -/
+`𝒞_{q,c;m}(α)` (`remark_8_2_presentation`, `RemarkPresentation`) is a constructible function of
+`α`: it is constant on the cells of the partition of `ℚ` cut out by finitely many rational points
+(the points themselves and the open intervals between them) (`contactSliceCell_piecewiseConstant`).
+-/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

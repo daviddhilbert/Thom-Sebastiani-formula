@@ -10,10 +10,11 @@ For a slope `q = p/r`, `c ∈ ℂ`, `m ∈ ℤ⁺` and rational `α`, put
 `v(g^m) = α`). It is Section 5's slice function `A_g` for the triple (contact set, `g^m (U − c)`,
 `g^m`).
 
-* `remark_8_2_presentation`: a presentation retaining the value `α` expresses `𝒞_{q,c;m}(α)` as a
-  combination of fixed classes `E_ν` with coefficients `α ↦ χ_b(𝒟_ν ∩ {last coordinate = α})`,
-  which are constructible functions of `α`, constant on the cells cut out by finitely many rational
-  points (Lemma 4.5).
+* `remark_8_2_presentation_cells`: by Lemma 4.5, `𝒞_{q,c;m}(α)` is a combination of some fixed
+  classes `E_ν` with coefficients `α ↦ χ_b(𝒟_ν ∩ {last coordinate = α})`, which are constructible
+  functions of `α`, constant on the cells cut out by finitely many rational points. The paper's
+  statement, with a presentation as in Proposition 7.5 and its classes `E_ν(m)`, is
+  `remark_8_2_presentation` (`RemarkPresentation`).
 * `remark_8_2_walls`: for `m = dp`, the functions `α ↦ 𝒞_{q,c;dp}(α)`, `c^d = −1`, are step
   functions, constant off one finite set of walls `W ⊆ ℚ⁺`, so their integrals over the rational
   polyhedral set `(0, 1)` are defined (Section 5's `stepIntegral`).
@@ -24,8 +25,11 @@ For a slope `q = p/r`, `c ∈ ℂ`, `m ∈ ℤ⁺` and rational `α`, put
   slice function), and `C_q(c; N)` is that integral because `0 < N v(g) < 1` on the Milnor fiber of
   `g^N (U − c)` on the contact set when `v(g) > 0`.
 
-The remaining sentences of the remark (the integrand vanishes for large exponents, and the vanishing
-of `K_q(d)` does not imply that the integrand vanishes) are explanations, not statements. -/
+The sentence "the proof of Theorem 7.6 shows that it vanishes whenever the exact fibers are uniformly
+presented on the relevant leading polydiscs" is `remark_8_2_integrand_eq_zero` (`RemarkSlice`). The
+remaining sentences of the remark (the vanishing of the integrand for large exponents shown by
+Fichou and Yin, and that bounded Euler integration can annihilate a nonzero constructible function,
+so that `K_q(d) = 0` does not imply that the integrand vanishes) are commentary, not statements. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -80,12 +84,13 @@ def contactSlice (q : ℚ) (c : ℂ) (m : ℕ) (α : ℚ) : KMuHatVar :=
     (mapCToS0 ((contactMap A g f q c m).restrict (contactSet_subset A g f q c)))
     (mapCToS0 ((powMap g m).restrict (contactSet_subset A g f q c))) α
 
-/-- **Remark 8.2 (the uniform presentation).** A presentation retaining the value `α` expresses
-`𝒞_{q,c;m}(α)` as a combination of fixed classes `E_ν ∈ K^μ̂ Var_ℂ` whose coefficients
+/-- **Remark 8.2, a uniform presentation by Lemma 4.5.** A presentation retaining the value `α`
+expresses `𝒞_{q,c;m}(α)` as a combination of fixed classes `E_ν ∈ K^μ̂ Var_ℂ` whose coefficients
 `α ↦ χ_b(𝒟_ν ∩ {last coordinate = α})` are constructible functions of `α`, for rational polyhedral
 sets `𝒟_ν` independent of `α`; the coefficients are constant on the cells cut out by finitely many
-rational points (`PiecewiseConstantChi`). -/
-theorem remark_8_2_presentation (q : ℚ) (c : ℂ) (m : ℕ) :
+rational points (`PiecewiseConstantChi`). The paper's statement, with a presentation as in
+Proposition 7.5 and its classes `E_ν(m)`, is `remark_8_2_presentation`. -/
+theorem remark_8_2_presentation_cells (q : ℚ) (c : ℂ) (m : ℕ) :
     ∃ (N : ℕ) (E : Fin N → KMuHatVar) (k : Fin N → ℕ) (𝒟 : ∀ ν, Set (Fin (k ν + 1) → GammaU)),
       (∀ ν, IsRationalPolyhedralSet (𝒟 ν)) ∧ PiecewiseConstantChi k 𝒟 ∧
       ∀ α : ℚ, contactSlice A g f q c m α = ∑ ν, chiOf S_base (polyOver (𝒟 ν) (ratPoint α)) • E ν := by

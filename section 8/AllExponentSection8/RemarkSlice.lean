@@ -18,7 +18,8 @@ as Section 5's slice function `A_g` for the triple (contact set, `g^m (U − c)`
 * `contactSliceCell P m α`: for a piece `Z × D^♯` of Proposition 7.5 (`ConePiece 2`, with value
   functions `α_P(t) = a_0 · t` of `G` and `e_P(t) = a_1 · t` of `H`), the set
   `{t ∈ D : m α_P(t) + e_P(t) = 1, m α_P(t) = α}`, whose bounded Euler characteristic is the
-  coefficient of `E_P(m)` in the presentation of `𝒞_{q,c;m}(α)` (`RemarkPresentation`). -/
+  coefficient of `E_P(m)` in the presentation of `𝒞_{q,c;m}(α)` (`remark_8_2_presentation`,
+  `RemarkPresentation`). -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false

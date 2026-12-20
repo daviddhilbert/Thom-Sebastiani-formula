@@ -1,4 +1,4 @@
-import AllExponentSection8.RemarkSlice
+import AllExponentSection8.RemarkCells
 import AllExponentSection7.ContactPresentation
 
 /-! # Section 8: Remark 8.2, the presentation of `𝒞_{q,c;m}(α)` by the classes `E_ν(m)`
@@ -14,11 +14,11 @@ constructible functions of `α`."
   (Proposition 7.5 (a)).
 * `ContactPresentation.contactSliceFormula`: every presentation of Proposition 7.5
   (`ContactPresentation`) satisfies it.
-* `remark_8_2_slice_presentation`: there is a presentation satisfying both Proposition 7.5 (a)
-  (`ContactFormula`) and `ContactSliceFormula`, with the same pieces and classes.
-
-That the coefficients are constructible functions of `α` is `contactSliceCell_piecewiseConstant`
-(`RemarkCells`), for every piece. -/
+* **Remark 8.2, the presentation** (`remark_8_2_presentation`): there is a presentation of
+  Proposition 7.5 satisfying both Proposition 7.5 (a) (`ContactFormula`) and `ContactSliceFormula`,
+  with the same pieces and classes, whose coefficients `α ↦ χ_b{…}` are constructible functions of
+  `α`: for each `m`, constant on the cells cut out by finitely many rational points (from
+  `contactSliceCell_piecewiseConstant`, `RemarkCells`, which holds for every piece). -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -510,20 +510,30 @@ theorem ContactPresentation.contactSliceFormula {q : ℚ} {c : ℂ}
     ContactSliceFormula A g f q c PR.piece :=
   contactSliceFormula_of_cone A g f PR.piece (ContactPresentation.isConePresentation A g f PR)
 
-/-- **Remark 8.2 (the presentation retaining `α`).** There is a presentation as in Proposition 7.5
-(pieces `Z_ν × D_ν^♯` with functions `G_ν`, `H_ν` representing `rv(g)`, `rv(U − c)`, independent of
-`m` and `α`) such that, with the same classes `E_ν(m)`, for every `m ∈ ℤ⁺`:
+/-- **Remark 8.2 (the presentation retaining `α`).** A presentation as in Proposition 7.5, retaining
+the value `α`, is uniform: there is a presentation (pieces `Z_ν × D_ν^♯` with functions `G_ν`, `H_ν`
+representing `rv(g)`, `rv(U − c)`, independent of `m` and `α`) such that, with the same classes
+`E_ν(m)`:
 
-* (a) `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)` (Proposition 7.5 (a));
+* (a) `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)` for every `m ∈ ℤ⁺`
+  (Proposition 7.5 (a));
 * (b) `𝒞_{q,c;m}(α) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1, m α_ν(t) = α} E_ν(m)` for every
-  rational `α`.
-
-The coefficients in (b) are constructible functions of `α` (`contactSliceCell_piecewiseConstant`). -/
-theorem remark_8_2_slice_presentation (q : ℚ) (c : ℂ) :
+  `m ∈ ℤ⁺` and every rational `α`;
+* (c) the coefficients in (b) are constructible functions of `α`: for each `m`, there are finitely
+  many rational points such that `α ↦ χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1, m α_ν(t) = α}` is
+  constant, for every `ν`, on each cell of the partition of `ℚ` that they cut out. -/
+theorem remark_8_2_presentation (q : ℚ) (c : ℂ) :
     ∃ PR : ContactPresentation A g f q c,
-      ContactFormula A g f q c PR.piece ∧ ContactSliceFormula A g f q c PR.piece := by
+      ContactFormula A g f q c PR.piece ∧ ContactSliceFormula A g f q c PR.piece ∧
+      ∀ m : ℕ, ∃ pts : Finset ℚ, ∀ ν, ∀ α α' : ℚ,
+        (∀ w ∈ pts, (α < w ↔ α' < w) ∧ (α = w ↔ α' = w)) →
+          chiOf S_base (contactSliceCell (PR.piece ν) m α) =
+            chiOf S_base (contactSliceCell (PR.piece ν) m α') := by
   obtain ⟨PR⟩ := contactPresentation_nonempty A g f q c
-  exact ⟨PR, ContactPresentation.contactFormula A g f PR,
-    ContactPresentation.contactSliceFormula A g f PR⟩
+  refine ⟨PR, ContactPresentation.contactFormula A g f PR,
+    ContactPresentation.contactSliceFormula A g f PR, fun m => ?_⟩
+  choose pts hpts using fun ν => contactSliceCell_piecewiseConstant (PR.piece ν) m
+  refine ⟨Finset.univ.biUnion pts, fun ν α α' h => hpts ν α α' fun w hw => h w ?_⟩
+  exact Finset.mem_biUnion.mpr ⟨ν, Finset.mem_univ _, hw⟩
 
 end AllExponent.Section8

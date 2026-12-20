@@ -4,6 +4,9 @@ import AllExponentSection8.CancelRegion
 import AllExponentSection8.MainFormula
 import AllExponentSection8.Tube
 import AllExponentSection8.Remark
+import AllExponentSection8.RemarkSlice
+import AllExponentSection8.RemarkCells
+import AllExponentSection8.RemarkPresentation
 
 /-! # Section 8 of the paper: The formula for all exponents
 
