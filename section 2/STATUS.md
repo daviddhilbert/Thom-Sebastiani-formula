@@ -24,8 +24,7 @@ names and status are in `TARGETS.md`.
   underlying sets correspond by any label-preserving definable bijection, of any degrees.
 * `LeadingBall.lean` (Section 2.2): done. A prescribed leading ball has volume one: for every
   `u ∈ RV^×` with `{u}` definable, `𝔼_b([{u}]₁) = 1`, `∫ [u^♯] = [{u}]₁` and `Vol(u^♯) = 1`; more
-  generally `𝔼_b([U]) = 1` for every object of `RV[k]` whose underlying set is a point. Checked as a
-  single module (20 December 2026); not yet imported by the root.
+  generally `𝔼_b([U]) = 1` for every object of `RV[k]` whose underlying set is a point.
 
 Every row of `TARGETS.md` is proved; `lake build` and the axiom audit pass (257 declarations of the
 formalization, 18 December 2026).
