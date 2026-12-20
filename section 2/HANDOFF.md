@@ -25,6 +25,9 @@
   `ThetaEquiv`, `Vol`, `VolObj`, `vfSetObject`.
 * `Integration`: (2.1)–(2.4) (`eq_2_1`, `eq_2_3`, `eq_2_4`), `MonomialDecompositionData`, the
   `χ_b` values and polyhedra, `chi_b_definable_bijection`, `Eb_depends_only_on_domain`.
+* `LeadingBall`: `leadingBallObject B u hu` is the leading ball `u^♯ ⊆ VF` of a point `u` with
+  `{u}` definable over `B`, `singletonObject` is `{u}` in `RV[1]`; `hkIntegral_leadingBall`
+  (`∫ [u^♯] = [{u}]₁`), `Eb_point_eq_one`, `Eb_singleton`, `Vol_leadingBall` (`Vol(u^♯) = 1`).
 * `MilnorOperator`: `milnorOp D h` is the paper's `𝒮_h([D])`, for a definable `D ⊆ VF^n` over
   `ℂ((t))` and a definable `h : D → VF` (`GammaGroundMap D (univ (rawVFSpace 1))`); `polyMapOn D f`
   turns a complex polynomial into such an `h`; `zeroLocus D h` is `Z_h`.
