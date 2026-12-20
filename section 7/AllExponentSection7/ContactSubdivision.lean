@@ -13,7 +13,11 @@ given, with pieces `Z_ν × D_ν^♯` and functions `G_ν`, `H_ν`.
   simplicial cones `D'_{ν,i} ⊆ D_ν` (`IsSimplicialCone`), with the same `Z_ν`, `G_ν`, `H_ν`, such
   that for every `m ∈ ℤ⁺` the formula of Proposition 7.5 (a) holds with the subdivided pieces
   (`ContactFormulaSub`), and every nonzero coefficient `χ_b{t ∈ D'_{ν,i} : m α_ν(t) + e_ν(t) = 1}`
-  is `(−1)^{dim D'_{ν,i} − 1}`. -/
+  is `(−1)^{dim D'_{ν,i} − 1}`.
+* **Proposition 7.5** in the paper's form: `proposition_7_5_a` (there is a presentation, with
+  `α_ν`, `e_ν` positive on `D_ν` and the formula of (a) for every `m`) and `proposition_7_5_b`
+  (there is a presentation with the formula of (a), and a simplicial subdivision of its pieces as
+  above). -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -1065,9 +1069,9 @@ subdivision independent of `m`: each value set `D_ν` is the disjoint union of f
 relatively open rational simplicial cones `D'_{ν,i} ⊆ D_ν` of dimensions `r_{ν,i}`, such that, with
 the same `Z_ν`, `G_ν`, `H_ν`,
 
-* (a) for every `m ∈ ℤ⁺`, the formula of Proposition 7.5 (a) holds with the subdivided pieces:
+* (i) for every `m ∈ ℤ⁺`, the formula of Proposition 7.5 (a) holds with the subdivided pieces:
   `C_q(c; m) = ∑_ν ∑_i χ_b{t ∈ D'_{ν,i} : m α_ν(t) + e_ν(t) = 1} E_ν(m)`;
-* (b) every nonzero coefficient in it is equal to `(−1)^{r_{ν,i} − 1}`. -/
+* (ii) every nonzero coefficient in it is equal to `(−1)^{r_{ν,i} − 1}`. -/
 theorem ContactPresentation.simplicial_subdivision {q : ℚ} {c : ℂ}
     (PR : ContactPresentation A g f q c)
     (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)) :
@@ -1126,5 +1130,63 @@ theorem ContactPresentation.simplicial_subdivision {q : ℚ} {c : ℂ}
       ((m : ℤ) • (PR.piece ν).a 0 + (PR.piece ν).a 1)
       (fun t ht => subMonomialPositive t m _ _
         (hpos ν t (hsub ν i ht)).1 (hpos ν t (hsub ν i ht)).2)
+
+/-- **Proposition 7.5 (a).** Let `q = p/r ∈ ℚ⁺` and `c ∈ ℂ^×`, and let `v(g) > 0` on `A` (as on the
+tube). There are finitely many pieces `Z_ν × D_ν^♯` as in Lemma 3.3, with functions `G_ν` and `H_ν`
+representing `rv(g)` and `rv(U − c)` on `{g ≠ 0, 0 < v(U − c) < ∞}`, all independent of `m` (a
+`ContactPresentation`: definable bijections of Lemmas 3.2 and 3.3 under which the labels become
+`G_ν = z^{α_{ν,0}} u^{a_{ν,0}}` and `H_ν = z^{α_{ν,1}} u^{a_{ν,1}}`), such that
+
+* the value functions `α_ν(t) = a_{ν,0} · t` and `e_ν(t) = a_{ν,1} · t` are positive on `D_ν`;
+* for every `m ∈ ℤ⁺`, `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)`, where `E_ν(m)`
+  is the class given by Corollary 4.3 for the function `G_ν^m H_ν` (`ContactFormula`). -/
+theorem proposition_7_5_a (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
+    (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)) :
+    ∃ PR : ContactPresentation A g f q c,
+      (∀ ν, ∀ t ∈ (PR.piece ν).D,
+        1 < monomial t ((PR.piece ν).a 0) ∧ 1 < monomial t ((PR.piece ν).a 1)) ∧
+      ContactFormula A g f q c PR.piece := by
+  have _ := hq
+  have _ := hc
+  obtain ⟨PR⟩ := contactPresentation_nonempty A g f q c
+  exact ⟨PR, ContactPresentation.value_pos A g f PR hg, ContactPresentation.contactFormula A g f PR⟩
+
+/-- **Proposition 7.5 (b).** Let `q = p/r ∈ ℚ⁺` and `c ∈ ℂ^×`, and let `v(g) > 0` on `A` (as on the
+tube). There are pieces `Z_ν × D_ν^♯` as in Lemma 3.3, with functions `G_ν`, `H_ν` representing
+`rv(g)` and `rv(U − c)` (a `ContactPresentation`), satisfying the formula of Proposition 7.5 (a) for
+every `m ∈ ℤ⁺` (`ContactFormula`), together with a simplicial subdivision independent of `m`:
+each `D_ν` is the disjoint union of finitely many relatively open rational simplicial cones
+`D'_{ν,i} ⊆ D_ν` of dimensions `r_{ν,i}`, such that, with the same `Z_ν`, `G_ν`, `H_ν`,
+
+* (i) for every `m ∈ ℤ⁺`, the formula of Proposition 7.5 (a) holds with the subdivided pieces
+  (`ContactFormulaSub`);
+* (ii) every nonzero coefficient `χ_b{t ∈ D'_{ν,i} : m α_ν(t) + e_ν(t) = 1}` in it is equal to
+  `(−1)^{r_{ν,i} − 1}`.
+
+The subdivision exists for every presentation (`ContactPresentation.simplicial_subdivision`). -/
+theorem proposition_7_5_b (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
+    (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)) :
+    ∃ PR : ContactPresentation A g f q c,
+      ContactFormula A g f q c PR.piece ∧
+      ∃ (L : Fin PR.K → ℕ) (D' : ∀ ν, Fin (L ν) → Set (Fin (PR.piece ν).k → GammaU))
+        (r : ∀ ν, Fin (L ν) → ℕ),
+        (∀ ν i, IsSimplicialCone (D' ν i) (r ν i)) ∧
+        (∀ ν i, D' ν i ⊆ (PR.piece ν).D) ∧
+        (∀ ν i i', i ≠ i' → Disjoint (D' ν i) (D' ν i')) ∧
+        (∀ ν, (PR.piece ν).D = ⋃ i, D' ν i) ∧
+        ContactFormulaSub A g f q c PR.piece D' ∧
+        ∀ (m : ℕ+) ν i,
+          chiOf S_base
+              {t ∈ D' ν i | monomial t ((m : ℤ) • (PR.piece ν).a 0 + (PR.piece ν).a 1) =
+                ratVal 1} ≠ 0 →
+          chiOf S_base
+              {t ∈ D' ν i | monomial t ((m : ℤ) • (PR.piece ν).a 0 + (PR.piece ν).a 1) =
+                ratVal 1} =
+            (-1 : ℤ) ^ (r ν i - 1) := by
+  have _ := hq
+  have _ := hc
+  obtain ⟨PR⟩ := contactPresentation_nonempty A g f q c
+  exact ⟨PR, ContactPresentation.contactFormula A g f PR,
+    ContactPresentation.simplicial_subdivision A g f PR hg⟩
 
 end AllExponent.Section7

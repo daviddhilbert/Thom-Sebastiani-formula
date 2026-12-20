@@ -12,7 +12,8 @@ For `A ⊆ VF^n` and `g, f : A → VF` definable over `ℂ`, a slope `q = p/r �
   replaced by the value `m v(g) = α`: the slice of the contact set is in definable bijection,
   through the `RV`-data, with `{gf ≠ 0, rv(U) = c, p v(g) = pα/m}`, whose volume is
   `χ_b({pα/m}) D_q(c) = D_q(c)` by Lemma 7.3 (a).
-* `contactSlice_integrand_eq_zero`: the integrand `C_{q,c;m}(α) − D_q(c)` of Remark 8.2 vanishes. -/
+* `contactSlice_integrand_eq_zero`: the integrand `C_{q,c;m}(α) − D_q(c)` of Remark 8.2 vanishes.
+* `theorem_7_6_slice`: the same statement as `contactSliceClass_eq_dq`, under the paper-facing name. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -1160,5 +1161,15 @@ theorem contactSlice_integrand_eq_zero (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c 
     (hα₁ : α < 1) :
     contactSliceClass A g f q c m α - dq A g f q c = 0 :=
   sub_eq_zero.mpr (contactSliceClass_eq_dq A g f q hq c hc hP hg m α hα₀ hα₁)
+
+/-- **Theorem 7.6 on the slices `m v(g) = α`** (the form used in Remark 8.2). Under the hypotheses
+of Theorem 7.6, `C_{q,c;m}(α) = D_q(c)` for every `m ∈ ℤ⁺` and every rational `α ∈ (0, 1)`, where
+`C_{q,c;m}(α) = 𝒮_{g^m (U − c)}([v(U − c) > 0, m v(g) = α])` (`contactSliceClass`). -/
+theorem theorem_7_6_slice (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
+    (hP : AdmitsUniformExactPresentation A g f (omegaSetDef q c))
+    (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)) (m : ℕ+) (α : ℚ) (hα₀ : 0 < α)
+    (hα₁ : α < 1) :
+    contactSliceClass A g f q c m α = dq A g f q c :=
+  contactSliceClass_eq_dq A g f q hq c hc hP hg m α hα₀ hα₁
 
 end AllExponent.Section7

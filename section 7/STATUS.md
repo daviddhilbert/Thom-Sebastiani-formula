@@ -13,7 +13,12 @@
   * `ContactSubdivision`: (b), as a simplicial subdivision of the pieces of a presentation;
   * `SliceCancellation`: `C_{q,c;m}(α) = D_q(c)` for rational `α ∈ (0, 1)`.
 
-  Each module builds on its own with no warning. They are not yet imported by the section root.
-  The axiom audit of Sections 1–7 with the three modules passes (895 declarations; 855 before).
-  The statements are not reviewed yet. The earlier, weaker `proposition_7_5_a` and
-  `proposition_7_5_b` are unchanged.
+  Each module builds on its own with no warning. The axiom audit of Sections 1–7 with the three
+  modules passes (895 declarations; 855 before). The statements are not reviewed yet.
+* 20 December 2026, later: the three modules are imported by the section root. The paper's names
+  go to the paper-strength statements: `proposition_7_5_a` and `proposition_7_5_b`, new in
+  `ContactSubdivision`. The earlier, weaker forms are renamed `proposition_7_5_a_volume` and
+  `proposition_7_5_b_volume`. The slice form of Theorem 7.6 is also named `theorem_7_6_slice`.
+  Docstrings are updated (`I ⊆ Γ_{>0}` in Lemma 7.3 (a)). `lake build AllExponentSection7` passes
+  with no warning from Section 7 files; the axiom audit of Sections 1–7 through the section root
+  passes (912 declarations).

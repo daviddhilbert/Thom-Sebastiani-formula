@@ -18,10 +18,14 @@ open rational cone, and two functions `G_ν(z, u) = z^{α_{ν,0}} u^{a_{ν,0}}`,
   `G_ν^m H_ν = z^{m α_{ν,0} + α_{ν,1}} u^{m a_{ν,0} + a_{ν,1}}`: if `m a_{ν,0} + a_{ν,1} = e a₀`
   with `a₀` primitive, `E_ν(m) = [X_{h,e}] [𝔾_m]^{k_ν − 1}` with `h(z) = z^{m α_{ν,0} + α_{ν,1}}`
   and `X_{h,e} = {(z, c) ∈ Z_ν(ℂ) × ℂ^× : h(z) c^e = 1}` (`contactKummerDomain`).
-* **Proposition 7.5 (a)** (`proposition_7_5_a`): there are such pieces, independent of `m`, with
-  `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)` for every `m ∈ ℤ⁺`
-  (`ContactFormula`).
-* **Proposition 7.5 (b)** is in `ContactSimplicial`.
+* `proposition_7_5_a_volume`: a weaker form of Proposition 7.5 (a). There are such pieces,
+  independent of `m`, with `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)` for every
+  `m ∈ ℤ⁺` (`ContactFormula`), where the pieces only carry the volume identities of
+  `IsConePresentation`.
+
+Proposition 7.5 at the paper's strength, with the pieces given by the definable bijections of
+Lemmas 3.2 and 3.3 (`ContactPresentation`), is `proposition_7_5_a` and `proposition_7_5_b` in
+`ContactSubdivision`.
 
 The paper's proof uses `v(g) > 0` on the tube (the coefficients `A_j ≥ 0` of `α_ν`); here it is the
 hypothesis `hg`. -/
@@ -487,14 +491,17 @@ private theorem mem_contactTarget (m : ℕ+) (y : Fin 2 → RV0U) :
     · funext i
       fin_cases i <;> rfl
 
-/-- **Proposition 7.5 (a).** Let `q = p/r ∈ ℚ⁺` and `c ∈ ℂ^×`, and let `v(g) > 0` on `A` (as on the
-tube). There are finitely many pieces `Z_ν × D_ν^♯` as in Lemma 3.3, with functions
+/-- **Proposition 7.5 (a), volume form.** A weaker form of Proposition 7.5 (a), in which the pieces
+only carry the volume identities of `IsConePresentation`; the paper's form, with the definable
+bijections of Lemmas 3.2 and 3.3, is `proposition_7_5_a` (`ContactSubdivision`). Let
+`q = p/r ∈ ℚ⁺` and `c ∈ ℂ^×`, and let `v(g) > 0` on `A` (as on the tube). There are finitely many
+pieces `Z_ν × D_ν^♯` as in Lemma 3.3, with functions
 `G_ν = z^{α_{ν,0}} u^{a_{ν,0}}` and `H_ν = z^{α_{ν,1}} u^{a_{ν,1}}` representing `rv(g)` and
 `rv(U − c)` on `{g ≠ 0, 0 < v(U − c) < ∞}`, all independent of `m`, whose value functions
 `α_ν(t) = a_{ν,0} · t` and `e_ν(t) = a_{ν,1} · t` are positive on `D_ν`, such that for every
 `m ∈ ℤ⁺`, `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)`, where `E_ν(m)` is the class
 given by Corollary 4.3 for the function `G_ν^m H_ν`. -/
-theorem proposition_7_5_a (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
+theorem proposition_7_5_a_volume (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
     (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)) :
     ∃ (K : ℕ) (P : Fin K → ConePiece 2),
       IsConePresentation (contactDomain A g f q c) (contactLabels A g f q c) P ∧

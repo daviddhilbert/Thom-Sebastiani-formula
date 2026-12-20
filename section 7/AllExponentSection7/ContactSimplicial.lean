@@ -1,12 +1,16 @@
 import AllExponentSection7.ContactPieces
 import HilbertMathlib.Foundation.Polyhedra.Triangulation
 
-/-! # Section 7: simplicial subdivision (Proposition 7.5 (b))
+/-! # Section 7: simplicial cones (a weaker form of Proposition 7.5 (b))
 
-In the situation of Proposition 7.5 (`ContactPieces`): after a simplicial subdivision independent of
-`m`, every nonzero coefficient in the formula of Proposition 7.5 (a) is `(−1)^{dim D_ν − 1}`
-(`proposition_7_5_b`). A relatively open rational simplicial cone of dimension `r`
-(`IsSimplicialCone`) is the open cone over `r` linearly independent integral vectors. -/
+In the situation of Proposition 7.5 (`ContactPieces`), a weaker form of Proposition 7.5 (b)
+(`proposition_7_5_b_volume`): there are pieces as in `proposition_7_5_a_volume` with simplicial
+cones on which every nonzero coefficient in the formula of Proposition 7.5 (a) is
+`(−1)^{dim D_ν − 1}`. Proposition 7.5 (b) at the paper's strength, a subdivision of the pieces of
+(a), is `proposition_7_5_b` in `ContactSubdivision`.
+
+A relatively open rational simplicial cone of dimension `r` (`IsSimplicialCone`) is the open cone
+over `r` linearly independent integral vectors. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -1186,11 +1190,12 @@ private theorem simplicial_coefficient {k r : ℕ} {D : Set (Fin k → GammaU)}
 
 end
 
-/-- **Proposition 7.5 (b).** In the situation of Proposition 7.5, after a simplicial subdivision
-independent of `m`, every nonzero coefficient in (a) is equal to `(−1)^{dim D_ν − 1}`: there are
-pieces as in (a) whose cones `D_ν` are simplicial of dimension `r_ν`, and
+/-- **Proposition 7.5 (b), volume form.** A weaker form of Proposition 7.5 (b): it gives some
+pieces as in `proposition_7_5_a_volume` with simplicial cones, not a subdivision of the pieces of
+(a); the paper's form is `proposition_7_5_b` (`ContactSubdivision`). There are pieces as in
+`proposition_7_5_a_volume` whose cones `D_ν` are simplicial of dimension `r_ν`, and
 `χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} ∈ {0, (−1)^{r_ν − 1}}` for every `m ∈ ℤ⁺`. -/
-theorem proposition_7_5_b (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
+theorem proposition_7_5_b_volume (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
     (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)) :
     ∃ (K : ℕ) (P : Fin K → ConePiece 2) (r : Fin K → ℕ),
       IsConePresentation (contactDomain A g f q c) (contactLabels A g f q c) P ∧
@@ -1201,7 +1206,7 @@ theorem proposition_7_5_b (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0)
         chiOf S_base {t ∈ (P ν).D | monomial t ((m : ℤ) • (P ν).a 0 + (P ν).a 1) = ratVal 1} ≠ 0 →
         chiOf S_base {t ∈ (P ν).D | monomial t ((m : ℤ) • (P ν).a 0 + (P ν).a 1) = ratVal 1} =
           (-1 : ℤ) ^ (r ν - 1) := by
-  obtain ⟨K, P, hP, hpos, hformula⟩ := proposition_7_5_a A g f q hq c hc hg
+  obtain ⟨K, P, hP, hpos, hformula⟩ := proposition_7_5_a_volume A g f q hq c hc hg
   choose N C r hC hsimp hdis hcov using fun i => coneSubdivision (P i).D_cone
   let J := Σ i : Fin K, Fin (N i)
   let b : Fin (Fintype.card J) ≃ J := (Fintype.equivFin J).symm

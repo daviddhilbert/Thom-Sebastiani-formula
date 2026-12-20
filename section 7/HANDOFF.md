@@ -44,25 +44,26 @@ rational `q` with `p = q.num.natAbs`, `r = q.den`; for `N M : ℕ+`, `q = N/M` a
 * `ContactPieces`: the domain `contactDomain`, the labels `contactLabels`, pieces `ConePiece`,
   `IsConePresentation`, `ContactFormula`. `ContactPresentation`: `ContactPresentation A g f q c`
   (pieces as in Lemma 3.3 with the bijections of Lemmas 3.2 and 3.3), `contactPresentation_nonempty`,
-  and Proposition 7.5 (a) for every presentation. `ContactSubdivision`: Proposition 7.5 (b) as a
-  simplicial subdivision of the pieces of a presentation. Proposition 7.5 is not used by the main
-  theorem; it underlies Remark 8.2. `ContactSimplicial` holds `IsSimplicialCone`; the earlier
-  `proposition_7_5_a`, `proposition_7_5_b` there and in `ContactPieces` are weaker forms.
+  and Proposition 7.5 (a) for every presentation (`ContactPresentation.contactFormula`).
+  `ContactSubdivision`: Proposition 7.5 (b) as a simplicial subdivision of the pieces of a
+  presentation (`ContactPresentation.simplicial_subdivision`), and the paper's statements
+  `proposition_7_5_a`, `proposition_7_5_b`. Proposition 7.5 is not used by the main theorem; it
+  underlies Remark 8.2. `ContactSimplicial` holds `IsSimplicialCone`; `proposition_7_5_a_volume`
+  (`ContactPieces`) and `proposition_7_5_b_volume` (`ContactSimplicial`) are weaker forms.
 * `Cancellation`: `theorem_7_6` (`C_q(c; m) = −D_q(c)` under a uniform exact presentation on
   `Ω_{q,c}`), `corollary_7_7_a`, `corollary_7_7_b`, `corollary_7_7_c` (for any `E` of
   Proposition 5.3). These take `hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)` (`v(g) > 0`,
   true on the tube).
 * `SliceCancellation`: `contactSliceClass A g f q c m α = C_{q,c;m}(α)` (over `𝕊₀`) and
-  `contactSliceClass_eq_dq`, `contactSlice_integrand_eq_zero` (`C_{q,c;m}(α) = D_q(c)` for rational
-  `α ∈ (0, 1)` under the hypotheses of `theorem_7_6`; Remark 8.2).
+  `contactSliceClass_eq_dq` (also named `theorem_7_6_slice`), `contactSlice_integrand_eq_zero`
+  (`C_{q,c;m}(α) = D_q(c)` for rational `α ∈ (0, 1)` under the hypotheses of `theorem_7_6`;
+  Remark 8.2).
 
 ## Notes
 
 * Upstream modules imported by Section 7 beyond the earlier sections: `«section 2».DefinableVFInverse`,
   `«section 2».Henselianity` (diamond-integral), `Section7.GeneralizedHensel`
   (special-transformations), `HilbertMathlib.Foundation.Polyhedra.Triangulation`; all are prebuilt.
-* The modules `ContactPresentation`, `ContactSubdivision` and `SliceCancellation` are not yet
-  imported by the section root; each builds with `lake build AllExponentSection7.<Module>`.
 * The private lemmas of `Cancellation.lean` and `SliceCancellation.lean` (presentations built from a
   uniform exact presentation, the Hensel step) may be made public for later use: removing `private`
   changes no statement.

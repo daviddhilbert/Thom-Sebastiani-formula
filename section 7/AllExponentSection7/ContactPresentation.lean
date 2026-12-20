@@ -16,14 +16,16 @@ leading-term map `(rv(g), rv(U − c))` (`contactLabels`), then Lemma 3.3 to the
 * `contactPresentation_nonempty`: such a presentation exists.
 * `ContactPresentation.isConePresentation`: every such presentation computes the motivic volumes
   of the subsets `{x : (rv(g(x)), rv(U(x) − c)) ∈ T}` as in `IsConePresentation`.
-* **Proposition 7.5 (a)** (`ContactPresentation.contactFormula`, `contactPresentation_formula`):
-  for every such presentation and every `m ∈ ℤ⁺`,
+* Proposition 7.5 (a) for every presentation (`ContactPresentation.contactFormula`; the
+  existential form is `contactPresentation_formula`): for every such presentation and every
+  `m ∈ ℤ⁺`,
   `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)` (`ContactFormula`), where
   `α_ν(t) = a_{ν,0} · t`, `e_ν(t) = a_{ν,1} · t` are the value functions of `G_ν`, `H_ν` and
   `E_ν(m)` is the class of Corollary 4.3 for `G_ν^m H_ν`. The pieces and the functions do not
   depend on `m`.
 
-Proposition 7.5 (b) for these presentations is in `ContactSubdivision`. -/
+Proposition 7.5 (b) for these presentations, and the statements `proposition_7_5_a`,
+`proposition_7_5_b` of Proposition 7.5 in the paper's form, are in `ContactSubdivision`. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -1146,7 +1148,8 @@ theorem ContactPresentation.contactFormula {q : ℚ} {c : ℂ}
     ContactFormula A g f q c PR.piece :=
   contactFormula_of_cone A g f PR.piece (ContactPresentation.isConePresentation A g f PR)
 
-/-- **Proposition 7.5 (a).** Let `q = p/r ∈ ℚ⁺` and `c ∈ ℂ^×`. There are finitely many pieces
+/-- **Proposition 7.5 (a), existential form** (see also `proposition_7_5_a`, which adds the
+positivity of the value functions). Let `q = p/r ∈ ℚ⁺` and `c ∈ ℂ^×`. There are finitely many pieces
 `Z_ν × D_ν^♯` as in Lemma 3.3, with functions `G_ν` and `H_ν` representing `rv(g)` and `rv(U − c)`
 on `{g ≠ 0, 0 < v(U − c) < ∞}` (a `ContactPresentation`), all independent of `m`, such that for
 every `m ∈ ℤ⁺`, `C_q(c; m) = ∑_ν χ_b{t ∈ D_ν : m α_ν(t) + e_ν(t) = 1} E_ν(m)`, where `α_ν`, `e_ν`

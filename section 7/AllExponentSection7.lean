@@ -5,6 +5,9 @@ import AllExponentSection7.Radial
 import AllExponentSection7.ContactPieces
 import AllExponentSection7.ContactSimplicial
 import AllExponentSection7.Cancellation
+import AllExponentSection7.ContactPresentation
+import AllExponentSection7.ContactSubdivision
+import AllExponentSection7.SliceCancellation
 
 /-! # Section 7 of the paper: The region of equal order
 

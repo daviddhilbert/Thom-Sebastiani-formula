@@ -8,7 +8,7 @@ For `A ⊆ VF^n` and `g, f : A → VF` definable over `ℂ`, a slope `q = p/r �
 * **Lemma 7.3 (a)** (`lemma_7_3_a`): there are finitely many constructible sets `Z_ν` over `ℂ`
   (diagonal constructible objects with the trivial action), integers `k_ν ≥ 0` and relatively open
   rational cones `D_ν ⊆ Γ^{k_ν}` with positive linear functions `ℓ_ν` such that, for every rational
-  polyhedral set `I ⊆ ℚ⁺`,
+  polyhedral set `I ⊆ Γ_{>0}`,
   `Vol({x : gf ≠ 0, rv(U(x)) = c, p v(g(x)) ∈ I}) = χ_b(I) D_q(c)`, where
   `D_q(c) = ∑_ν χ_b{t ∈ D_ν : ℓ_ν(t) = 1} [Z_ν(ℂ)] [𝔾_m]^{k_ν}`; in particular
   `Vol(Y^γ_q(c)) = D_q(c)` for every `γ ∈ ℚ⁺` (`lemma_7_3_a_gamma`), and `D_q(c)` lies in the image
@@ -16,7 +16,7 @@ For `A ⊆ VF^n` and `g, f : A → VF` definable over `ℂ`, a slope `q = p/r �
 * **Lemma 7.3 (b)** (`lemma_7_3_b`): `Ψ̈(B_{N,M}) = ∑_{c^d = −1} D_q(c)` for `q = N/M`,
   `d = gcd(N, M)`.
 
-`I ⊆ ℚ⁺` is read as `I ⊆ Γ_{>0}` (`∀ s ∈ I, 1 < s 0`), as in Section 5. A linear function on
+`I ⊆ Γ_{>0}` is the hypothesis `∀ s ∈ I, 1 < s 0`. A linear function on
 `Γ^k` is an integral vector `ℓ`, with value `monomial t ℓ = ℓ · t` (written multiplicatively). -/
 
 set_option autoImplicit false
@@ -1071,7 +1071,7 @@ constructible sets `Z_ν` over `ℂ` (the domains of diagonal constructible obje
 trivial action: all weights `0`), integers `k_ν ≥ 0` and relatively open rational polyhedral cones
 `D_ν ⊆ Γ^{k_ν}` with linear functions `ℓ_ν` positive on `D_ν`, such that
 
-* for every rational polyhedral set `I ⊆ ℚ⁺`,
+* for every rational polyhedral set `I ⊆ Γ_{>0}`,
   `Vol({x ∈ A : g(x) f(x) ≠ 0, rv(U(x)) = c, p v(g(x)) ∈ I}) = χ_b(I) D_q(c)`;
 * `D_q(c) = ∑_ν χ_b{t ∈ D_ν : ℓ_ν(t) = 1} [Z_ν(ℂ)] [𝔾_m]^{k_ν}`, with the trivial actions. -/
 theorem lemma_7_3_a (q : ℚ) (hq : 0 < q) (c : ℂ) (hc : c ≠ 0) :

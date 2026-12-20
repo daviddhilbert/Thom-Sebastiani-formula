@@ -6,8 +6,7 @@ Status words: **proved** (compiles without `sorry`, axioms only `propext`, `Clas
 `Quot.sound`); **stated** (statement in Lean, proof open); **open** (not started).
 
 Every row is proved (19 December 2026; the rows of the modules `ContactPresentation`,
-`ContactSubdivision` and `SliceCancellation` on 20 December 2026). Those three modules are not yet
-imported by the section root.
+`ContactSubdivision` and `SliceCancellation` on 20 December 2026).
 
 All declarations are in the namespace `AllExponent.Section7`.
 
@@ -24,12 +23,13 @@ All declarations are in the namespace `AllExponent.Section7`.
 | Cone charts (Lemma 3.2 and Lemma 3.3 over `ℂ`, as in Section 6) | `ConeChart`, `coneCharts_volume`, `coneCharts_volume_realized` | `ConeCharts` | proved |
 | Proposition 7.5: pieces, the domain and the labels, the classes `E_ν(m)`, the formula | `ConePiece`, `IsConePresentation`, `contactDomain`, `contactLabelsA`, `contactLabels`, `contactKummerDomain`, `ContactFormula` | `ContactPieces` | proved |
 | Proposition 7.5: presentations by pieces as in Lemma 3.3 | `ContactPresentation`, `contactPresentation_nonempty`, `ContactPresentation.isConePresentation` | `ContactPresentation` | proved |
-| Proposition 7.5 (a) | `ContactPresentation.contactFormula`, `contactPresentation_formula` | `ContactPresentation` | proved |
-| Proposition 7.5 (b) | `IsSimplicialCone` (`ContactSimplicial`), `ContactFormulaSub`, `ContactPresentation.value_pos`, `ContactPresentation.simplicial_subdivision` | `ContactSubdivision` | proved |
-| Weaker forms of Proposition 7.5 (see note 5) | `proposition_7_5_a`, `proposition_7_5_b` | `ContactPieces`, `ContactSimplicial` | proved |
+| Proposition 7.5 (a) for every presentation | `ContactPresentation.contactFormula`, `contactPresentation_formula` | `ContactPresentation` | proved |
+| Proposition 7.5 (b) for every presentation | `IsSimplicialCone` (`ContactSimplicial`), `ContactFormulaSub`, `ContactPresentation.value_pos`, `ContactPresentation.simplicial_subdivision` | `ContactSubdivision` | proved |
+| Proposition 7.5 (a), (b) | `proposition_7_5_a`, `proposition_7_5_b` | `ContactSubdivision` | proved |
+| Weaker forms of Proposition 7.5 (see note 5) | `proposition_7_5_a_volume`, `proposition_7_5_b_volume` | `ContactPieces`, `ContactSimplicial` | proved |
 | Theorem 7.6 (cancellation) | `theorem_7_6` | `Cancellation` | proved |
 | Corollary 7.7 (support of the contact terms), (a), (b), (c) | `corollary_7_7_a`, `corollary_7_7_b`, `corollary_7_7_c` | `Cancellation` | proved |
-| Theorem 7.6 on the slices `m v(g) = α` (the claim of Remark 8.2 that the integrand `C_{q,c;m}(α) − D_q(c)` vanishes) | `contactSliceSet`, `contactSliceSet_definable`, `contactSliceSet_subset`, `contactSliceClass`, `contactSliceClass_eq_dq`, `contactSlice_integrand_eq_zero` | `SliceCancellation` | proved |
+| Theorem 7.6 on the slices `m v(g) = α` (the claim of Remark 8.2 that the integrand `C_{q,c;m}(α) − D_q(c)` vanishes) | `contactSliceSet`, `contactSliceSet_definable`, `contactSliceSet_subset`, `contactSliceClass`, `contactSliceClass_eq_dq`, `theorem_7_6_slice`, `contactSlice_integrand_eq_zero` | `SliceCancellation` | proved |
 
 ## Notes
 
@@ -65,8 +65,11 @@ All declarations are in the namespace `AllExponent.Section7`.
      `(G_ν, H_ν) = (z^{α_{ν,0}} u^{a_{ν,0}}, z^{α_{ν,1}} u^{a_{ν,1}})`.
 
    Such presentations exist (`contactPresentation_nonempty`), and both parts are proved for every
-   presentation. (a) is `ContactPresentation.contactFormula`; `contactPresentation_formula` is the
-   paper's existential form. `E_ν(m)` is the class of Corollary 4.3,
+   presentation. The paper's statement is `proposition_7_5_a` (a presentation, with `α_ν`, `e_ν`
+   positive on `D_ν` and the formula for every `m`) and `proposition_7_5_b` (a presentation with
+   the formula, and a simplicial subdivision of its pieces as below). (a) for every presentation is
+   `ContactPresentation.contactFormula` (`contactPresentation_formula` is its existential form,
+   without the positivity). `E_ν(m)` is the class of Corollary 4.3,
    `[X_{h,e}] [𝔾_m]^{k_ν − 1}`, written as in `corollary_4_3`: the formula holds for every
    admissible choice of `e`, `a₀` and `X_{h,e}`. (b) is `ContactPresentation.simplicial_subdivision`:
    * each `D_ν` of the presentation is the disjoint union of finitely many simplicial cones
@@ -77,9 +80,9 @@ All declarations are in the namespace `AllExponent.Section7`.
    * every nonzero coefficient `χ_b{t ∈ D'_{ν,i} : m α_ν(t) + e_ν(t) = 1}` is
      `(−1)^{dim D'_{ν,i} − 1}`.
 
-   (b) uses `hg`, through the positivity of `α_ν` and `e_ν` on `D_ν`
-   (`ContactPresentation.value_pos`). The earlier `proposition_7_5_a` and `proposition_7_5_b`
-   (`ContactPieces`, `ContactSimplicial`) are weaker: their pieces carry only the volume identities
+   (b) and the positivity use `hg`, through `ContactPresentation.value_pos`. The earlier
+   `proposition_7_5_a_volume` and `proposition_7_5_b_volume` (`ContactPieces`, `ContactSimplicial`)
+   are weaker: their pieces carry only the volume identities
    of `IsConePresentation`, not the bijections, and (b) there gives some pieces with simplicial
    cones, not a subdivision of the pieces of (a).
 6. **`E(g, f)` and `W_ex`.** Corollary 7.7 (a), (c) hold for every finite set `E` with the property
@@ -116,5 +119,6 @@ All declarations are in the namespace `AllExponent.Section7`.
     `contactSliceClass`, defined over `𝕊₀`, since `α` is a rational value. The proof is that of
     Theorem 7.6, with `0 < m v(g) < 1` replaced by `m v(g) = α`. The slice is compared with
     `{gf ≠ 0, rv(U) = c, p v(g) = pα/m}`, whose volume is `χ_b({pα/m}) D_q(c) = D_q(c)` by
-    Lemma 7.3 (a). So `C_{q,c;m}(α) = D_q(c)` (`contactSliceClass_eq_dq`). The sign agrees with
+    Lemma 7.3 (a). So `C_{q,c;m}(α) = D_q(c)` (`contactSliceClass_eq_dq`, also named
+    `theorem_7_6_slice`). The sign agrees with
     Theorem 7.6: integrating over `(0, 1)`, where `χ_b((0, 1)) = −1`, gives `C_q(c; m) = −D_q(c)`.
