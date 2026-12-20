@@ -30,15 +30,15 @@ All declarations are in the namespace `AllExponent.Section6`. The section has no
    over `ℂ`, not over `𝕊₀`: its proof uses that the value sets of the pieces are cones (for
    `D₀ = {v(x) = 1/2}`, `h = x`, `m = 2` the identity fails). Section 5's slice functions, walls
    and jumps are applied to `setCToS0 A`, `mapCToS0 g`, `mapCToS0 f`.
-2. **Lemma 6.1.** The paper asks the `φ_i` to have no zeros on `D₀`. The condition `v(φ) ∈ I ⊆ Γ^s`
-   excludes those points on both sides, so the hypothesis is dropped. `mI` is `{m s : s ∈ I}`,
+2. **Lemma 6.1.** As in the paper, the `φ_i` may vanish on `D₀`: since `I ⊆ Γ^s`, a point where
+   some `φ_i` vanishes lies in neither `{v(φ) ∈ I}` nor `{v(φ) ∈ mI}`. `mI` is `{m s : s ∈ I}`,
    written multiplicatively (`scaleSet`).
 3. **The tails.** `T_g` and `T_f` are the motivic volumes of the parts of the Milnor fiber
    `{rv(g^N + f^M) = rv(t)}` in the regions `N v(g) < M v(f)` and `M v(f) < N v(g)`, with `v(0) = ∞`
    (`regionLt A h₁ h₂ a b` is `{v(h₁^a) < v(h₂^b)}`, for positive integers `a`, `b`). On the tube, `g` and `f` vanish at `o`, so
    `v(g) > 0` and `v(f) > 0` on `𝒳`; in Lean these are hypotheses (`1 < Values.vfValueHom (g x)`),
-   used only where the paper uses them: for `T_f` and for the attaching identities. The formula for
-   `T_g` holds without them.
+   used only where the paper's proof uses them: for `T_f` and for the attaching identities. The
+   formula for `T_g` holds without them.
 4. **Sums over walls.** `∑_{w > q}`, `∑_{w ≥ q}` and `∑_w` run over any set of walls `W` of
    Proposition 5.1 (`IsSliceWallSet`); the jumps vanish off `W` (Section 5), so these are the
    paper's sums over all `w`, and the results do not depend on the choice of `W`.

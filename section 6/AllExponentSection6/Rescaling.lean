@@ -8,8 +8,8 @@ definable over `ℂ`, let `I ⊆ Γ^s` be a rational polyhedral set and `m ∈ �
 
   `𝒮_{h^m}([D₀ ∩ {v(φ) ∈ I}]) = R_m 𝒮_h([D₀ ∩ {v(φ) ∈ mI}])`.
 
-The paper asks the `φ_i` to have no zeros on `D₀`. The condition `v(φ) ∈ I ⊆ Γ^s` excludes the
-points where some `φ_i` vanishes on both sides, so the hypothesis is not needed.
+As in the paper, the `φ_i` may vanish on `D₀`: since `I ⊆ Γ^s`, a point where some `φ_i` vanishes
+lies in neither `{v(φ) ∈ I}` nor `{v(φ) ∈ mI}`.
 
 * `lemma_6_1`: the lemma.
 * `lemma_6_1_one`: the case `s = 1`, written with Section 5's `milnorOnValues` (the form used in
