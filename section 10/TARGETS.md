@@ -23,10 +23,10 @@ All declarations are in the namespace `AllExponent.Section10`.
 | [FY, Remark 5.27]: `⋃_r U_r × r` with the labels `r`, and `∫^ac_ϑ[h]`, built from a chosen uniform presentation | `FYFibrePresentation.objDomain`, `FYFibrePresentation.objLift`, `FYFibrePresentation.obj`, `FYFibrePresentation.fyClass`, `fyIntAc` | `FYObjects` | proved |
 | Proof of Proposition 10.1 (b): the convolutions of `[⋃_r U_r × r]` are those of `∫^ac[S, rv ∘ h]`, for every presentation (so the convolutions of `∫^ac_ϑ[h]` do not depend on the choice; the class itself is not shown to) | `psi_fyClass`, `psi_fyIntAc` | `FYClass` | proved |
 | Proposition 10.1 (a), (b) | `proposition_10_1_a`, `proposition_10_1_b` | `Admissible` | proved |
-| Remark 10.2: the inputs of [FY, Theorem 5.37], `g_i^N ⊕ f_i^{b'_i}` (at `i = 2`, `g_2^N ⊕ f_2^{m_2}`), and their domains `𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}` | `fyDomain`, `fyDomain_subset`, `fyInput`, `fyDomainTwo`, `fyDomainTwo_subset`, `fyInputTwo` | `Inputs` | proved |
-| Remark 10.2: the angular class of the input is `B_i`; at `i = 2` it is `B_{N,M}` | `remark_10_2_a`, `remark_10_2_b` | `Inputs` | proved |
-| Remark 10.2: Proposition 10.1 identifies the convolutions of `B_i` (of `B_{N,M}` at `i = 2`) with those of the input, when `q ∉ W_ex` | `remark_10_2_c`, `remark_10_2_d` | `Inputs` | proved |
-| Remark 10.2: under the coprimality assumption of [FY, Notation 5.29], `b'_i = 1` and `λ_i = m_i` for `i > 2` | `remark_10_2_coprime` | `Inputs` | proved |
+| Remark 10.2: the input `g_i^N ⊕ f_i` of [FY, Theorem 5.37], read as `g_i^N ⊕ f_i^{b'_i}` (at `i = 2`, `g_2^N ⊕ f_2^{m_2}`), and the domains `𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}` | `fyDomain`, `fyDomain_subset`, `fyInput`, `fyDomainTwo`, `fyDomainTwo_subset`, `fyInputTwo` | `Inputs` | proved |
+| Remark 10.2, applying Proposition 10.1 (b): the angular class `∫^ac[S, rv ∘ h]` of Section 4 of `g_i^N ⊕ f_i^{b'_i}` is `B_i`; at `i = 2`, that of `g_2^N ⊕ f_2^{m_2}` is `B_{N,M}` | `remark_10_2_a`, `remark_10_2_b` | `Inputs` | proved |
+| Remark 10.2: Proposition 10.1, applied with `b = b'_i`, `γ = 1/m_i` and `ϑ = ϑ^{(i)}`, identifies the convolutions of `B_i` with those of `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}]` (at `i = 2`, of `B_{N,M}` with those of `∫^ac_{ϑ^{(2)}}[g_2^N ⊕ f_2^{m_2}]`) whenever `q ∉ W_ex`; the two conditions of [FY, Definition 5.23] hold | `remark_10_2_c`, `remark_10_2_d` | `Inputs` | proved |
+| Remark 10.2: under the coprimality assumption of [FY, Notation 5.29], `b'_i = 1` and `λ_i = m_i` for `i > 2`, so the identification is literal | `remark_10_2_coprime` | `Inputs` | proved |
 | `Ψ_{ϑ^{(i)}}(∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}])` as a function of `i` (the terms of Theorem 10.3) | `psiFY` | `Comparison` | proved |
 | Theorem 10.3: the section-free form of [FY, Theorem 5.37], with the inputs corrected as in Remark 10.2, for `A`, `g`, `f` definable over `ℂ` | `theorem_10_3` | `Comparison` | proved |
 | `𝒮_{H_ℓ}` on the tube is the motivic Milnor fiber of the polynomial `g^N + ∑_j f^{m_j}` | `hMap_polyMapC`, `milnorOpC_hMap_tubeC` | `Tube` | proved |
@@ -58,12 +58,22 @@ All declarations are in the namespace `AllExponent.Section10`.
    `fyIntAc` is the class of `⋃_r U_r × r` for one chosen uniform presentation. Independence of the
    choice is proved for its convolutions `Ψ̇_ϑ`, `Ψ̈_ϑ` only (`psi_fyClass`, for every presentation);
    these are all that Theorem 10.3 uses.
-3. **Remark 10.2.** The input of [FY, Theorem 5.37] at the vertex `i` is `g_i^N ⊕ f_i` with
-   `g_i^N = 𝒳^♯_{g^N, m_2/m_i}` and `f_i = 𝒳^♯_{f, 1/m_i}` ([FY, §5.5]); it is read as
-   `g_i^N ⊕ f_i^{b'_i}` on `𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}` (`fyInput`), and at `i = 2` as
-   `g_2^N ⊕ f_2^{m_2}` with `ϑ^{(2)} = (1, 1)` (`fyInputTwo`). The remark's comment that the list of
-   values of `λ` in [FY, Notation 5.29] omits the case `i = 2` is about the text of [FY] and is not
-   a target.
+3. **Remark 10.2.** The input of [FY, Theorem 5.37] at the vertex `i` is
+   `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i]`, with `g_i^N = 𝒳^♯_{g^N, m_2/m_i}` and `f_i = 𝒳^♯_{f, 1/m_i}`
+   ([FY, §5.5]). Proposition 10.1, applied with `b = b'_i`, `γ = 1/m_i` and `ϑ = ϑ^{(i)}`, identifies
+   the convolutions of `B_i` with those of `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}]`, for the map
+   `g_i^N ⊕ f_i^{b'_i}` on `𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}` (`fyInput`), whenever `q ∉ W_ex`
+   (`remark_10_2_c`).
+   * Under the coprimality assumption of [FY, Notation 5.29], `b'_i = 1` for `i > 2`, and the
+     identification is literal (`remark_10_2_coprime`).
+   * At `i = 2` the input is read as `∫^ac_{ϑ^{(2)}}[g_2^N ⊕ f_2^{m_2}]` with `ϑ^{(2)} = (1, 1)`
+     (`fyInputTwo`), whose convolutions are those of `B_{N,M}` (`remark_10_2_d`). Without the
+     coprimality assumption the same reading, with `f_i^{b'_i}`, applies at the other vertices.
+   * Only convolutions are identified. `B_i` and `B_{N,M}` are the angular classes `∫^ac[S, rv ∘ h]`
+     of Section 4 of these maps (`remark_10_2_a`, `remark_10_2_b`, the right side of
+     Proposition 10.1 (b)), not their angular integrals of [FY, Remark 5.27].
+   * The remark's comment that the list of values of `λ` in [FY, Notation 5.29] omits the case
+     `i = 2` is about the text of [FY] and is not a target.
 4. **Theorem 10.3.** `theorem_10_3` is the section-free form of [FY, Theorem 5.37], with the
    inputs corrected as in Remark 10.2, for `A ⊆ VF^n` and `g`, `f` definable over `ℂ`.
 5. **Walls.** As in Sections 8 and 9, `W_sl`, `E(g, f)`, `W_ex = pr₁ E` and `ρ(g, f)` are any

@@ -7,8 +7,9 @@ Every target is proved (20 December 2026):
   [FY, Remark 5.27]), and the angular integral `∫^ac_ϑ` of [FY, Remark 5.27], built from a chosen
   uniform presentation, with its convolutions independent of the choice;
 * Proposition 10.1 (a), (b);
-* Remark 10.2: the inputs `g_i^N ⊕ f_i^{b'_i}` of [FY, Theorem 5.37], their angular classes `B_i`
-  and `B_{N,M}`, and the coprime case;
+* Remark 10.2: the inputs of [FY, Theorem 5.37] read as `g_i^N ⊕ f_i^{b'_i}` (at `i = 2`,
+  `g_2^N ⊕ f_2^{m_2}`), the identification of the convolutions of `B_i` and `B_{N,M}` with those
+  of their angular integrals, and the coprime case;
 * Theorem 10.3, the section-free form of [FY, Theorem 5.37] with the inputs corrected as in
   Remark 10.2;
 * the closed statements on the tube of the origin: Theorem 10.3 for complex polynomials with

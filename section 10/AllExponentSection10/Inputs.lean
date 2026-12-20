@@ -6,21 +6,29 @@ For `A ⊆ VF^n` and `g, f : A → VF` definable over `ℂ`, positive integers `
 and `N`, and `2 ≤ i ≤ ℓ`, the input of [FY, Theorem 5.37] at the vertex `i` is `g_i^N ⊕ f_i`, where
 (at the opening of [FY, §5.5], in the notation of [FY, Notation 5.29]) `g_i^N = 𝒳^♯_{g^N, m_2/m_i}`
 is the restriction of `g^N` to `{v(g^N) = m_2/m_i}` and `f_i = 𝒳^♯_{f, 1/m_i}` the restriction of `f`
-to `{v(f) = 1/m_i}`. Remark 10.2 reads this input as `g_i^N ⊕ f_i^{b'_i}`, with `b'_i = gcd(m_2, …, m_i)`:
-then `1/λ_i = b'_i/m_i` is the value of `f_i^{b'_i}`, so that the input takes values in
-`ϑ^{(i)}_1^♯♯ × (1/λ_i)^♯♯`. At `i = 2` this is `g_2^N ⊕ f_2^{m_2}` with `ϑ^{(2)} = (1, 1)`.
+to `{v(f) = 1/m_i}`. Proposition 10.1, applied with `b = b'_i = gcd(m_2, …, m_i)`, `γ = 1/m_i` and
+`ϑ = ϑ^{(i)}`, concerns `g_i^N ⊕ f_i^{b'_i}`: `1/λ_i = b'_i/m_i` is the value of `f_i^{b'_i}`, so that
+this map takes values in `ϑ^{(i)}_1^♯♯ × (1/λ_i)^♯♯`. Under the coprimality assumption of
+[FY, Notation 5.29], `b'_i = 1` for `i > 2` and this is literally the input. At `i = 2` the input is
+to be read as `g_2^N ⊕ f_2^{m_2}`, with `ϑ^{(2)} = (1, 1)`, and without the coprimality assumption
+the same reading, with `f_i^{b'_i}`, applies at the other vertices (Remark 10.2). Only convolutions
+are identified: Section 9's `B_i` is the angular class `∫^ac[S, rv ∘ h]` of Section 4 of the map
+`g_i^N ⊕ f_i^{b'_i}`, not its angular integral `∫^ac_{ϑ^{(i)}}` of [FY, Remark 5.27].
 
 * `fyDomain`, `fyInput`: the domain `𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}` and the input
   `g_i^N ⊕ f_i^{b'_i}`, a leading-term map with labels in `ϑ^{(i)}_1^♯ × (1/λ_i)^♯`;
   `fyDomainTwo`, `fyInputTwo`: at `i = 2`, the input `g_2^N ⊕ f_2^M` with labels in `1^♯ × 1^♯`.
 * **Remark 10.2**:
-  * `remark_10_2_a`: the angular class `∫^ac[𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}, rv ∘ (g^N, f^{b'_i})]`
-    of the input is Section 9's `B_i`;
-  * `remark_10_2_b`: at `i = 2`, the angular class of `g_2^N ⊕ f_2^M` is `B_{N,M}`;
+  * `remark_10_2_a`: the angular class of Section 4,
+    `∫^ac[𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}, rv ∘ (g^N, f^{b'_i})]`, is Section 9's `B_i` (the right
+    side of Proposition 10.1 (b) in this application);
+  * `remark_10_2_b`: at `i = 2`, the angular class of Section 4 of `g_2^N ⊕ f_2^{m_2}` is `B_{N,M}`;
   * `remark_10_2_c`: Proposition 10.1, applied with `b = b'_i`, `γ = 1/m_i` and `ϑ = ϑ^{(i)}`: if
-    `q = N/m_2 ∉ W_ex`, the input satisfies the two conditions of [FY, Definition 5.23], and the
-    convolutions of `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}]` are those of `B_i`;
-  * `remark_10_2_d`: the same at `i = 2`, with `B_{N,M}`;
+    `q = N/m_2 ∉ W_ex`, then `g_i^N ⊕ f_i^{b'_i}` satisfies the two conditions of
+    [FY, Definition 5.23], and the convolutions of `B_i` are those of
+    `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}]`;
+  * `remark_10_2_d`: the same at `i = 2`: the convolutions of `B_{N,M}` are those of
+    `∫^ac_{ϑ^{(2)}}[g_2^N ⊕ f_2^{m_2}]`;
   * `remark_10_2_coprime`: under the coprimality assumption of [FY, Notation 5.29], `b'_i = 1` and
     `λ_i = m_i` for `i > 2`, so the input is literally `g_i^N ⊕ f_i`. -/
 
@@ -147,10 +155,11 @@ private theorem fyDomain_mem_iff (N : ℕ) (m : ℕ → ℕ+) (i : ℕ)
   · rintro ⟨a, rfl, hg, hf⟩
     exact ⟨⟨⟨a.val, a.property⟩, rfl, hg⟩, ⟨⟨a.val, a.property⟩, rfl, hf⟩⟩
 
-/-- **Remark 10.2: the input of [FY, Theorem 5.37] at the vertex `i`**, read as `g_i^N ⊕ f_i^{b'_i}`:
-the map `(g^N, f^{b'_i})` on `𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}`, whose leading terms lie in
-`ϑ^{(i)}_1^♯ × (1/λ_i)^♯` (`v(g^N) = m_2/m_i = ϑ^{(i)}_1`, `v(f^{b'_i}) = b'_i/m_i = 1/λ_i`), for
-`2 ≤ i ≤ ℓ`. -/
+/-- **Remark 10.2: the input of [FY, Theorem 5.37] at the vertex `i`**, read as `g_i^N ⊕ f_i^{b'_i}`
+(the input is `g_i^N ⊕ f_i`; under the coprimality assumption of [FY, Notation 5.29], `b'_i = 1` for
+`i > 2`, and at `i = 2` this is `g_2^N ⊕ f_2^{m_2}`): the map `(g^N, f^{b'_i})` on
+`𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}`, whose leading terms lie in `ϑ^{(i)}_1^♯ × (1/λ_i)^♯`
+(`v(g^N) = m_2/m_i = ϑ^{(i)}_1`, `v(f^{b'_i}) = b'_i/m_i = 1/λ_i`), for `2 ≤ i ≤ ℓ`. -/
 def fyInput (N : ℕ) (m : ℕ → ℕ+) (ℓ : ℕ) (hm : StrictMonoOn m (Set.Icc 2 ℓ)) (i : ℕ)
     (hi : 2 ≤ i) (hiℓ : i ≤ ℓ) :
     LeadingTermMap (fyDomain A g f N m i) (labelSpace (thetaSeq m ℓ hm i hi hiℓ)) where
@@ -261,8 +270,9 @@ def fyInputTwo (N M : ℕ+) :
 
 /-! ## Remark 10.2 -/
 
-/-- **Remark 10.2**, the angular class of the input: for `2 ≤ i ≤ ℓ`,
-`∫^ac[𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}, rv ∘ (g^N, f^{b'_i})] = B_i`. -/
+/-- **Remark 10.2**, the angular class of Section 4 of `g_i^N ⊕ f_i^{b'_i}` (the right side of
+Proposition 10.1 (b) in Remark 10.2; not the angular integral of [FY, Remark 5.27]): for
+`2 ≤ i ≤ ℓ`, `∫^ac[𝒳^♯_{g^N, m_2/m_i} ∩ 𝒳^♯_{f, 1/m_i}, rv ∘ (g^N, f^{b'_i})] = B_i`. -/
 theorem remark_10_2_a (N : ℕ) (m : ℕ → ℕ+) (ℓ : ℕ) (hm : StrictMonoOn m (Set.Icc 2 ℓ)) (i : ℕ)
     (hi : 2 ≤ i) (hiℓ : i ≤ ℓ) :
     intAc (fyInput A g f N m ℓ hm i hi hiℓ) = bClass A g f N m ℓ hm i hi hiℓ := by
@@ -297,7 +307,8 @@ theorem remark_10_2_a (N : ℕ) (m : ℕ → ℕ+) (ℓ : ℕ) (hm : StrictMonoO
       (f ⟨x'.val, sliceS_subset A g f N m i x'.property⟩).val 0 ^ bPrime m i
     rw [ha]
 
-/-- **Remark 10.2** at `i = 2`: the input `g_2^N ⊕ f_2^M` has the angular class `B_{N,M}`. -/
+/-- **Remark 10.2** at `i = 2`, with `m_2 = M`: the angular class of Section 4 of `g_2^N ⊕ f_2^{m_2}`
+(not the angular integral of [FY, Remark 5.27]) is `B_{N,M}`. -/
 theorem remark_10_2_b (N M : ℕ+) : intAc (fyInputTwo A g f N M) = angularInputB A g f N M := by
   have ht : (ratVal 1).val = Values.vfValueHom tElem := by
     rw [ratVal_one]
@@ -335,9 +346,9 @@ theorem remark_10_2_b (N M : ℕ+) : intAc (fyInputTwo A g f N M) = angularInput
     rw [ha]
 
 /-- **Remark 10.2**, by Proposition 10.1 with `b = b'_i`, `γ = 1/m_i` and `ϑ = ϑ^{(i)}`: if
-`q = N/m_2 ∉ W_ex` (`W_ex = pr₁ E` for a set `E` of Proposition 5.3), then for `2 ≤ i ≤ ℓ` the input
-`g_i^N ⊕ f_i^{b'_i}` satisfies the two conditions of [FY, Definition 5.23], and
-`Ψ̇`, `Ψ̈`, `Ψ` of `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}]` are those of `B_i`. -/
+`q = N/m_2 ∉ W_ex` (`W_ex = pr₁ E` for a set `E` of Proposition 5.3), then for `2 ≤ i ≤ ℓ` the map
+`g_i^N ⊕ f_i^{b'_i}` satisfies the two conditions of [FY, Definition 5.23], and the convolutions
+`Ψ̇`, `Ψ̈`, `Ψ` of `B_i` are those of `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}]`. -/
 theorem remark_10_2_c {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0)
     (hEP : AdmitsUniformExactPresentation A g f (omegaOffEDef E))
     (N : ℕ+) (m : ℕ → ℕ+) (ℓ : ℕ) (hm : StrictMonoOn m (Set.Icc 2 ℓ))
@@ -403,9 +414,9 @@ theorem remark_10_2_c {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 < e.1 ∧ e
   refine ⟨hcond, hdot, hddot, ?_⟩
   simp only [psiConv, AddMonoidHom.sub_apply, hddot, hdot]
 
-/-- **Remark 10.2** at `i = 2`: if `q = N/M ∉ W_ex`, the input `g_2^N ⊕ f_2^M` satisfies the two
-conditions of [FY, Definition 5.23], and `Ψ̇`, `Ψ̈`, `Ψ` of `∫^ac_{(1,1)}[g_2^N ⊕ f_2^M]` are those of
-`B_{N,M}`. -/
+/-- **Remark 10.2** at `i = 2`, with `m_2 = M`: if `q = N/M ∉ W_ex`, the input, read as
+`g_2^N ⊕ f_2^{m_2}`, satisfies the two conditions of [FY, Definition 5.23], and the convolutions
+`Ψ̇`, `Ψ̈`, `Ψ` of `B_{N,M}` are those of `∫^ac_{(1,1)}[g_2^N ⊕ f_2^{m_2}]`. -/
 theorem remark_10_2_d {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 < e.1 ∧ e.2 ≠ 0)
     (hEP : AdmitsUniformExactPresentation A g f (omegaOffEDef E))
     (N M : ℕ+) (hq : (N : ℚ) / (M : ℚ) ∉ wallsEx E) :
@@ -456,8 +467,8 @@ theorem remark_10_2_d {E : Finset (ℚ × ℂ)} (hE : ∀ e ∈ E, 0 < e.1 ∧ e
   simp only [psiConv, AddMonoidHom.sub_apply, hddot, hdot]
 
 /-- **Remark 10.2**, under the coprimality assumption of [FY, Notation 5.29] (`gcd(m_j, m_k) = 1` for
-`2 ≤ j < k ≤ ℓ`): for `2 < i ≤ ℓ`, `b'_i = 1` and `λ_i = m_i`, so that the input `g_i^N ⊕ f_i^{b'_i}`
-is literally `g_i^N ⊕ f_i`. -/
+`2 ≤ j < k ≤ ℓ`): for `2 < i ≤ ℓ`, `b'_i = 1` and `λ_i = m_i`, so that `g_i^N ⊕ f_i^{b'_i}` is
+literally the input `g_i^N ⊕ f_i`, and the identification is literal. -/
 theorem remark_10_2_coprime (m : ℕ → ℕ+) (ℓ : ℕ) (hm : StrictMonoOn m (Set.Icc 2 ℓ))
     (hcop : ∀ j k : ℕ, 2 ≤ j → j < k → k ≤ ℓ → Nat.Coprime (m j) (m k))
     (i : ℕ) (hi : 3 ≤ i) (hiℓ : i ≤ ℓ) :

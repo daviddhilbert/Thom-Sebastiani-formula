@@ -34,11 +34,16 @@ maps `g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpa
   `∫^ac[S, rv ∘ h]`, for every presentation of the fibers; so the convolutions of `fyIntAc`, and
   only they, are shown not to depend on the choice).
 * `Admissible`: `proposition_10_1_a`, `proposition_10_1_b`.
-* `Inputs` (Remark 10.2): `fyDomain`, `fyInput` (`g_i^N ⊕ f_i^{b'_i}`, labels in the label space of
-  `ϑ^{(i)}`), `fyDomainTwo`, `fyInputTwo` (`g_2^N ⊕ f_2^M`, labels in `1^♯ × 1^♯`);
-  `remark_10_2_a` (`∫^ac` of the input is `B_i`), `remark_10_2_b` (at `i = 2`, `B_{N,M}`),
-  `remark_10_2_c`, `remark_10_2_d` (the conditions of [FY, Definition 5.23] and the convolutions,
-  for `q ∉ W_ex`), `remark_10_2_coprime`.
+* `Inputs` (Remark 10.2):
+  * `fyDomain`, `fyInput` (the input `g_i^N ⊕ f_i` of [FY, Theorem 5.37] read as
+    `g_i^N ⊕ f_i^{b'_i}`, labels in the label space of `ϑ^{(i)}`), `fyDomainTwo`, `fyInputTwo` (at
+    `i = 2`, `g_2^N ⊕ f_2^{m_2}` with `m_2 = M`, labels in `1^♯ × 1^♯`);
+  * `remark_10_2_a`, `remark_10_2_b`: the angular class `∫^ac[S, rv ∘ h]` of Section 4 of these maps
+    is `B_i`, and `B_{N,M}` at `i = 2`;
+  * `remark_10_2_c`, `remark_10_2_d`: for `q ∉ W_ex`, the conditions of [FY, Definition 5.23], and
+    the convolutions of `B_i` (of `B_{N,M}`) are those of `∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}]` (of
+    `∫^ac_{ϑ^{(2)}}[g_2^N ⊕ f_2^{m_2}]`); only convolutions are identified;
+  * `remark_10_2_coprime`: `b'_i = 1` and `λ_i = m_i` for `i > 2` under coprimality.
 * `Comparison`: `psiFY`, `theorem_10_3` (the section-free form of [FY, Theorem 5.37], with the
   inputs corrected as in Remark 10.2, for `A`, `g`, `f` definable over `ℂ`).
 * `Tube`: `hMap_polyMapC`, `milnorOpC_hMap_tubeC`, `theorem_10_3_tube`, `main_theorem_d_fy` (the
