@@ -41,38 +41,28 @@ rational `q` with `p = q.num.natAbs`, `r = q.den`; for `N M : ℕ+`, `q = N/M` a
   `antidiagonalLocus_slice_carrier`.
 * `Radial`: `lemma_7_3_a`, `lemma_7_3_a_gamma` (`Vol(Y^γ_q(c)) = D_q(c)`, used in Section 9 with
   `γ = r/m_i`), `lemma_7_3_b` (`Ψ̈(B_{N,M}) = ∑_{c ∈ negOneRoots d} D_q(c)`, used in Section 8).
-* `ContactPieces`, `ContactSimplicial`: Proposition 7.5 (not used by the main theorem; Remark 8.2).
+* `ContactPieces`: the domain `contactDomain`, the labels `contactLabels`, pieces `ConePiece`,
+  `IsConePresentation`, `ContactFormula`. `ContactPresentation`: `ContactPresentation A g f q c`
+  (pieces as in Lemma 3.3 with the bijections of Lemmas 3.2 and 3.3), `contactPresentation_nonempty`,
+  and Proposition 7.5 (a) for every presentation. `ContactSubdivision`: Proposition 7.5 (b) as a
+  simplicial subdivision of the pieces of a presentation. Proposition 7.5 is not used by the main
+  theorem; it underlies Remark 8.2. `ContactSimplicial` holds `IsSimplicialCone`; the earlier
+  `proposition_7_5_a`, `proposition_7_5_b` there and in `ContactPieces` are weaker forms.
 * `Cancellation`: `theorem_7_6` (`C_q(c; m) = −D_q(c)` under a uniform exact presentation on
   `Ω_{q,c}`), `corollary_7_7_a`, `corollary_7_7_b`, `corollary_7_7_c` (for any `E` of
   Proposition 5.3). These take `hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0)` (`v(g) > 0`,
   true on the tube).
+* `SliceCancellation`: `contactSliceClass A g f q c m α = C_{q,c;m}(α)` (over `𝕊₀`) and
+  `contactSliceClass_eq_dq`, `contactSlice_integrand_eq_zero` (`C_{q,c;m}(α) = D_q(c)` for rational
+  `α ∈ (0, 1)` under the hypotheses of `theorem_7_6`; Remark 8.2).
 
-## Notes for later sections
+## Notes
 
-* Section 8 (proof of Theorem 8.1): on the region `N v(g) = M v(f) < 1`, the Milnor slice of
-  `g^N + f^M` is the disjoint union over `c ∈ negOneRoots d` of
-  `{g ≠ 0, v(U − c) > 0, rv(g^N (U − c)) = (d c^{d−1})^{−1} rv(t)}`; Lemma 4.4 (`lemma_4_4`) applied
-  to `contactMap A g f q c N` (over `ℂ`, so also over `𝕊₀`) turns each into `contactClass A g f q c N`.
-  With `q = N/M`, `N = d * q.num.natAbs`, so the sum is `contactTerm A g f q d − ∑ dq` and Lemma 7.3 (b)
-  gives `Ψ̈(B_{N,M})`.
-* `Cancellation` (Theorem 7.6) gives `C_q(c; m) = −D_q(c)` for every `m` once `(g, f)` admits a
-  uniform exact presentation on `Ω_{q,c}`; for `(q, c)` outside a set `E` of Proposition 5.3 this is
-  `corollary_7_7_a`. Theorem 8.1 (c), (d) then follow from `corollary_7_7_a`, `corollary_7_7_c` and
-  Section 5's `wallsEx`, `rhoGF`.
-* Section 9 (Proposition 9.1) has a modified contact class `C_{q,P}(c; N)` with `D_q(c)` unchanged:
-  it can reuse `dq`, `ySet`, `lemma_7_3_a_gamma`, and the structure of the proof of `theorem_7_6`
-  (the private lemmas of `Cancellation.lean`, which may be made public: removing `private` changes
-  no statement).
 * Upstream modules imported by Section 7 beyond the earlier sections: `«section 2».DefinableVFInverse`,
   `«section 2».Henselianity` (diamond-integral), `Section7.GeneralizedHensel`
   (special-transformations), `HilbertMathlib.Foundation.Polyhedra.Triangulation`; all are prebuilt.
-
-## Sentence for the README (to be added by the coordinating session)
-
-Section 7 (the region of equal order) is formalized in full: the classes `B_{N,M}` and (7.1), the
-radial invariance of Lemma 7.3 (with the formula for `D_q(c)` as a combination of classes with the
-trivial action, and `Ψ̈(B_{N,M}) = ∑_{c^d = −1} D_q(c)`), the contact classes and contact terms,
-Proposition 7.5 (both parts, the simplicial subdivision included), the cancellation
-`C_q(c; m) = −D_q(c)` of Theorem 7.6 and Corollary 7.7, for any set `A` and functions `g`, `f`
-definable over `ℂ`, with `v(g) > 0` on `A` as a hypothesis where the paper uses it (it holds on the
-tube).
+* The modules `ContactPresentation`, `ContactSubdivision` and `SliceCancellation` are not yet
+  imported by the section root; each builds with `lake build AllExponentSection7.<Module>`.
+* The private lemmas of `Cancellation.lean` and `SliceCancellation.lean` (presentations built from a
+  uniform exact presentation, the Hensel step) may be made public for later use: removing `private`
+  changes no statement.
