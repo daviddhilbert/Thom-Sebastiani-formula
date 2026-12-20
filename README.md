@@ -139,7 +139,24 @@ These results are stated for any set `A` and functions `g`, `f` definable over `
 Theorem 7.6 and Corollary 7.7 take `v(g) > 0` on `A` as a hypothesis, where the paper uses it; it
 holds on the tube.
 
-The results of Sections 8–11 are not formalized yet.
+Section 8 (The formula for all exponents) is formalized in full;
+[`section 8/TARGETS.md`](section%208/TARGETS.md) lists its statements with their Lean names. It
+contains:
+
+- the decomposition of the Milnor fiber of `g^N + f^M` by comparing `N v(g)` and `M v(f)`, and the
+  contribution `∑_{c^d = −1} C_q(c; N)` of the region `N v(g) = M v(f) < 1`;
+- Theorem 8.1 (a)–(d) with (8.1), for any set `A` and functions `g`, `f` definable over `ℂ`, with
+  `v(g) > 0` on `A` as the only hypothesis;
+- Remark 8.2, the contact term `K_q(d)` as an integral over `(0, 1)`;
+- the Main Theorem of the introduction, (a)–(d), as closed statements on the tube of the origin of an
+  affine variety `X = V(F) ⊆ 𝔸^n`, for complex polynomials `g`, `f` with `g(0) = 0`; there the left
+  side is the motivic Milnor fiber of `g^N + f^M`.
+
+In (d) the corrections vanish and the formula reduces to
+`𝒮_{g^N + f^M} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^M} − Ψ(B_{N,M})`; that this is the formula of Fichou–Yin,
+Theorem 5.37, for `ℓ = 2` is the subject of Section 10.
+
+The results of Sections 9–11 are not formalized yet.
 
 Build and audit:
 
