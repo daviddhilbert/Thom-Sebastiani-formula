@@ -41,7 +41,7 @@ open DiamondIntegral.Section8.Closed (ambient)
 abbrev rvZeroU : RV0U := DiamondIntegral.Section2.rvZero 𝕌
 
 /-- The leading term map `rv : VF → RV₀`. -/
-abbrev rvU (y : VFU) : RV0U := DiamondIntegral.Section2.rv 𝕌 y
+abbrev rvLead (y : VFU) : RV0U := DiamondIntegral.Section2.rv 𝕌 y
 
 /-! ## (a) A definable singleton of `RV` in degree one -/
 
@@ -151,7 +151,7 @@ theorem Eb_singleton (C : GammaGroundContext 𝕌) (u : RV0U) (hu0 : u ≠ rvZer
 def leadingBall (B : Base (M := 𝕌)) (u : RV0U)
     (hu : GammaGroundDefinable ambient.hc B (rawRVSpace (M := 𝕌) 1) {fun _ => u}) :
     GammaGroundDefSet ambient.hc B (rawMixedSpace (M := 𝕌) 1 0) where
-  carrier := {q | rvU (q.1 0) = u}
+  carrier := {q | rvLead (q.1 0) = u}
   definable := by
     let f : Map (DefSet.univ (rawMixedSpace (M := 𝕌) 1 0) B.real)
         (DefSet.univ (rawRVSpace (M := 𝕌) 1) B.real) :=
@@ -159,7 +159,7 @@ def leadingBall (B : Base (M := 𝕌)) (u : RV0U)
         (universalProductFst (rawVFSpace 1) (rawRVSpace 0) B.real)
     apply (hu.preimage f).congr
     intro q
-    change (DiamondIntegral.Section2.tupleRV 𝕌 q.1 = fun _ => u) ↔ rvU (q.1 0) = u
+    change (DiamondIntegral.Section2.tupleRV 𝕌 q.1 = fun _ => u) ↔ rvLead (q.1 0) = u
     constructor
     · intro h
       exact congrFun h 0
@@ -243,7 +243,7 @@ theorem Vol_leadingBall (u : RV0U) (hu0 : u ≠ rvZeroU)
 /-! ## The example `u = rv(t)` -/
 
 /-- `rv(t) ≠ 0`. -/
-theorem rv_t_ne_zero : rvU tElem ≠ rvZeroU := by
+theorem rv_t_ne_zero : rvLead tElem ≠ rvZeroU := by
   intro h0
   have ht : tElem = 0 := (DiamondIntegral.Section2.rv_eq_zero_iff tElem).mp h0
   have hval : Values.vfValueHom tElem = (Milnor.piV ambient).val := Milnor.value_tN ambient
@@ -252,14 +252,14 @@ theorem rv_t_ne_zero : rvU tElem ≠ rvZeroU := by
 
 /-- `{rv(t)}` is definable over `𝕊`. -/
 theorem rv_t_singleton_definable :
-    GammaGroundDefinable ambient.hc S_base (rawRVSpace (M := 𝕌) 1) {fun _ => rvU tElem} := by
+    GammaGroundDefinable ambient.hc S_base (rawRVSpace (M := 𝕌) 1) {fun _ => rvLead tElem} := by
   rw [gammaGroundDefinable_iff_rvBase, Set.image_singleton]
   exact tuple_singleton_definable_base S_base (fun _ : Fin 1 => .rv)
     (fun _ => iRv tElem.val) (fun _ => rv_t_definable_S)
 
 /-- `Vol(rv(t)^♯) = 1`. -/
 theorem Vol_leadingBall_rv_t :
-    VolObj (leadingBallObject S_base (rvU tElem) rv_t_singleton_definable) = 1 :=
+    VolObj (leadingBallObject S_base (rvLead tElem) rv_t_singleton_definable) = 1 :=
   Vol_leadingBall _ rv_t_ne_zero rv_t_singleton_definable
 
 end AllExponent.Section2
