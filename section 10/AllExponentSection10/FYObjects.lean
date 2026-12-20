@@ -8,7 +8,8 @@ of [FY, Definition 5.23] and the angular integral `∫^ac_ϑ` of [FY, Remark 5.2
 here over the base `𝕊₀ = ℂ ∪ ℚ` of [FY, §5], in the language of Section 2 (`labelSpace ϑ`,
 `LabelledRVObject`, `KLabelledRVModP`), without a cross-section of the valuation.
 
-* `xSharp D h γ`: **[FY, Notation 5.29]**, `𝒳^♯_{h,γ} = h⁻¹(γ^♯♯) = {x ∈ D : v(h(x)) = γ}`.
+* `xSharp D h γ`: the scalar case of **[FY, Notation 5.29]** (one function `h : D → VF` and
+  `γ ∈ ℚ`), `𝒳^♯_{h,γ} = h⁻¹(γ^♯♯) = {x ∈ D : v(h(x)) = γ}`.
 * A definable map `h = h₁ ⊕ h* : S → ϑ₁^♯♯ × (1/λ)^♯♯` is a leading-term map
   `L : LeadingTermMap S (labelSpace ϑ)` of Section 4: `h` is definable over `𝕊₀` and its leading
   terms lie in `ϑ₁^♯ × (1/λ)^♯`. Here `S ⊆ VF^n`. `fyFibres L` is the family of the fibers `h⁻¹(a)`,
@@ -16,8 +17,9 @@ here over the base `𝕊₀ = ℂ ∪ ℚ` of [FY, §5], in the language of Sect
 * **[FY, Definition 5.23]**, for such an `h` and a weight sequence `ϑ`:
   * `FYSaturated L`, the first condition: for `r ∈ ϑ₁^♯ × (1/λ)^♯`, if `h(S)` meets `r^♯`, then
     `r^♯ ⊆ h(S)`;
-  * `FYFibrePresentation L`, the second condition: the integral of the fiber `h⁻¹(a)` is the class
-    of an object `U_r` of `RV[*]` that only depends on `r = rv(a)`. As in the proof of
+  * `FYFibrePresentation L`, a sufficient strengthening of the second condition (its uniform form,
+    not its literal form). The second condition says that the integral of the fiber `h⁻¹(a)` is the
+    class of an object `U_r` of `RV[*]` that only depends on `r = rv(a)`. As in the proof of
     Proposition 10.1 and in [FY, Remark 5.27], which forms the union `⋃_r U_r × r`, the objects are
     taken uniformly in `a`: finitely many families `U_{ν,a}` of objects of `RV[*]` and families of
     bijections `h⁻¹(a) → ⨆_ν 𝕃 U_{ν,a}`, all definable over `𝕊₀` with the parameter `a`, such that
@@ -28,9 +30,9 @@ here over the base `𝕊₀ = ℂ ∪ ℚ` of [FY, §5], in the language of Sect
   `U_ν = ⋃_r U_{ν,r} × r` of `RV^ac_ϑ[*]`, with the designated map of `U_{ν,r}` (the factor `r` is a
   bookkeeping device of degree `0`) and with the coordinate projection to `r` as its labels
   `ac₁ ⊕ ac*`; `FYFibrePresentation.fyClass` is `∑_ν [U_ν] ∈ K RV^ac_ϑ[*] / (P − 1)`, and
-  `fyIntAc L = ∫^ac_ϑ[h]` is this class for one chosen presentation (and `0` if the conditions of
-  [FY, Definition 5.23] fail). By [FY, Remark 5.27] the class does not depend on the choice; the
-  convolutions `Ψ̇_ϑ`, `Ψ̈_ϑ` of the class are independent of the choice by `psi_fyClass`. -/
+  `fyIntAc L = ∫^ac_ϑ[h]` is this class for one chosen uniform presentation (and `0` if the
+  conditions fail). [FY, Remark 5.27] asserts that the class does not depend on the choice; here
+  independence of the choice is proved for the convolutions `Ψ̇_ϑ`, `Ψ̈_ϑ` only (`psi_fyClass`). -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -51,8 +53,8 @@ open AllExponent.Section6 AllExponent.Section7 AllExponent.Section8 AllExponent.
 
 /-! ## [FY, Notation 5.29] -/
 
-/-- **[FY, Notation 5.29]**: `𝒳^♯_{h,γ} = h⁻¹(γ^♯♯) = {x ∈ D : v(h(x)) = γ}`, for `D ⊆ VF^n` and
-`h : D → VF` definable over `𝕊₀` and a rational value `γ`. -/
+/-- **[FY, Notation 5.29]**, the scalar case: `𝒳^♯_{h,γ} = h⁻¹(γ^♯♯) = {x ∈ D : v(h(x)) = γ}`, for
+`D ⊆ VF^n`, one function `h : D → VF` definable over `𝕊₀` and one rational value `γ`. -/
 def xSharp {n : ℕ} (D : GammaGroundDefSet ambient.hc S0_base (rawMixedSpace (M := 𝕌) n 0))
     (h : GammaGroundMap D (GammaGroundDefSet.univ ambient.hc S0_base (rawVFSpace (M := 𝕌) 1)))
     (γ : ℚ) : GammaGroundDefSet ambient.hc S0_base (rawMixedSpace (M := 𝕌) n 0) where
@@ -118,9 +120,10 @@ def FYSaturated (L : LeadingTermMap S (labelSpace ϑ)) : Prop :=
   ∀ (x : S) (a : Fin 2 → VFU), (fun i => rvU (a i)) = (fun i => rvU ((L.h x).val i)) →
     ∃ x' : S, (L.h x').val = a
 
-/-- **[FY, Definition 5.23], second condition**, for `h : S → ϑ₁^♯♯ × (1/λ)^♯♯`: the fiberwise
-integrals `∫[h⁻¹(a)] = [U_r] / (P − 1)` only depend on `r = rv(a) ∈ ϑ₁^♯ × (1/λ)^♯`, with the
-objects `U_r` taken uniformly, as in [FY, Remark 5.27]. The data, definable over `𝕊₀`:
+/-- **[FY, Definition 5.23], second condition**, in a sufficient strengthening, for
+`h : S → ϑ₁^♯♯ × (1/λ)^♯♯`: the fiberwise integrals `∫[h⁻¹(a)] = [U_r] / (P − 1)` only depend on
+`r = rv(a) ∈ ϑ₁^♯ × (1/λ)^♯`, with the objects `U_r` taken uniformly, as in [FY, Remark 5.27],
+rather than fiber by fiber as in the literal form. The data, definable over `𝕊₀`:
 
 * finitely many families `U_{ν,a}` of objects of `RV[*]` with the parameter `a ∈ VF²` (the families
   `(P ν).family`), whose fibers only depend on `rv(a)` when `rv(a) ∈ ϑ₁^♯ × (1/λ)^♯`
@@ -319,7 +322,8 @@ end FYFibrePresentation
 
 /-- **The angular integral `∫^ac_ϑ[h]` of [FY, Remark 5.27]**, for `h : S → ϑ₁^♯♯ × (1/λ)^♯♯`
 satisfying the two conditions of [FY, Definition 5.23]: the class of `⋃_r U_r × r` for one chosen
-presentation of the fibers (`0` if the conditions fail). -/
+uniform presentation of the fibers (`0` if the conditions fail). Independence of the choice is
+proved for its convolutions only (`psi_fyClass`). -/
 def fyIntAc (L : LeadingTermMap S (labelSpace ϑ)) : KLabelledRVModP (labelSpace ϑ) :=
   if h : FYConditions L then (Classical.choice h.2).fyClass else 0
 

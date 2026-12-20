@@ -6,7 +6,8 @@ For `A ⊆ VF^n` and `g, f : A → VF` definable over `ℂ` (in the paper, the t
 `g`, `f`), positive integers `m_2 < m_3 < … < m_ℓ` and `N` with `N/m_2 > ρ(g, f)`, and
 `H_i = g^N + ∑_{2 ≤ j ≤ i} f^{m_j}`:
 
-* **Theorem 10.3** (`theorem_10_3`): with the inputs read as in Remark 10.2,
+* **Theorem 10.3** (`theorem_10_3`), the section-free form of [FY, Theorem 5.37] with the inputs
+  corrected as in Remark 10.2:
   `𝒮_{H_ℓ} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^{m_2}} + ∑_{2 < i ≤ ℓ} 𝒮_{f^{m_i}}([Z_{H_{i−1}}])
     − ∑_{2 ≤ i ≤ ℓ} Ψ_{ϑ^{(i)}}(∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}])`,
   the formula of [FY, Theorem 5.37]; the inputs satisfy the two conditions of [FY, Definition 5.23].
@@ -55,7 +56,8 @@ def psiFY (N : ℕ) (m : ℕ → ℕ+) (ℓ : ℕ) (hm : StrictMonoOn m (Set.Icc
 and
 `𝒮_{g^N + ∑_{2 ≤ j ≤ ℓ} f^{m_j}} = 𝒮_{g^N}([Z_f]) + 𝒮_{f^{m_2}} + ∑_{2 < i ≤ ℓ} 𝒮_{f^{m_i}}([Z_{H_{i−1}}])
   − ∑_{2 ≤ i ≤ ℓ} Ψ_{ϑ^{(i)}}(∫^ac_{ϑ^{(i)}}[g_i^N ⊕ f_i^{b'_i}])`,
-the formula of [FY, Theorem 5.37]. -/
+the formula of [FY, Theorem 5.37], in its section-free form, with the inputs corrected as in
+Remark 10.2, for `A`, `g`, `f` definable over `ℂ`. -/
 theorem theorem_10_3 (hg : ∀ x : A, 1 < Values.vfValueHom ((g x).val 0))
     (hf : ∀ x : A, 1 < Values.vfValueHom ((f x).val 0))
     {Wsl : Finset ℚ} {E : Finset (ℚ × ℂ)}
