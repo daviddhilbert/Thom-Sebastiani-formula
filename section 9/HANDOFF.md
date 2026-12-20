@@ -52,18 +52,14 @@ maps `g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpa
 
 ## Notes for later sections
 
-* Section 10 (comparison with Fichou–Yin, Theorem 5.37, for several powers): Theorem 9.4 is stated
-  for any `A` and `g`, `f` over `ℂ` with `v(g) > 0` and `v(f) > 0`; no tube versions were added. On
-  the tube `tubeC F` of Section 8, both hypotheses come from Section 8's `polyMapC_value_pos`
-  (`g(0) = 0` and `f(0) = 0`; unlike the Main Theorem of Section 8, Section 9 needs `f(0) = 0`), and
-  `milnorOpC (tubeC F) (hMap (polyMapC _ g) (polyMapC _ f) N m ℓ)` must be identified with Section 2's
-  `milnorOp` of the polynomial `g^N + ∑_j f^{m_j}` on the tube, as Section 8's
-  `milnorSumPow_polyMapC`, `milnorSumPow_tubeC` do for `g^N + f^M`. The terms to compare with
-  Fichou–Yin are `L_i` (`lClass`), `Ψ_{ϑ^{(i)}}(B_i)` (`psiB`, `bClass`, with the weight sequences
-  `thetaSeq`), and `B_2 = B_{N,M}` (`bClass_two`, `psi_bClass_two`). The set of walls `W` is
-  supplied, for (b), by Section 5's `wallData_exists`.
-* Theorem 9.4 (b) needs only `v(g) > 0`; Proposition 9.1 (b) is stated for `c` with
-  `c_2 c^d = −1` (the paper's (b) needs this precision).
+* Theorem 9.4 is stated for any `A` and `g`, `f` over `ℂ`, with `v(g) > 0` and `v(f) > 0` where the
+  proofs use them; Section 9 has no tube versions. Unlike the Main Theorem of Section 8, Theorem 9.4
+  (a) needs `v(f) > 0`, so on the tube it needs `f(0) = 0` as well as `g(0) = 0`. Section 10 does
+  the work on the tube: it identifies `𝒮_{H_ℓ}` there with the motivic Milnor fiber of
+  `g^N + ∑_j f^{m_j}` (`hMap_polyMapC`, `milnorOpC_hMap_tubeC`) and proves Theorem 10.3, which
+  rests on Theorem 9.4 (a), on the tube for `g(0) = f(0) = 0` (`theorem_10_3_tube`).
+* Theorem 9.4 (b) needs only `v(g) > 0`; Proposition 9.1 (b) is stated, as in the paper, for `c`
+  with `c_2 c^d = −1`.
 * Upstream modules imported by Section 9 beyond the earlier sections (all prebuilt):
   `Section7.GeneralizedHensel` (special-transformations), `«section 2».Henselianity`
   (diamond-integral), `FubiniTheorems.Fubini.NativeVFPullbackValues`,
@@ -75,13 +71,3 @@ maps `g f : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawVFSpa
   the first exact coordinate is determined by the second, in `Replace.lean`; the analogue for the
   Milnor slice of `g^N B^*` in `PolyContact.lean`), and the residue roots of `Y^d + c₂⁻¹` (`exists_scaledRoot_of_value_pos` in
   `PolyCancel.lean`).
-
-## Sentence for the README (to be added by the coordinating session)
-
-Section 9 (several powers) is formalized in full: Proposition 9.1 (the formula for `g^N + P(f)`
-for every complex polynomial `P` without constant term, with the contact classes `C_{q,P}(c; N)` and
-their cancellation for `c_2 c^d = −1` off the exceptional pairs), the arrangement of Fichou and Yin
-(the weight sequences `ϑ^{(i)}`, the classes `B_i` with `B_2 = B_{N,M}`), Lemma 9.2 (the iterated
-convolutions `Ψ_{ϑ^{(i)}}(B_i) = A_i`), Lemma 9.3 (`A_i = L_i` under uniform exact presentations)
-and Theorem 9.4 (a), (b), for any set `A` and functions `g`, `f` definable over `ℂ` with
-`v(g) > 0` and `v(f) > 0` on `A` (true on the tube) where the proofs use them.
