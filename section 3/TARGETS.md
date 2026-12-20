@@ -17,11 +17,11 @@ All declarations are in the namespace `AllExponent.Section3`.
 | Lemma 3.1, with `RV`- and `Γ`-parameters (in particular rational values) | `lemma_3_1_params`, `lemma_3_1_S0` | `Elimination` | proved |
 | Lemma 3.1, with `Γ`-variables | `lemma_3_1_gamma`, `lemma_3_1_gamma_params`, `lemma_3_1_gamma_S0` | `Elimination` | proved |
 | Lemma 3.2 (lifts retaining the labels), over `𝕊₀`, families in `VF^n` | `RVFamily`, `RVFamily.liftCarrier`, `LabelledLiftPiece`, `lemma_3_2` | `Lifting` | proved |
-| Lemma 3.2, families in `VF^n × RV₀^r` with finite fibers | `lemma_3_2_finite_fibres` | `Lifting` | proved |
-| Lemma 3.2 over `ℂ`, and over any base with real part `ℂ` | `lemma_3_2_C`, `lemma_3_2_C_finite_fibres`, `lemma_3_2_finite_fibres_params` | `Lifting` | proved |
+| Lemma 3.2, the same for definable subsets of `VF^n × RV₀^{e′}` with finite fibers over `VF^n` (in Lean `RV₀^r`, the last factor of `paramMixedSpace p n r`, so `r = e′`) | `lemma_3_2_finite_fibres` | `Lifting` | proved |
+| Lemma 3.2, last sentence: if `(A_a)_a` and `(ρ_a)_a` are definable over `ℂ` with the parameters `a`, then so are the objects, maps and bijections; also over any base with real part `ℂ` | `lemma_3_2_C` (with finite fibers: `lemma_3_2_C_finite_fibres`); `lemma_3_2_finite_fibres_params` | `Lifting` | proved |
 | Lemma 3.3 (homogeneous decomposition), over `ℂ`, with cones | `monomial`, `residueTorus`, `sharp`, `IsRelOpenRatCone`, `SpansCharacters`, `HomogeneousPiece`, `graphSet`, `lemma_3_3` | `Homogeneous` | proved |
 | Lemma 3.3 with rational value parameters, with rational polyhedra | `IsRelOpenRatPolyhedron`, `lemma_3_3_rational` | `Homogeneous` | proved |
-| Remark after Lemma 3.3: `D` spans `ℚ^k`; a monomial of value `0` on a piece has no `u`-part | `HomogeneousPiece.D_spans`, `lemma_3_3_value_zero` | `Homogeneous` | proved |
+| Remark after Lemma 3.3: `D` spans `ℚ^k`; a map `h(z) u^a` whose value is `0` on the piece has `a = 0` (for every function `h` on `Z` of value `0`, that is residue-valued, not only for monomials) | `HomogeneousPiece.D_spans`, `lemma_3_3_value_zero` | `Homogeneous` | proved |
 | Lemma 3.3 (a): the residue factor `Z` is a constructible subset of the residue torus defined over `ℂ` | `cRes`, `residueRV_cRes`, `IsConstructibleOverC`, `lemma_3_3_constructible`, `HomogeneousPiece.Z_constructible` | `Constructible` | proved |
 | Lemma 3.3, last sentence: sets in `RV₀^n`, by the partition according to the vanishing coordinates, over `ℂ` and with rational values | `zeroExtend`, `graphSet0`, `lemma_3_3_RV0`, `lemma_3_3_RV0_rational` | `ZeroCoordinates` | proved |
 
@@ -51,7 +51,8 @@ All declarations are in the namespace `AllExponent.Section3`.
    union of definable sets `zeroExtend e '' P`: the coordinates outside the image of the order
    embedding `e` vanish, and the others form a piece `P` of Lemma 3.3 in `(RV^×)^K`. Several pieces
    may have the same vanishing coordinates.
-6. **Lemma 3.2 over `ℂ`.** The paper states Lemma 3.2 over `𝕊₀`, but Sections 5–7 and 11 apply it to
-   data over `ℂ` and then Lemma 3.3 over `ℂ` (cones); `lemma_3_2_C` keeps the presentation definable
-   over `ℂ`. The general form `lemma_3_2_finite_fibres_params` allows any `Γ`-parameters with real
-   part `ℂ`.
+6. **Lemma 3.2 over `ℂ`.** The last sentence of Lemma 3.2 (data definable over `ℂ` with the
+   parameters `a` give objects, maps and bijections definable over `ℂ`) is `lemma_3_2_C`, and
+   `lemma_3_2_C_finite_fibres` for subsets of `VF^n × RV₀^{e′}` with finite fibers. Sections 5–7
+   and 11 apply it to data over `ℂ` and then Lemma 3.3 over `ℂ` (cones). The general form
+   `lemma_3_2_finite_fibres_params` allows any `Γ`-parameters with real part `ℂ`.

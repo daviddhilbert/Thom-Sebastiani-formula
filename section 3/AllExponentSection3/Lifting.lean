@@ -23,9 +23,10 @@ over `𝕊₀` with the parameters `a`" means that the total space, or the graph
 * `LabelledLiftPiece A ρ`: a part `A'` of `A` with a family of bijections `A'_a → 𝕃 U_a` that
   transforms `ρ_a` into `ρ_{U, a} ∘ pr_{U_a}`.
 * `lemma_3_2`: `A` is a finite disjoint union of such parts (`lemma_3_2_finite_fibres`: also for
-  subsets of `VF^n × RV₀^r` with finite fibers over `VF^n`), over `𝕊₀`; `lemma_3_2_C`,
-  `lemma_3_2_C_finite_fibres`: over `ℂ`; `lemma_3_2_finite_fibres_params`: over any base with real
-  part `ℂ`. -/
+  subsets of `VF^n × RV₀^r` with finite fibers over `VF^n`, the paper's `VF^n × RV₀^{e′}`), over
+  `𝕊₀`; `lemma_3_2_C`, `lemma_3_2_C_finite_fibres`: over `ℂ` (the last sentence of the lemma: data
+  definable over `ℂ` give a presentation definable over `ℂ`); `lemma_3_2_finite_fibres_params`: over
+  any base with real part `ℂ`. -/
 
 set_option autoImplicit false
 set_option backward.isDefEq.respectTransparency false
@@ -657,7 +658,8 @@ theorem lemma_3_2_finite_fibres_params (B : Base (M := 𝕌)) (hB : B.real = Rem
       exact ⟨(Ψ a).property, fun _ => Iff.rfl⟩
 
 /-- **Lemma 3.2 (lifts retaining the labels), for sets with finite `RV`-fibers**: the statement of
-the paper, over `𝕊₀ = ℂ ∪ ℚ`. -/
+the paper for definable subsets of `VF^n × RV₀^{e′}` with finite fibers over `VF^n` (here
+`RV₀^r`, so `r = e′`), over `𝕊₀ = ℂ ∪ ℚ`. -/
 theorem lemma_3_2_finite_fibres {p n r e : ℕ}
     (A : GammaGroundDefSet ambient.hc S0_base (paramMixedSpace p n r))
     (hA : ∀ (a : Fin p → VFU) (x : Fin n → VFU), {w : Fin r → RV0U | (a, (x, w)) ∈ A.carrier}.Finite)
@@ -682,9 +684,10 @@ theorem lemma_3_2 {p n e : ℕ}
       (⋃ i, (P i).piece.carrier) = A.carrier :=
   lemma_3_2_finite_fibres A (fun _ _ => Set.toFinite _) ρ
 
-/-- **Lemma 3.2 over `ℂ`, for sets with finite `RV`-fibers**: for data definable over `ℂ` (no
-rational values), the presentation is definable over `ℂ`, as used with Lemma 3.3 over `ℂ` in
-Sections 5–7 and 11. -/
+/-- **Lemma 3.2 over `ℂ`, for sets with finite `RV`-fibers**: the last sentence of the lemma, for
+definable subsets of `VF^n × RV₀^{e′}` with finite fibers over `VF^n`: if `(A_a)_a` and `(ρ_a)_a`
+are definable over `ℂ` with the parameters `a` (no rational values), then so are the objects, maps
+and bijections. Used with Lemma 3.3 over `ℂ` in Sections 5–7 and 11. -/
 theorem lemma_3_2_C_finite_fibres {p n r e : ℕ}
     (A : GammaGroundDefSet ambient.hc C_base (paramMixedSpace p n r))
     (hA : ∀ (a : Fin p → VFU) (x : Fin n → VFU), {w : Fin r → RV0U | (a, (x, w)) ∈ A.carrier}.Finite)
@@ -694,8 +697,9 @@ theorem lemma_3_2_C_finite_fibres {p n r e : ℕ}
       (⋃ i, (P i).piece.carrier) = A.carrier :=
   lemma_3_2_finite_fibres_params C_base rfl A hA ρ
 
-/-- **Lemma 3.2 over `ℂ`**: families of subsets of `VF^n` with labels, definable over `ℂ` with the
-`VF`-parameters `a`; the presentation is definable over `ℂ` with the parameters `a`. -/
+/-- **Lemma 3.2 over `ℂ`** (the last sentence of the lemma): if the family `(A_a)_a` of subsets of
+`VF^n` and the labels `(ρ_a)_a` are definable over `ℂ` with the `VF`-parameters `a`, then so are the
+objects, maps and bijections of the presentation. -/
 theorem lemma_3_2_C {p n e : ℕ}
     (A : GammaGroundDefSet ambient.hc C_base (paramMixedSpace p n 0))
     (ρ : GammaGroundMap A (GammaGroundDefSet.univ ambient.hc C_base (rawRVSpace (M := 𝕌) e))) :

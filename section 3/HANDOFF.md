@@ -29,8 +29,10 @@
   `RV[k]`-objects with labels, with total space `domain`, designated map `volume`, labels `label`),
   `RVFamily.liftCarrier`, `LabelledLiftPiece B A ρ` (a part of `A`, a family `family`, a fiberwise
   bijection `map` onto the lifts that preserves the parameters and the labels). `lemma_3_2`,
-  `lemma_3_2_finite_fibres` (over `𝕊₀`), `lemma_3_2_C`, `lemma_3_2_C_finite_fibres` (over `ℂ`, to
-  be followed by `lemma_3_3`), `lemma_3_2_finite_fibres_params` (real part `ℂ`, any `Γ`-parameters).
+  `lemma_3_2_finite_fibres` (over `𝕊₀`; subsets of `VF^n × RV₀^{e′}` with finite fibers, with
+  `r = e′`), `lemma_3_2_C`, `lemma_3_2_C_finite_fibres` (over `ℂ`: the last sentence of the lemma;
+  to be followed by `lemma_3_3`), `lemma_3_2_finite_fibres_params` (real part `ℂ`, any
+  `Γ`-parameters).
   For data without parameters take `p = 0`.
 * `Homogeneous`: `monomial`, `RVU` (`RV^×`), `vrv`, `residueTorus`, `sharp` (`D^♯`),
   `IsRelOpenRatCone`, `IsRelOpenRatPolyhedron`, `SpansCharacters`, `HomogeneousPiece B N` (fields

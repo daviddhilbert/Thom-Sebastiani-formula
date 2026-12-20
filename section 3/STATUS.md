@@ -13,7 +13,9 @@ and status are in `TARGETS.md`.
   over quantifier-free well-sorted formulas.
 * `Lifting.lean` (Lemma 3.2): done. Families with `VF`-parameters, over `𝕊₀`, over `ℂ`, and over any
   base with real part `ℂ`: a finite partition into parts with fiberwise bijections onto families of
-  lifts of `RV[*]`-objects that keep the labels, all definable uniformly in the parameters. Proved from
+  lifts of `RV[*]`-objects that keep the labels, all definable uniformly in the parameters; also for
+  subsets of `VF^n × RV₀^{e′}` with finite fibers, and, for data over `ℂ`, with a presentation
+  definable over `ℂ` (the last sentence of the lemma). Proved from
   the partial contraction program of the integration-in-ACVF formalization (the labels are adjoined as
   `RV`-coordinates, which the program keeps), and a partition by the vanishing volume coordinates.
 * `Homogeneous.lean` (Lemma 3.3 and the remark after it): done. Over `ℂ`, finite partitions of graphs
