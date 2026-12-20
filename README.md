@@ -174,7 +174,29 @@ These results are stated for any set `A` and functions `g`, `f` definable over `
 (a) and Theorem 9.4 (a) take `v(g) > 0` and `v(f) > 0` on `A`, and the parts (b) take `v(g) > 0`;
 both hold on the tube.
 
-The results of Sections 10 and 11 are not formalized yet.
+Section 10 (Comparison with the formula of Fichou and Yin) is formalized in full, except Remarks
+10.4 and 10.5; [`section 10/TARGETS.md`](section%2010/TARGETS.md) lists its statements with their
+Lean names. It contains:
+
+- the objects of Fichou and Yin that the section uses, defined without a cross-section: the sets
+  `𝒳^♯_{h,γ}` of [FY, Notation 5.29], the two conditions of [FY, Definition 5.23], and the angular
+  integral `∫^ac_ϑ` of [FY, Remark 5.27];
+- Proposition 10.1 (a) and (b);
+- Remark 10.2: the inputs `g_i^N ⊕ f_i^{b'_i}` of [FY, Theorem 5.37], whose angular classes are the
+  classes `B_i` of Section 9, with `B_{N,M}` at `i = 2`;
+- Theorem 10.3, the formula of [FY, Theorem 5.37] for all `m_2 < … < m_ℓ` and `N/m_2 > ρ(g, f)`,
+  without [FY, Hypothesis 5.35], for any set `A` with `v(g) > 0` and `v(f) > 0`, and as a closed
+  statement on the tube of the origin for complex polynomials with `g(0) = f(0) = 0`;
+- the identification announced in the Main Theorem (d): on the tube, for complex polynomials with
+  `g(0) = 0`, the reduced formula is the formula of [FY, Theorem 5.37] for `ℓ = 2`.
+
+The second condition of [FY, Definition 5.23] is stated in the uniform form that [FY, Remark 5.27]
+uses: the fibers are presented by objects that depend only on the leading terms. The angular
+integral is formed from one such presentation, and its convolutions are proved not to depend on the
+choice. Remark 10.4 (the dictionary with the twistback) is outside the formalization, and Remark
+10.5 is not used in the paper.
+
+The results of Section 11 (Examples) are not formalized.
 
 Build and audit:
 
