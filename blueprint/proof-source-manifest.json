@@ -1,0 +1,20 @@
+{
+  "proof_revision": "6bff412041ad51f6696e3e61004b95ba2242c26d",
+  "evidence": "The Lean build workflow (.github/workflows/lean.yml) builds the default target AllExponent, which imports the libraries of Sections 1-11, and runs verification/AxiomAudit.lean, which checks that every declaration of the formalization depends only on propext, Classical.choice and Quot.sound. The blueprint links a declaration of this repository only if it lies in a module that the root AllExponent imports; declarations of the pinned providers are linked at their pinned revisions. This documentation build reads the sources; it does not run Lean.",
+  "pins": {
+    "acvf_qe": "1018f7a36f0c2435e9146915ef7a0f60ba19dbd4",
+    "diamond_integral": "91e323df7a010f1e0811aa35aa250b0395e88f47",
+    "fubini_theorems": "5b547c1ab198c59ca380993afb3a779579696a80",
+    "hilbert-mathlib": "3f3efa86f6dd85c00db1cb9a7ad242b1e0a49ecf",
+    "integration_in_acvf": "7238c3863ef7ea65ab3c21bcb0982be4cac9728f",
+    "special_transformations": "37e4dfacb293f38db28b2d8eca46a285eead3127"
+  },
+  "sha256": {
+    "paper/all-exponent.tex": "60c29529ec401e1cd48bcd4a1790b89d4ee64a1be4d96f82369ff237b175816f",
+    "lake-manifest.json": "2c27476d3abd0fd7370a1073040c772a8da6529050f918276fa2f7d85e24dda2",
+    "lakefile.toml": "84a1a10ed764a84336204b1d1b44d99d2a355e19f3d4dae337911f5463b9d06a",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c",
+    "AllExponent.lean": "789d2277e4f9ef361a52d89a77f6f02a989c206c9336fc111642d8b9565ce30d",
+    "verification/AxiomAudit.lean": "f5effe6d5f2574c8b2ca15ef9eaa22c418c0e4864977bd0561c588a0bc0b9112"
+  }
+}

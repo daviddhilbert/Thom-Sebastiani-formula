@@ -1,0 +1,68 @@
+[
+  {
+    "number": 1,
+    "title": "Introduction",
+    "label": "section-1",
+    "intro": "This blueprint follows the paper \\emph{A local Thom--Sebastiani formula for all exponents}, in its final form \\href{https://github.com/daviddhilbert/Thom-Sebastiani-formula/blob/main/paper/all-exponent.pdf}{in this repository}, and links its items to the Lean 4 formalization. Its sections and numbers are those of the paper: Lemma 7.3 here is Lemma 7.3 there. Notions defined in running text, which the paper does not number, are numbered by their subsection, as \\S2.3.\n\nEach node is one item: every numbered definition, lemma, proposition, theorem, corollary, remark, example and equation, the Main Theorem of the introduction, and every notion defined in running text that a later statement uses. Its status is \\emph{formalized}, \\emph{partial} (formalized in a narrower or different form, explained in a note) or \\emph{not formalized}. The formalization covers Sections 2--10; the Main Theorem is stated and proved in Sections 8 and 10, and Section 11 (Examples) is not formalized. [FY] is Fichou and Yin, \\emph{Motivic integration and Milnor fiber} (arXiv:1810.03561), and [FoY] is Forey and Yin, \\emph{Bounded integral and motivic Milnor fiber}, formalized in \\href{https://github.com/daviddhilbert/diamond-integral}{diamond-integral}."
+  },
+  {
+    "number": 2,
+    "title": "Preliminaries",
+    "label": "section-2",
+    "intro": "The ground, the tube of the point, the motivic volume and the comparison $\\Theta$, the motivic Milnor fibers $\\Sm{h}([D])$, the operators $R_m$, and the angular classes and convolutions of Fichou and Yin, defined without a cross-section."
+  },
+  {
+    "number": 3,
+    "title": "Uniform preparation",
+    "label": "section-3",
+    "intro": "Elimination of $\\VF$-parameters, lifts retaining the labels, and the homogeneous decomposition of definable sets by relatively open rational polyhedral cones."
+  },
+  {
+    "number": 4,
+    "title": "Motivic volumes of prepared sets",
+    "label": "section-4",
+    "intro": "Polyhedral Fubini for the bounded Euler characteristic, the evaluation of motivic volumes on prepared pieces, integration over a value coordinate, and angular classes of definable sets."
+  },
+  {
+    "number": 5,
+    "title": "Walls and exceptional pairs",
+    "label": "section-5",
+    "intro": "The slice functions and their walls, the jumps, uniform exact presentations and the exceptional pairs, and the set $W$ of (5.6)."
+  },
+  {
+    "number": 6,
+    "title": "The two tails",
+    "label": "section-6",
+    "intro": "The regions where one of the two powers dominates, rescaling, and the tails as sums of jumps."
+  },
+  {
+    "number": 7,
+    "title": "The region of equal order",
+    "label": "section-7",
+    "intro": "The angular inputs $B_{N,M}$ and $D_q(c)$, radial invariance, the contact classes, and the cancellation theorem."
+  },
+  {
+    "number": 8,
+    "title": "The formula for all exponents",
+    "label": "section-8",
+    "intro": "Theorem 8.1, the formula for $\\Sm{g^N + f^M}$ for all exponents, and the contact term as an integral (Remark 8.2)."
+  },
+  {
+    "number": 9,
+    "title": "Several powers",
+    "label": "section-9",
+    "intro": "A polynomial in the second function, the arrangement of Fichou and Yin, and the formula for several powers."
+  },
+  {
+    "number": 10,
+    "title": "Comparison with the formula of Fichou and Yin",
+    "label": "section-10",
+    "intro": "The objects of Fichou and Yin that the comparison uses, the admissibility of the inputs, and the formula of [FY, Theorem 5.37] for all exponents."
+  },
+  {
+    "number": 11,
+    "title": "Examples",
+    "label": "section-11",
+    "intro": "Examples of the formula. This section is not formalized."
+  }
+]

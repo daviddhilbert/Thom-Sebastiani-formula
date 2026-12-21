@@ -1,0 +1,326 @@
+\theoremstyle{definition}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{formula}{Equation}[section]
+% Items without a number in the paper: the generator sets \thenotion, \thefact and
+% \themaintheorem to the item's section or subsection (or to nothing) before each one.
+\newtheorem{notion}{Definition}
+\newtheorem{fact}{Fact}
+\newtheorem{maintheorem}{Main Theorem}
+\newcommand{\formulaname}{Equation}
+\newcommand{\notionname}{Definition}
+\newcommand{\factname}{Fact}
+\newcommand{\maintheoremname}{Main Theorem}
+\newtheorem{assumption}{External hypothesis}
+% Macros of the paper (paper/all-exponent.tex); its paired delimiters are given in a simple form.
+\newcommand{\set}[1]{\{#1\}}
+\newcommand{\given}{\mid}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\Sm}[1]{\mathscr S_{#1}}
+\newcommand{\Volt}{\Vol_t}
+\newcommand{\evt}{\mathrm{ev}_t}
+\newcommand{\Ld}{\mathbb L}
+\newcommand{\Torus}{{\mathbb G_m}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Kang}{\ggk^{\bm 1}\Var_{\C}}
+\newcommand{\Kangtwo}{\ggk^{\bm 2}\Var_{\C}}
+\newcommand{\bm}[1]{\boldsymbol{#1}}
+\DeclareMathOperator{\VF}{VF}
+\DeclareMathOperator{\ACVF}{ACVF}
+\DeclareMathOperator{\RV}{RV}
+\DeclareMathOperator{\DC}{DC}
+\DeclareMathOperator{\MM}{\mdl M}
+\DeclareMathOperator{\LL}{\mathcal{L}}
+\DeclareMathOperator{\OO}{\mdl O}
+\DeclareMathOperator{\II}{\mathcal{I}}
+\DeclareMathOperator{\CC}{\mathcal{C}}
+\DeclareMathOperator{\UU}{\mathfrak{U}}
+\DeclareMathOperator{\rk}{rk}
+\DeclareMathOperator{\otp}{otp}
+\DeclareMathOperator{\ann}{Ann}
+\DeclareMathOperator{\ran}{ran}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\cod}{cod}
+\DeclareMathOperator{\id}{id}
+\DeclareMathOperator{\ad}{AD}
+\DeclareMathOperator{\ed}{ED}
+\DeclareMathOperator{\cd}{CD}
+\DeclareMathOperator{\Th}{Th}
+\DeclareMathOperator{\tp}{tp}
+\DeclareMathOperator{\Hom}{Hom}
+\DeclareMathOperator{\im}{im}
+\DeclareMathOperator{\lh}{lh}
+\DeclareMathOperator{\lcm}{lcm}
+\DeclareMathOperator{\spec}{Spec}
+\DeclareMathOperator{\ck}{coker}
+\DeclareMathOperator{\aut}{Aut}
+\DeclareMathOperator{\ext}{Ext}
+\DeclareMathOperator{\maxlim}{max\,lim}
+\DeclareMathOperator{\td}{tr\,deg}
+\DeclareMathOperator{\tc}{tr\,cl}
+\DeclareMathOperator{\ord}{Ord}
+\DeclareMathOperator{\cha}{char}
+\DeclareMathOperator{\ac}{\overline{ac}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Graph}{Graph}
+\DeclareMathOperator{\quot}{Quot}
+\DeclareMathOperator{\acl}{acl}
+\DeclareMathOperator{\dcl}{dcl}
+\DeclareMathOperator{\pr}{pr}
+\DeclareMathOperator{\alg}{ac}
+\DeclareMathOperator{\avg}{avg}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\mgl}{GL}
+\DeclareMathOperator{\msl}{SL}
+\DeclareMathOperator{\jcb}{Jcb}
+\DeclareMathOperator{\K}{\mathbb{k}}
+\DeclareMathOperator{\dvn}{div}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\Jac}{Jac}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\res}{res}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathbb{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\D}{\mathbb{D}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\G}{\mathbb{G}}
+\newcommand{\I}{\mathbb{I}}
+\newcommand{\KK}{\mathbb{K}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\M}{\mathbb{M}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\dS}{\mathbb{S}}
+\newcommand{\dO}{\mathbb{O}}
+\newcommand{\PP}{\mathbb{P}}
+\newcommand{\p}{$p$\nobreakdash}
+\newcommand{\omin}{$o$\nobreakdash}
+\newcommand{\bmin}{$b$\nobreakdash}
+\newcommand{\cmin}{$C$\nobreakdash}
+\newcommand{\vmin}{$V$\nobreakdash}
+\newcommand{\T}{$T$\nobreakdash}
+\newcommand{\NN}{$N$\nobreakdash}
+\newcommand{\aldash}{$\alpha$\nobreakdash}
+\newcommand{\bedash}{$\beta$\nobreakdash}
+\newcommand{\omdash}{$\omega$\nobreakdash}
+\newcommand{\gadash}{$\gamma$\nobreakdash}
+\newcommand{\lexp}[2]{{\vphantom{#2}}^{#1}{#2}}
+\newcommand{\dand}{\quad \text{and} \quad}
+\newcommand{\tand}{~\text{and}~}
+\newcommand{\gP}{\mathfrak{P}}
+\newcommand{\gR}{\mathfrak{R}}
+\newcommand{\gA}{\mathfrak{A}}
+\newcommand{\gB}{\mathfrak{B}}
+\newcommand{\gC}{\mathfrak{C}}
+\newcommand{\gD}{\mathfrak{D}}
+\newcommand{\gE}{\mathfrak{E}}
+\newcommand{\gF}{\mathfrak{F}}
+\newcommand{\gG}{\mathfrak{G}}
+\newcommand{\gH}{\mathfrak{H}}
+\newcommand{\gI}{\mathfrak{I}}
+\newcommand{\gJ}{\mathfrak{J}}
+\newcommand{\gM}{\mathfrak{M}}
+\newcommand{\gN}{\mathfrak{N}}
+\newcommand{\gO}{\mathfrak{O}}
+\newcommand{\gZ}{\mathfrak{Z}}
+\newcommand{\ga}{\mathfrak{a}}
+\newcommand{\gb}{\mathfrak{b}}
+\newcommand{\gc}{\mathfrak{c}}
+\newcommand{\gd}{\mathfrak{d}}
+\newcommand{\gee}{\mathfrak{e}}
+\newcommand{\gf}{\mathfrak{f}}
+\newcommand{\frakg}{\mathfrak{g}}
+\newcommand{\gh}{\mathfrak{h}}
+\newcommand{\gi}{\mathfrak{i}}
+\newcommand{\gj}{\mathfrak{j}}
+\newcommand{\gk}{\mathfrak{k}}
+\newcommand{\gl}{\mathfrak{l}}
+\newcommand{\gm}{\mathfrak{m}}
+\newcommand{\gn}{\mathfrak{n}}
+\newcommand{\go}{\mathfrak{o}}
+\newcommand{\gp}{\mathfrak{p}}
+\newcommand{\gq}{\mathfrak{q}}
+\newcommand{\gr}{\mathfrak{r}}
+\newcommand{\gs}{\mathfrak{s}}
+\newcommand{\gt}{\mathfrak{t}}
+\newcommand{\gu}{\mathfrak{u}}
+\newcommand{\gv}{\mathfrak{v}}
+\newcommand{\gw}{\mathfrak{w}}
+\newcommand{\gx}{\mathfrak{x}}
+\newcommand{\gy}{\mathfrak{y}}
+\newcommand{\gz}{\mathfrak{z}}
+\newcommand{\0}{\emptyset}
+\newcommand{\disa}{\mathpzc a}
+\newcommand{\disb}{\mathpzc b}
+\newcommand{\disc}{\mathpzc c}
+\newcommand{\disd}{\mathpzc d}
+\newcommand{\dise}{\mathpzc e}
+\newcommand{\dish}{\mathpzc h}
+\newcommand{\diso}{\mathpzc o}
+\newcommand{\disr}{\mathpzc r}
+\newcommand{\diss}{\mathpzc s}
+\newcommand{\pM}{\mathpzc M}
+\newcommand{\pF}{\mathpzc F}
+\newcommand{\pL}{\mathpzc L}
+\newcommand{\dbra}[1]{ \,[\mkern-6.8mu[\, #1 \,]\mkern-6.8mu]}
+\newcommand{\dpar}[1]{ (\mkern-4mu (#1 )\mkern-4mu )}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\seq}[1]{\left<#1\right>}
+\newcommand{\wt}[1]{\widetilde{#1}}
+\newcommand{\wh}[1]{\widehat{#1}}
+\newcommand{\usub}[2]{#1_{\textup{#2}}}
+\newcommand{\dhat}[1]{\Hat{\Hat{#1}}}
+\newcommand{\btd}{\bigtriangledown}
+\newcommand{\btu}{\bigtriangleup}
+\newcommand{\lan}[3]{\mathcal{L}_{#1 \textup{#2} #3}}
+\newcommand{\psp}[3]{\prescript{#1}{#2}{#3}}
+\newcommand{\mdl}[1]{\mathcal{#1}}
+\newcommand{\bo}[1]{\mathbf{#1}}
+\newcommand{\bb}[1]{\mathbb{#1}}
+\newcommand{\comp}{\thicksim}
+\newcommand{\limplies}{\rightarrow}
+\newcommand{\lfollows}{\rightarrow}
+\newcommand{\liff}{\leftrightarrow}
+\newcommand{\ex}[1]{\exists #1 \;}
+\newcommand{\fa}[1]{\forall #1 \;}
+\newcommand{\lImplies}{\Rightarrow}
+\newcommand{\lFollows}{\Leftarrow}
+\newcommand{\lIff}{\Longleftrightarrow}
+\newcommand{\inot}{\mathord{\sim}}
+\newcommand{\lam}[1]{\lambda #1 \;}
+\newcommand{\proves}{\vdash}
+\newcommand{\forces}{\Vdash}
+\newcommand{\nforces}{\nVdash}
+\newcommand{\wtbo}[1]{\widetilde{\mathbf{#1}}}
+\newcommand{\rest}{\upharpoonright}
+\newcommand{\lbar}{\vec}
+\newcommand{\ulin}{\underline}
+\newcommand{\fun}{\longrightarrow}
+\newcommand{\efun}{\longmapsto}
+\newcommand{\sub}{\subseteq}
+\newcommand{\esub}{\preceq}
+\newcommand{\mi}{\smallsetminus}
+\newcommand{\xfun}{\xrightarrow}
+\newcommand{\dbar}[1]{\bar{\bar{#1}}}
+\newcommand{\dia}{\diamond}
+\newcommand{\colim}[1]{\underset{#1}{\text{colim}}\,}
+\newcommand{\dash}{\mathalpha{\mbox{-}}}
+\newcommand{\goedel}[1]{\ulcorner #1 \urcorner}
+\newcommand{\la}{\langle}
+\newcommand{\ra}{\rangle}
+\newcommand{\half}{\frac{1}{2}}
+\newcommand{\concat}{\mathord{\hat{\;}}}
+\DeclareMathOperator{\mVF}{{\mu}{\VF}}
+\DeclareMathOperator{\mgVF}{{\mu} {\VF}}
+\DeclareMathOperator{\mRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mgRV}{{\mu}{\RV}}
+\DeclareMathOperator{\mG}{{\mu}{\Gamma}}
+\DeclareMathOperator{\RES}{RES}
+\DeclareMathOperator{\mgRES}{{\mu}{\RES}}
+\DeclareMathOperator{\mRES}{{\mu}{\RES}}
+\DeclareMathOperator{\isp}{I_{sp}}
+\DeclareMathOperator{\misp}{\mu I_{sp}}
+\DeclareMathOperator{\mgisp}{{\mu}{I_{sp}}}
+\DeclareMathOperator{\mispdb}{\mu D_{sp}}
+\DeclareMathOperator{\mgispdb}{{\mu_{\Gamma}}{D_{sp}}}
+\DeclareMathOperator{\mgD}{{\mu}{\bb D}}
+\DeclareMathOperator{\mgE}{{\mu}{\bb E}}
+\DeclareMathOperator{\mgL}{{\mu}{\bb L}}
+\DeclareMathOperator{\mL}{{\mu}{\bb L}}
+\DeclareMathOperator{\vgRES}{{\vol_{\Gamma}}{\RES}}
+\newcommand{\maRV}[1]{{\mu_{#1}}{\RV}}
+\newcommand{\maG}[1]{{\mu_{#1}}{\Gamma}}
+\newcommand{\maRES}[1]{{\vol_{#1}}{\RES}}
+\DeclareMathOperator{\rv}{rv}
+\DeclareMathOperator{\sn}{sn}
+\DeclareMathOperator{\stan}{st}
+\DeclareMathOperator{\csn}{csn}
+\DeclareMathOperator{\rcsn}{\overline {csn}}
+\DeclareMathOperator{\vv}{val}
+\DeclareMathOperator{\orb}{orb}
+\DeclareMathOperator{\vs}{vs}
+\DeclareMathOperator{\mor}{Mor}
+\DeclareMathOperator{\gsk}{\mathbf{K}_+}
+\DeclareMathOperator{\ggk}{\mathbf{K}}
+\DeclareMathOperator{\sgsk}{!\mathbf{K}_+}
+\DeclareMathOperator{\sggk}{!\mathbf{K}}
+\DeclareMathOperator{\ob}{Ob}
+\DeclareMathOperator{\fn}{FN}
+\DeclareMathOperator{\fib}{fib}
+\DeclareMathOperator{\fin}{fin}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\ispt}{I_{sp}^{\times}}
+\DeclareMathOperator{\mR}{\mathrm{R}}
+\DeclareMathOperator{\mC}{\mathrm{C}}
+\DeclareMathOperator{\hen}{HEN}
+\DeclareMathOperator{\rad}{rad}
+\DeclareMathOperator{\vcr}{vcr}
+\DeclareMathOperator{\vrv}{vrv}
+\DeclareMathOperator{\RVH}{RVH}
+\DeclareMathOperator{\MON}{MON}
+\DeclareMathOperator{\can}{\mathbf{c}}
+\DeclareMathOperator{\wgt}{\mathbf w}
+\DeclareMathOperator{\pvf}{pr_{\VF}}
+\DeclareMathOperator{\prv}{pr_{\RV}}
+\DeclareMathOperator{\der}{d}
+\DeclareMathOperator{\mds}{mod}
+\DeclareMathOperator{\gal}{Gal}
+\DeclareMathOperator{\ito}{int}
+\DeclareMathOperator{\cl}{cl}
+\DeclareMathOperator{\sym}{Sym}
+\DeclareMathOperator{\RCVF}{RCVF}
+\DeclareMathOperator{\RCF}{RCF}
+\DeclareMathOperator{\db}{d \! b}
+\DeclareMathOperator{\bdd}{b \! d}
+\DeclareMathOperator{\var}{Var}
+\DeclareMathOperator{\TVF}{TVF}
+\DeclareMathOperator{\TRV}{TRV}
+\DeclareMathOperator{\TRES}{TRES}
+\DeclareMathOperator{\TCVF}{TCVF}
+\DeclareMathOperator{\RVV}{RV_\infty}
+\newcommand{\ol}[1]{\overline{#1}}
+\DeclareMathOperator{\lant}{\lan{T}{}{}}
+\DeclareMathOperator{\dist}{dist}
+\newcommand{\LT}{$\lan{T}{}{}$\nobreakdash}
+\DeclareMathOperator{\len}{length}
+\DeclareMathOperator{\gra}{Gr}
+\newcommand{\pard}[1]{\tfrac{\partial}{\partial x_{#1}}}
+\newcommand{\pardy}[1]{\tfrac{\partial}{\partial y_{#1}}}
+\newcommand{\ddx}{\tfrac{d}{d x}}
+\DeclareMathOperator{\bfk}{\bf k}
+\DeclareMathOperator{\BSA}{BSA_{\R}}
+\DeclareMathOperator{\puR}{\tilde \R}
+\DeclareMathOperator{\puC}{\tilde \C}
+\DeclareMathOperator{\abv}{\abs{\vv}}
+\newcommand{\ticvf}[1]{\text{T}_{#1}\text{CVF}}
+\DeclareMathOperator{\mzG}{{\mu_0}{\Gamma}}
+\DeclareMathOperator{\mzRES}{{\mu_0}{\RES}}
+\DeclareMathOperator{\mzRV}{{\mu_0}{\RV}}
+\DeclareMathOperator{\loc}{loc}
+\DeclareMathOperator{\mmdl}{\mdl R_{\rv}}
+\DeclareMathOperator{\TG}{T\Gamma}
+\DeclareMathOperator{\Vol}{Vol}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\RVar}{\R \kern -3.3 pt \Var}
+\DeclareMathOperator{\tRVar}{\tilde{\R} \kern -3.3 pt \Var}
+\DeclareMathOperator{\Def}{Def}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\tbk}{tbk}
+\DeclareMathOperator{\gdv}{{\ggk}^{\hat \delta}\var_{\R}}
+\DeclareMathOperator{\gmv}{{\ggk}^{\hat \mu}\var_{\C}}
+\DeclareMathOperator{\gsv}{{\ggk}^{\mu_2}\RVar}
+\DeclareMathOperator{\kuq}{{\K^{\times}} \cup \Q}
+\newcommand{\vta}{\vartheta}
+\newcommand{\vare}{\varepsilon}
+% Web rendering: avoid an operator nested inside an operator.
+\renewcommand{\gmv}{\ggk^{\hat \mu}\var_{\C}}
+\title{A local Thom--Sebastiani formula for all exponents: Lean formalization blueprint}
+\author{}
+\date{}

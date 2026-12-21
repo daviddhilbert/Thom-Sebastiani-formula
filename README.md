@@ -27,6 +27,10 @@ of complex Laurent series.
   statements of the section and their Lean names and status), `STATUS.md` and `HANDOFF.md`;
   [`AllExponent.lean`](AllExponent.lean) imports them all.
 - [`verification/AxiomAudit.lean`](verification/AxiomAudit.lean): the axiom audit.
+- [`blueprint/`](blueprint/README.md): the blueprint, published at
+  <https://daviddhilbert.github.io/Thom-Sebastiani-formula/>: every item of the paper with its
+  statement, dependencies, formalization status and links to the Lean declarations, and a
+  [dependency graph](https://daviddhilbert.github.io/Thom-Sebastiani-formula/dependency-graph.svg).
 
 ## Building the paper
 
