@@ -319,8 +319,11 @@
 \DeclareMathOperator{\kuq}{{\K^{\times}} \cup \Q}
 \newcommand{\vta}{\vartheta}
 \newcommand{\vare}{\varepsilon}
-% Web rendering: avoid an operator nested inside an operator.
+% Web rendering: plasTeX expands macros before MathJax sees them, so an accent must take a
+% braced argument and an operator must not contain another operator.
 \renewcommand{\gmv}{\ggk^{\hat \mu}\var_{\C}}
+\renewcommand{\puC}{\tilde{\C}}
+\renewcommand{\puR}{\tilde{\R}}
 \title{A local Thom--Sebastiani formula for all exponents: Lean formalization blueprint}
 \author{}
 \date{}
